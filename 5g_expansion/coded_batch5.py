@@ -13,7 +13,9 @@ Batch notes:
   of Vodacom Group from Vodacom's 2025 AGM notice; Orange Botswana follows the Orange S.A. rows (French State + Bpifrance).
 - Pension-style holders outside the PENSION_FUNDS registry are not coded (Prof. Shen's rule needs the fund's own site or
   law): Uganda's National Social Security Fund (10.547% of Airtel Uganda) and the Botswana Public Officers Pension Fund
-  (controls Deci Investments, Mascom's 60% holder). Both are described in gov_note.
+  (controls Deci Investments, Mascom's 60% holder). Both were then sourced from the funds' own sites (2026-11-26): NSSF
+  qualifies (registry entry) and is coded; BPOPF only partly meets the rule and, per Prof. Shen (2026-11-26), is kept as a
+  pension_rule = partial row that is NOT government-linked (not counted as a government stake).
 - Nigeria: NCC's 2025 annual report (Table 4.2) labels Airtel 22,225,610 (12.39%) and Glo 60,893,280 (33.94%), the reverse of
   every earlier NCC table (Dec 2024: Airtel 34.39%, Glo 12.23%); Airtel is coded from the Dec 2024 report, MTN from 2025.
 - Mozambique: Tmcel only pre-launched 5G (25 Mar 2022) and INCM first awarded 5G spectrum to all three operators in Jun 2026,
@@ -24,7 +26,7 @@ from schema import G, ND, R, S, V, register
 CODED_AT = '2026-11-26'
 
 register(domains={
-    'government': ['ncc.gov.ng', 'incm.gov.mz', 'bocra.org.bw', 'ucc.co.ug', 'worldbank.org'],
+    'government': ['competitionauthority.co.bw', 'ncc.gov.ng', 'incm.gov.mz', 'bocra.org.bw', 'ucc.co.ug', 'worldbank.org'],
     'company': ['mtn.com', 'mtn-investor.com', 'mtn.co.ug', 'vodacom.com', 'yas.mg', 'airtel.in', 'airtel.co.ug', 'huawei.com',
                 'innovis.in', 'mcom.ng'],
     'news': ['sdxcentral.com', 'techjaja.com', 'riotimesonline.com', '360mozambique.com', 'ecofinagency.com', 'connectingafrica.com',
@@ -37,6 +39,8 @@ E_AND_AR = 'https://www.eand.com/content/dam/eand/assets/docs/annual-report/2025
 VODAFONE_AR = 'https://reports.investors.vodafone.com/view/500231330/239/'
 E_AND_NOTE = ("the Vodafone filing names e& but does not call it state-owned; e&'s 2025 integrated annual report gives the "
               "Emirates Investment Authority 60% and says the EIA is ultimately controlled by the UAE Federal Government")
+BW_MERGER_DECISION = 'https://competitionauthority.co.bw/sites/default/files/Merger%20Decision%20No%2018%202023%20-%20Mascom%20Wireless%20Botswana%20and%20MTN%20Business%20Solutions%20Botswana.pdf'
+BW_MERGER_NOTICE = 'http://competitionauthority.co.bw/sites/default/files/Merger%20Notice%20No%2003%202023%20-%20Mascom%20Wireless%20Botswana%20and%20MTN%20Business%20Solutions%20Botswana.pdf'
 ORANGE_XLSX = 'https://assets.orange.com/pm_12751_545_545865-jr7yvi3osw.xlsx'
 
 # MTN Group (GEPF row as in batch 4's MTN Irancell; opco percentages from the same FY2025 statements).
@@ -209,13 +213,24 @@ OPERATORS = [
          gov=[G('South Africa', 'Government Employees Pension Fund (GEPF)', 'pension_fund', 19.94, 'MTN Group Limited', 'via_parent',
                 '2025-12-31', MTN_AFS, GEPF_NOTE,
                 chain=("MTN Group effective interest 53.1% in Mascom (joint venture, FY2025 statements p.113), held through Mobile "
-                       "Botswana and MTN's 33.3% of Deci Investments, Mascom's holding company"))],
-         gov_note=("Botswana Public Officers Pension Fund (BPOPF) controls Deci Investments (about 66.7%; Mobile Botswana, an MTN "
-                   "subsidiary, holds about 33.3%), which holds 60% of Mascom (Competition and Consumer Authority merger notice "
-                   "03/2023, via search). NOT CODED: checked 2026-11-26 against Prof. Shen's pension rule and it does not meet it as "
-                   "written: BPOPF was 'created in accordance with the provisions of the Pensions and Provident Fund Act, 1987' (a "
-                   "general registration law, not its own founding law), and the government nominates 5 of its 13 trustees, not the "
-                   "board (bpopf.co.bw). Econet Wireless (about 40% of Mascom per the same notice) is not identified as a state entity"),
+                       "Botswana and MTN's 33.3% of Deci Investments, Mascom's holding company")),
+              G('Botswana', 'Botswana Public Officers Pension Fund (BPOPF)', 'pension_fund', None, 'Deci Investments (Pty) Ltd',
+                'via_parent', '2023-06-15', BW_MERGER_NOTICE,
+                "NOT GOVERNMENT-LINKED (pension_rule partial; Prof. Shen 2026-11-26): kept for visibility, not counted. BPOPF meets "
+                "the rule only in part: the government nominates 5 of its 13 trustees ('five (5) of which are nominated by the "
+                "Botswana Government', bpopf.co.bw About page), and it was 'created in accordance with the provisions of the "
+                "Pensions and Provident Fund Act, 1987' (a general registration law, not its own founding law; Fund Rules page). "
+                "Stake: merger notice 03/2023, 'Deci Investments is a Botswana based company controlled by Botswana Public Officers "
+                "Pension Funds'; 'the other shareholder in Deci Investments, holding approx. 33.3% is Mobile Botswana' (read "
+                "directly); BPOPF's own percentage is not stated, so pct is not_disclosed",
+                link='not_government_linked', link_url='https://www.bpopf.co.bw/About.aspx', pension_rule='partial',
+                parent_pct=60.0,
+                chain=("BPOPF controls Deci Investments (percentage not stated; Mobile Botswana, an MTN subsidiary, holds approx. "
+                       "33.3%) -> 60% of Mascom (Competition and Consumer Authority merger decision 18/2023, assessment completed "
+                       "15 Jun 2023: 'Mascom is controlled by Deci Investments (Pty) Ltd at 60% and Econet Wireless Citizens at 40%')"))],
+         gov_note=("BPOPF is kept as a pension_rule = partial row, NOT government-linked (Prof. Shen 2026-11-26); it does not count as a "
+                   "government stake. Econet Wireless Citizens (40% of Mascom) is 'controlled by Mobile Botswana' (merger notice "
+                   "03/2023) and is not a state entity"),
          gov_dropped=[],
          core=ND('no source names the 5G core vendor (Huawei core work appears only in a personal profile)'),
          first_contract=ND('launch Feb 2022; no vendor contract date'), vendor_operates=ND()),

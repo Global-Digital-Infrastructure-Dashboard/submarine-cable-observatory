@@ -242,7 +242,8 @@ OPERATORS = [
          name_note='Wikipedia list name CT; brand Telekom',
          share=V(36.17, ME_SHARE, ME_NOTE, 2025),
          launch=V(2022, 'https://ekip.me/media/documents/1646720540_2022%2003%2007%20Saop%C5%A1tenje%20za%20medije%20Dan%20EKIP-a.docx',
-                  'EKIP: commercial base stations in Podgorica from 7 Mar 2022 (DSS)'),
+                  'EKIP: commercial base stations in Podgorica from 7 Mar 2022 (DSS). Prof. Shen (2026-11-26): a DSS launch counts once paying customers could use the service, even over shared 4G spectrum'),
+         dedicated_launch=ND('no cached source dates a launch on dedicated 5G spectrum'),
          ran5=[R('Ericsson', 'all', 'https://ericssonnikolatesla.com/en/news/20221024-cooperation/',
                  "Ericsson Nikola Tesla (24 Oct 2022): five-year EUR 12.5m agreement 'encompasses the introduction of 5G technology across "
                  "Montenegro and modernization of the entire Crnogorski Telekom radio network'; 'the entire project has been realized with "

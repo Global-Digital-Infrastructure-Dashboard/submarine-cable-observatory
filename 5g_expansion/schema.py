@@ -30,7 +30,12 @@ operator's gov_dropped list instead, so the exclusion is visible.
                      government-linked if it was set up by law to cover public employees or the general public
                      (law_coverage), or the government appoints its board or managers (gov_appoints_board), or
                      both. The basis must come from the fund's own website or its founding law, never a news
-                     article; that source is the state_link_url
+                     article; that source is the state_link_url. partial (Prof. Shen, 2026-11-26): the fund meets
+                     part of the rule but not all of it (Botswana's BPOPF: government nominates 5 of 13 trustees). A
+                     partial row is NOT government-linked: it is kept in the stakes file for visibility with
+                     government_linked = no and state_link_basis = not_government_linked, and is left out of every
+                     government-stake count and of the panel's government_stakes summary
+  government_linked  yes for every counted government stake; no only for partial pension-fund rows
   state_link_basis   stated_in_source: a source says the holder is state-owned or state-controlled (that
                      source is state_link_url, which may differ from the stake's own source);
                      reference_list: only data/state_holders.csv makes the link
@@ -45,11 +50,11 @@ GOV_THRESHOLD_PCT = 5.0
 SHARE_CATEGORIES = ('all', 'most', 'some', 'small', 'not_disclosed')
 HOLDER_TYPES = ('government_ministry', 'state_holding_company', 'sovereign_wealth_fund', 'pension_fund',
                 'state_owned_company')
-LINK_BASES = ('stated_in_source', 'reference_list')
+LINK_BASES = ('stated_in_source', 'reference_list', 'not_government_linked')
 BOARD_SEAT = ('yes', 'none_found', 'not_checked')
 SOURCE_TYPES = ('company', 'government', 'research_industry_group', 'news', 'other')
 GOV_LEVELS = ('national', 'local')
-PENSION_RULES = ('law_coverage', 'gov_appoints_board', 'both')
+PENSION_RULES = ('law_coverage', 'gov_appoints_board', 'both', 'partial')   # partial = not government-linked
 SAMPLE_STATUS = ('main', 'pilot_only')   # pilot_only: kept but outside the main sample (Ukraine, Prof. Shen 2026-11-26)
 
 # Canonical vendor names. A contract counterparty or predecessor company (NSN Israel, Alcatel-Lucent) is
@@ -140,7 +145,8 @@ PENSION_FUNDS = {
 }
 # Also checked 2026-11-26 and NOT meeting the rule as written: the Botswana Public Officers Pension Fund (registered under the
 # general Pensions and Provident Funds Act 1987 rather than set up by its own law; the government nominates 5 of its 13
-# trustees, not the board; bpopf.co.bw About and Fund Rules pages).
+# trustees, not the board; bpopf.co.bw About and Fund Rules pages). Prof. Shen (2026-11-26): code it pension_rule = partial,
+# not government-linked (coded_batch5.py, Mascom).
 
 
 def register(domains=None, overrides=None, vendors=None):
@@ -199,13 +205,17 @@ def G(government, holder, holder_type, pct, pct_of, basis, as_of, url, note='', 
         found = [v for k, v in PENSION_FUNDS.items() if k in holder]
         if found:
             pension_rule, link_url, link = found[0][0], found[0][1], 'stated_in_source'
-    if holder_type == 'pension_fund':
+    if pension_rule == 'partial':
+        assert holder_type == 'pension_fund' and link == 'not_government_linked' and link_url, (holder, 'partial: fund source')
+    elif holder_type == 'pension_fund':
         assert pension_rule in PENSION_RULES and link == 'stated_in_source' and link_url, (holder, 'pension rule + fund source')
     else:
         assert not pension_rule, holder
+    assert (link == 'not_government_linked') == (pension_rule == 'partial'), holder
     return dict(government=government, holder=holder, holder_type=holder_type, pct=pct, pct_of=pct_of, basis=basis,
                 as_of=as_of, source_url=url, state_link_basis=link,
-                state_link_url=(link_url or url) if link == 'stated_in_source' else '',
+                state_link_url=(link_url or url) if link != 'reference_list' else '',
+                government_linked='no' if pension_rule == 'partial' else 'yes',
                 parent_ownership_pct_of_operator=parent_pct, ownership_chain=chain, board_seat=board_seat,
                 government_level=level, owner_body=owner_body, owner_body_url=owner_body_url, pension_rule=pension_rule,
                 note=note)

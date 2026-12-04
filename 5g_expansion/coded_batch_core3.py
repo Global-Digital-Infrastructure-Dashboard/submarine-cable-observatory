@@ -100,7 +100,7 @@ OPERATORS = [
          ran4=[R('Ericsson', 'not_disclosed', LR_TELIA_CORE, "the same deal 'involves modernizing the existing 4G networks'; 4G share not stated")],
          gov=telia_gov(basis='direct', url=TELIA_SHAREHOLDINGS, as_of='2026-06-30'),
          gov_dropped=['Norges Bank 1.7% of Telia Company AB (2026-06-30; board seat not checked)'],
-         core=V('Nokia', LR_TELIA_CORE, "Telia's CEO: Nokia 'is our sole supplier of 5G standalone core in all markets' (Oct 2020). Verified 2026-11-24"),
+         core=V('Nokia', LR_TELIA_CORE, "Telia's CEO: Nokia 'is our sole supplier of 5G standalone core in all markets' (Oct 2020). Verified 2026-11-24. GSA, Public Networks and Operators summary, Aug 2026 (data to 18 Aug 2026), p.5: 5G SA launched since the previous report (as TeliaSonera)"),
          first_contract=ND('Ericsson and Nokia deals announced Oct 2020, after the May 2020 launch'),
          vendor_operates=ND()),
     dict(region='Western Europe', country='Sweden', operator_name='Tele2', core_operator_id='SE-tele2', name_note='Tele2 Sverige AB',

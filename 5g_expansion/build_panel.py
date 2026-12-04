@@ -2,7 +2,8 @@
 
   data/5g_expansion_panel.csv            one row per operator (scalar fields: value/status/source/type/note)
   data/5g_expansion_ran_vendors.csv      one row per operator x generation x vendor
-  data/5g_expansion_gov_stakes.csv       one row per government holder at 5% or more, or with a board seat (never summed)
+  data/5g_expansion_gov_stakes.csv       one row per government holder at 5% or more, or with a board seat (never summed);
+                                         plus partial pension-fund rows kept for visibility (government_linked = no, not counted)
   data/5g_expansion_vendor_switches.csv  one row per vendor switch found while coding (opportunistic, not searched for)
 
 Coding comes from every 5g_expansion/coded_batch*.py module (OPERATORS list each). The schema, source types,
@@ -21,12 +22,16 @@ Run from the repo root: python3 5g_expansion/build_panel.py [--check]   (--check
 """
 import csv, glob, importlib, json, os, random, sys
 sys.path.insert(0, os.path.join(os.getcwd(), '5g_expansion'))
-from schema import SAMPLE_STATUS, VENDORS, source_type
+from schema import ND, SAMPLE_STATUS, VENDORS, source_type
 
 SEED = 20261115
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
-SCALARS = {'share': 'mobile_customer_share_pct', 'launch': 'fiveg_launch_year', 'core': '5g_core_vendor',
+SCALARS = {'share': 'mobile_customer_share_pct', 'launch': 'fiveg_launch_year',
+           'dedicated_launch': 'dedicated_spectrum_launch_year', 'core': '5g_core_vendor',
            'first_contract': 'first_5g_contract_date', 'vendor_operates': 'vendor_also_operates_network'}
+# Prof. Shen (2026-11-26): fiveg_launch_year counts a launch once paying customers could use 5G, even over 4G spectrum
+# shared through DSS; dedicated_spectrum_launch_year is filled only where a source gives it easily (optional per operator).
+OPTIONAL_SCALARS = {'dedicated_launch': 'not researched (column added 2026-11-26; filled only where a source gives it easily)'}
 
 
 def batches():
@@ -90,7 +95,7 @@ def main():
             if row['sample_status'] not in SAMPLE_STATUS:
                 problems.append(f"{oid}: sample_status {row['sample_status']}")
             for field, name in SCALARS.items():
-                f = op[field]
+                f = op[field] if field not in OPTIONAL_SCALARS else op.get(field, ND(OPTIONAL_SCALARS[field]))
                 if f['status'] == 'value' and not f['source_url']:
                     problems.append(f'{oid} {field}: value without a source')
                 if field == 'core' and f['status'] == 'value' and f['value'] not in VENDORS:
@@ -112,10 +117,11 @@ def main():
                     ran.append(dict(operator_id=oid, country=op['country'], operator_name=op['operator_name'], generation=label,
                                     vendor=r['vendor'], share_category=r['share_category'], source_url=r['source_url'],
                                     source_type=stype, note=r['note']))
+            linked = [g for g in op['gov'] if g['government_linked'] == 'yes']   # partial pension rows are not counted
             row['government_stakes'] = '; '.join(
                 f"{g['government']}: {g['holder']} {g['pct'] if g['pct'] is not None else 'n/d'}% of {g['pct_of']} ({g['basis']})"
-                for g in op['gov'])
-            row['government_stakes_status'] = 'value' if op['gov'] else 'none_found'
+                for g in linked)
+            row['government_stakes_status'] = 'value' if linked else 'none_found'
             row['government_stakes_note'] = op.get('gov_note', '')
             if 'gov_dropped' not in op:
                 problems.append(f'{oid}: gov_dropped missing (list holders below 5%, or [])')
@@ -129,7 +135,8 @@ def main():
                 if g['holder_type'] == 'pension_fund' and source_type(g['state_link_url']) not in ('company', 'government'):
                     problems.append(f'{oid} gov {g["holder"]}: pension-fund basis must come from the fund itself or its law')
                 gov.append(dict(operator_id=oid, country=op['country'], operator_name=op['operator_name'],
-                                government=g['government'], government_level=g['government_level'], holder=g['holder'],
+                                government=g['government'], government_linked=g['government_linked'],
+                                government_level=g['government_level'], holder=g['holder'],
                                 holder_type=g['holder_type'],
                                 pct=g['pct'] if g['pct'] is not None else '', pct_status='value' if g['pct'] is not None else 'not_disclosed',
                                 pct_of=g['pct_of'], basis=g['basis'],
@@ -172,12 +179,13 @@ def main():
     main_ids = {r['operator_id'] for r in panel if r['sample_status'] == 'main'}
     for label, keep in (('main sample', lambda i: i in main_ids), ('pilot_only', lambda i: i not in main_ids)):
         n = [r for r in panel if keep(r['operator_id'])]
-        g = [r for r in gov if keep(r['operator_id'])]
+        g = [r for r in gov if keep(r['operator_id']) and r['government_linked'] == 'yes']
         print(f"{label}: {len(n)} operators in {len({r['country'] for r in n})} countries; {len(g)} stakes "
               f"({sum(1 for r in g if r['government_level'] == 'local')} local); "
               f"{sum(1 for r in ran if keep(r['operator_id']))} RAN rows; {sum(1 for r in switches if keep(r['operator_id']))} switches")
+    print(f"not government-linked (pension_rule partial, not counted): {sum(1 for r in gov if r['government_linked'] == 'no')}")
     if '--check' in sys.argv:
-        print(f'check passed: {len(panel)} operators, {len(gov)} stakes, {len(ran)} RAN rows, {len(switches)} switches; nothing written')
+        print(f'check passed: {len(panel)} operators, {sum(1 for r in gov if r["government_linked"] == "yes")} stakes, {len(ran)} RAN rows, {len(switches)} switches; nothing written')
         return
     for path, rows in (('data/5g_expansion_panel.csv', panel), ('data/5g_expansion_ran_vendors.csv', ran),
                        ('data/5g_expansion_gov_stakes.csv', gov), ('data/5g_expansion_vendor_switches.csv', switches)):

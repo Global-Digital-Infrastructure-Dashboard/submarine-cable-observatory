@@ -12,12 +12,15 @@ Batch notes:
   Dec 2025, matching the same file's Dec 2025 figure (38.10%).
 - Huawei's share of Vivo/Claro/TIM 'networks' (Conexis via Light Reading, before May 2021) is a whole-network figure with
   no generation, so it is coded to 4G only (same rule as the core-panel TIM Italy decision of 2026-11-24).
-- Launch dates: Claro and Vivo launched DSS 5G on LTE spectrum in July 2020, before the Nov 2021 auction; e& announced a
+- Launch dates: Claro and Vivo launched DSS 5G on LTE spectrum in July 2020, before the Nov 2021 auction; per Prof. Shen
+  (2026-11-26) a DSS launch counts once paying customers could use it, so both stay 2020. dedicated_spectrum_launch_year is
+  not_disclosed for both: neither 20-F nor any cached source gives the operator's own 3.5 GHz launch date. e& announced a
   commercial 5G network on 14 May 2018 (fixed-wireless service from Sep 2018, full mobile May 2019), coded 2018 as for
-  Elisa (core panel). These are flagged for the lead researcher.
+  Elisa (core panel); still with the lead researcher.
 - e& and du: the Emirates Investment Authority is coded as a sovereign wealth fund holding directly (60% of e&, 50.1% of
   du). du's 19.7% holder DH 8 LLC (Dubai Holding's vehicle) is not coded: no source calls it state-owned and Dubai Holding
-  is not on data/state_holders.csv.
+  is not on data/state_holders.csv. Prof. Shen (2026-11-26): leave as is; if a future source confirms state ownership,
+  code it government_level = local (the Emirate of Dubai, as for Lyse), not national.
 """
 from schema import G, ND, R, V, register
 
@@ -69,6 +72,7 @@ UAE_NOTE = ("computed from operator reports, mobile customers at end-2025: e& UA
             "run on du and e&). du itself reports a 39.9% mobile market share. TDRA publishes no operator shares")
 MTNC_UAE = 'https://www.mtn-c.com/uae-the-first-5g-market-in-mena/'
 TELEGEO = 'https://resources.telegeography.com/tracking-5g-deployments-in-the-middle-east-and-africa'
+SHEN = "Prof. Shen (2026-11-26): a DSS launch counts once paying customers could use the service, even over shared 4G spectrum"
 EIA_TYPE = ("holder_type sovereign_wealth_fund is a researcher classification (data/state_holders.csv: 'federal sovereign "
             "fund'); the state link is the operator's own statement that the EIA is ultimately controlled by the UAE Federal "
             "Government")
@@ -80,7 +84,10 @@ OPERATORS = [
          launch=V(2020, LR_TEF,
                   "Light Reading (28 May 2021): 'Vivo launched an early 5G network in July last year, utilizing dynamic spectrum sharing "
                   "(DSS) technology from Ericsson and Huawei' on surplus 3G/4G spectrum (verified); the source does not use the word "
-                  "commercial. 3.5 GHz 5G followed the Nov 2021 auction (Anatel: 5G implementation began July 2022)"),
+                  "commercial. 3.5 GHz 5G followed the Nov 2021 auction (Anatel: 5G implementation began July 2022). " + SHEN),
+         dedicated_launch=ND("Vivo bought 3.5 GHz and 26 GHz national licences in the Nov 2021 auction (20-F 2025, verified); its own "
+                             "first launch on that spectrum is not dated in the 20-F or any cached source (Anatel's July 2022 date is "
+                             "national, not Vivo's)"),
          ran5=[R('Ericsson', 'not_disclosed', LR_TEF, "DSS technology for the July 2020 early 5G network (verified)"),
                R('Huawei', 'not_disclosed', LR_TEF, "DSS technology for the July 2020 early 5G network (verified). " + OOKLA)],
          ran5_note=("Light Reading (May 2021) says Telefónica is 'moving away from Huawei' in Brazil; a 2022 tender to replace Huawei "
@@ -108,7 +115,10 @@ OPERATORS = [
          launch=V(2020, 'https://www.samenacouncil.org/samena_daily_news?news=81748',
                   "SAMENA (11 Nov 2020): 'Claro launched 5G services in limited areas in Sao Paulo and Rio de Janeiro on July 14' [2020], "
                   "using Ericsson DSS on its LTE-A spectrum (verified). A government calendar lists a 'Lançamento do 5G – Claro' event on "
-                  "30 Jun 2022 (3.5 GHz)"),
+                  "30 Jun 2022 (3.5 GHz). " + SHEN),
+         dedicated_launch=ND("Claro's July 2020 launch used 700 MHz, 1800 MHz and 2.5 GHz shared with LTE-A (SAMENA, verified). A "
+                             "government agenda lists a 'Lançamento do 5G – Claro' event on 30 Jun 2022, but the entry names no band and "
+                             "is a ministry official's calendar, so it is not coded"),
          ran5=[R('Ericsson', 'not_disclosed', 'https://www.samenacouncil.org/samena_daily_news?news=81748',
                  "Ericsson DSS for the July 2020 5G launch (verified)"),
                R('Huawei', 'not_disclosed', 'https://digital-strategy.ec.europa.eu/en/miscellaneous/claro-brasil-activates-5g-advanced-networks-major-sporting-venues',
@@ -286,7 +296,8 @@ OPERATORS = [
                 board_seat='yes')],
          gov_note=("NOT CODED, needs a researcher decision: DH 8 LLC 19.7% (2025 report; 'Dubai Holdings's shareholding in du' was moved to "
                    "DH 8 LLC in 2025). The report does not say DH 8 LLC or Dubai Holding is state-owned, and Dubai Holding is not on "
-                   "data/state_holders.csv. The co-founder Emirates Communications and Technologies Company LLC has two board "
+                   "data/state_holders.csv. Prof. Shen (2026-11-26): leave as is; if a future source confirms Dubai Holding is "
+                   "state-owned, code it government_level = 'local' (Emirate of Dubai, same as Lyse), not 'national'. The co-founder Emirates Communications and Technologies Company LLC has two board "
                    "representatives; its owner and stake are not stated"),
          gov_dropped=["Mamoura Diversified Global Holding PJSC (Mubadala subsidiary): sold 7.55% of du in a 2025 secondary offering, '75% of "
                       "their stake'; the remainder is not in du's 5%-or-more list at 2025-12-31 (percentage not stated; no board representative listed)"],

@@ -143,7 +143,10 @@ OPERATORS = [
     # ------------------------------------------------------------------ Belgium
     dict(region='Western Europe', country='Belgium', operator_name='Proximus', core_operator_id='BE-proximus',
          share=ND(BIPT_NOTE + "; a 2018 BIPT impact study gave Proximus 41% of active clients (historical)"),
-         launch=V(2020, 'https://www.reuters.com/article/belgium-proximus-5g-idUSL4N2BO2M6', '1 Apr 2020, 30 cities and Brussels Airport; matches the discovery list'),
+         launch=V(2020, 'https://www.reuters.com/article/belgium-proximus-5g-idUSL4N2BO2M6', '1 Apr 2020, 30 cities and Brussels Airport; matches the discovery list; '
+                  'the Apr 2020 launch used DSS on the existing network (see first_contract). Prof. Shen (2026-11-26): a DSS launch counts once paying customers could use the service, even over shared 4G spectrum'),
+         dedicated_launch=ND('not found: BIPT records temporary 3600-3800 MHz rights (14 Jul 2020) and the 2022 multi-band auction, but '
+                             "no cached source dates Proximus's own first launch on dedicated 5G spectrum"),
          ran5=[R('Nokia', 'not_disclosed', TP_PROXIMUS, "selected 'to upgrade its radio access network' and build on the initial 5G network (9 Oct 2020); "
                  "no share wording. Verified 2026-11-24"),
                R('Ericsson', 'not_disclosed', TP_PROXIMUS, "indoor Radio Dot small cells for 4G and 5G only, per the migration search (not checked); "
@@ -157,7 +160,7 @@ OPERATORS = [
                 link_url='https://www.proximus-cdn.com/dam/jcr:95a3de33-0f87-46c7-a378-f11d184fde2e/08_management-report-2025-proximus-plc_en.pdf')],
          gov_dropped=[],
          core=V('Ericsson', TP_PROXIMUS, "selected for 'a new mobile data core network' (9 Oct 2020). Proximus launched a cloud-native 5G SA core "
-                "(5G+) in Apr 2026 without naming its vendor. Verified 2026-11-24"),
+                "(5G+) in Apr 2026 without naming its vendor. Verified 2026-11-24. GSA, Public Networks and Operators summary, Aug 2026 (data to 18 Aug 2026), p.5: 5G SA launched since the previous report (as Belgacom/Proximus)"),
          first_contract=V('2020-10-09', TP_PROXIMUS, 'Nokia RAN and Ericsson core selection announced; the Apr 2020 DSS launch used the existing network'),
          vendor_operates=ND(),
          switches=[S('RAN', '4G', 'Huawei', 'Nokia', '2020-10-09', 'not_confirmed (planned 2023)', TP_PROXIMUS,

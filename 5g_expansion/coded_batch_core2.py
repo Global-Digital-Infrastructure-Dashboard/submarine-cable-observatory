@@ -186,7 +186,7 @@ OPERATORS = [
          ran4=[R('Huawei', 'not_disclosed', LR_MO24, "Strand Consult (2020) via Light Reading: Chinese vendors supplied 'about 80% of its 4G RAN'; not split by vendor")],
          gov=[], gov_note='100% owned by Zegona Communications plc since 2024; no state holder', gov_dropped=[],
          core=V('Ericsson', 'https://www.ericsson.com/en/press-releases/3/2025/vodafone-spain-to-deploy-standalone-5g-core-network-for-consumers-with-ericsson',
-                'standalone dual-mode 5G core (Mar 2025); Huawei supplies software elements of the non-standalone 5G'),
+                'standalone dual-mode 5G core (Mar 2025); Huawei supplies software elements of the non-standalone 5G. GSA, Public Networks and Operators summary, Aug 2026 (data to 18 Aug 2026), p.5: 5G SA launched since the previous report'),
          first_contract=ND(), vendor_operates=ND()),
     dict(region='Western Europe', country='Spain', operator_name='MasOrange', core_operator_id='ES-masorange', name_note='MásOrange, S.L.',
          share=V(41.1, CNMC, CNMC_NOTE + ' (Orange designated for the MasOrange group, MásMóvil shares added)', 2024),
@@ -251,7 +251,11 @@ OPERATORS = [
     dict(region='Western Europe', country='Netherlands', operator_name='VodafoneZiggo', core_operator_id='NL-vodafoneziggo',
          share=ND(ACM_NOTE),
          launch=V(2020, 'https://www.ericsson.com/en/press-releases/2020/4/vodafoneziggo-launches-5g-with-ericsson-spectrum-sharing',
-                  'launched 5G with Ericsson spectrum sharing (Apr 2020); matches the discovery list (2020-04); the page returned 403 at coding time'),
+                  'launched 5G with Ericsson spectrum sharing (Apr 2020); matches the discovery list (2020-04); the page returned 403 at coding time. '
+                  'Prof. Shen (2026-11-26): a DSS launch counts once paying customers could use the service, even over shared 4G spectrum'),
+         dedicated_launch=ND("not found: the cached sources give only site counts (700 MHz 5G on ~3,700 sites, 3.5 GHz on ~900 at "
+                             "end-2025) and a national date for 3.5 GHz (in operators' networks from Aug 2024, RDI), not VodafoneZiggo's "
+                             "own first launch on dedicated spectrum"),
          ran5=[R('Ericsson', 'not_disclosed', 'https://digital-strategy.ec.europa.eu/en/miscellaneous/netherlands-signs-three-year-5g-network-modernisation-agreement-between-vodafoneziggo-and-ericsson',
                  "three-year modernisation of 3,000 sites incl. 3.5 GHz (Nov 2025). UNVERIFIED: the core panel's 'all-Ericsson footprint' and 'sole macro "
                  "radio supplier' (Ericsson releases, Oct 2025 and Oct 2017) could not be checked (403); the EC page has no exclusivity wording")],

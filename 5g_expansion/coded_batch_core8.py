@@ -167,7 +167,7 @@ OPERATORS = [
          vendor_operates=ND()),
     dict(region='Western Europe', country='Greece', operator_name='Vodafone Greece', core_operator_id='GR-vodafone-greece',
          share=V(34.1, EETT24, EETT_NOTE, 2024),
-         launch=ND("2021 per the migration search and the discovery row (2021-01), without a dated source; 5G SA launched 17 Jun 2026 (Patras)"),
+         launch=ND("2021 per the migration search and the discovery row (2021-01), without a dated source; 5G SA launched 17 Jun 2026 (Patras); GSA, Public Networks and Operators summary, Aug 2026 (data to 18 Aug 2026), p.5: 5G SA launched since the previous report"),
          ran5=[R('Huawei', 'all', STRAND_2026,
                  "Strand Consult (2026), verified 2026-11-24: 'Vodafone is also heavily exposed ... including 100% reliance on Huawei in the "
                  "Czech Republic, Greece, Hungary, and Romania' (basis: high-risk-supplier exposure of the RAN upgraded from 4G to 5G, unit not stated, 2026)")],
