@@ -1,7 +1,7 @@
 """Stage 3 batch plan (2026-12-08): the 204 census main operators in batches of about 10, grouped by parent company so
 each parent's government stakes are coded once (Orange, América Movil, Ooredoo/Zain, stc/e&, Vodacom/MTN/Airtel,
 Telefónica/Millicom/Liberty, Axian/Iliad/SFR, Digicel/Telstra, ...). The grouping is only for batching, not data.
-Rounds of 4 coders (researcher decision 2026-12-08).
+Rounds 1-2: 4 coders x ~10 operators (2026-12-08). From round 3: 2 coders x ~5 operators (2026-12-09).
 
   python3 5g_expansion/stage3_batches.py          check the plan covers every census main row exactly once
   python3 5g_expansion/stage3_batches.py census07 print one batch's operators
@@ -38,38 +38,36 @@ BATCHES = {
     'census10': ['Bermuda|Digicel', 'Cayman Islands|Digicel', 'Samoa|Digicel', 'Tonga|Digicel', 'Australia|Telstra',
                  'Australia|Optus', 'Australia|Vodafone', 'Fiji|Vodafone Fiji', 'Fiji|Telecom Fiji', 'Tonga|TCC',
                  'Nauru|Neotel', 'American Samoa|Bluesky'],
-    # round 3
-    'census11': ['Japan|au', 'Japan|NTT Docomo', 'Japan|Softbank', 'Guam N. Mariana Islands|Docomo',
-                 'Guam N. Mariana Islands|GTA', 'South Korea|LG U+', 'South Korea|KT', 'South Korea|SK Telecom',
-                 'Philippines|Smart', 'Philippines|Globe', 'Philippines|DITO'],
-    'census12': ['Hong Kong|3', 'Hong Kong|China Mobile', 'Hong Kong|HKT', 'Hong Kong|SmarTone', 'Macau|China Telecom',
-                 'Macau|CTM', 'Taiwan|Asia Pacific Telecom', 'Taiwan|Chunghwa Telecom', 'Taiwan|FET', 'Taiwan|Taiwan Mobile',
+    # Re-split 2026-12-09 (researcher: 5 operators per coder, 2 coders at a time, parents kept together where possible)
+    'census11': ['Japan|au', 'Japan|NTT Docomo', 'Guam N. Mariana Islands|Docomo', 'Japan|Softbank', 'Philippines|Smart'],
+    'census12': ['South Korea|LG U+', 'South Korea|KT', 'South Korea|SK Telecom', 'Philippines|Globe',
+                 'Guam N. Mariana Islands|GTA'],
+    'census13': ['Hong Kong|3', 'Hong Kong|China Mobile', 'Hong Kong|HKT', 'Hong Kong|SmarTone', 'Macau|CTM'],
+    'census14': ['Taiwan|Asia Pacific Telecom', 'Taiwan|Chunghwa Telecom', 'Taiwan|FET', 'Taiwan|Taiwan Mobile',
                  'Taiwan|Taiwan Star'],
-    'census13': ['India|Jio', 'India|Vi', 'Bhutan|Bhutan Telecom', 'Bhutan|Tashicell', 'Sri Lanka|SLT-Mobitel',
-                 'Malaysia|DNB', 'Malaysia|U Mobile', 'Cambodia|Smart', 'Cambodia|Cellcard', 'Cambodia|Metfone',
-                 'Laos|Unitel', 'Peru|Bitel'],
-    'census14': ['Canada|Bell', 'Canada|Eastlink', 'Canada|Freedom Mobile / Vidéotron', 'Canada|Rogers', 'Canada|SaskTel',
-                 'Canada|Telus', 'Canada|Xplornet', 'Puerto Rico US Virgin Islands|T-Mobile',
-                 'Puerto Rico US Virgin Islands|Aeronet', 'British Virgin Islands|CCT', 'Mexico|AT&T'],
-    # round 4
-    'census15': ['Russia|Beeline', 'Russia|MegaFon', 'Russia|MTS', 'Russia|T2', 'Kazakhstan|Tele2', 'Armenia|MTS',
-                 'Armenia|UCOM', 'Georgia|Cellfie', 'Georgia|MagtiCom', 'Georgia|Silknet', 'Tajikistan|Babilon Mobile'],
-    'census16': ['North Macedonia|Telekom', 'Serbia|mts', 'Slovenia|T-2', 'Slovenia|Telekom', 'Slovenia|Telemach',
-                 'Albania|One Albania', 'Albania|Vodafone Albania', 'Cyprus|Cytamobile-Vodafone', 'Cyprus|Cablenet',
-                 'Andorra|Andorra Telecom', 'Monaco|Monaco Telecom', 'San Marino|TIM'],
-    'census17': ['Iceland|Nova', 'Iceland|Sýn', 'Faroe Islands|Faroese Telecom', 'Åland Islands|Ålcom', 'Guernsey|JT',
-                 'New Zealand|2degrees', 'New Zealand|One', 'New Zealand|Spark', 'Bermuda|Paradise Mobile'],
-    'census18': ['Algeria|Djezzy', 'Angola|Africell', 'Angola|Unitel', 'Egypt|Telecom Egypt', 'Malawi|TNM',
-                 'Mauritania|Mattel', 'Mauritania|Chinguitel', 'Mauritania|Rimatel', 'Mauritius|Emtel',
-                 'Mauritius|Mauritius Telecom', 'Morocco|Inwi', 'Seychelles|C&W'],
-    # round 5
-    'census19': ['South Africa|Rain', 'South Africa|Telkom', 'Namibia|MTC', 'Eswatini|Eswatini Mobile',
-                 'Lesotho|Econet Telecom Lesotho', 'Argentina|Personal', 'Bolivia|Entel', 'Chile|Entel', 'Chile|WOM',
-                 'Colombia|DirecTV', 'Ecuador|CNT', 'Venezuela|Digitel'],
+    'census15': ['Macau|China Telecom', 'Philippines|DITO', 'Cambodia|Metfone', 'Laos|Unitel', 'Peru|Bitel'],
+    'census16': ['India|Jio', 'India|Vi', 'Bhutan|Bhutan Telecom', 'Bhutan|Tashicell', 'Sri Lanka|SLT-Mobitel'],
+    'census17': ['Malaysia|DNB', 'Malaysia|U Mobile', 'Cambodia|Smart', 'Cambodia|Cellcard', 'British Virgin Islands|CCT'],
+    'census18': ['Canada|Bell', 'Canada|Rogers', 'Canada|Telus', 'Canada|SaskTel', 'Canada|Eastlink'],
+    'census19': ['Canada|Freedom Mobile / Vidéotron', 'Canada|Xplornet', 'Puerto Rico US Virgin Islands|T-Mobile',
+                 'Puerto Rico US Virgin Islands|Aeronet', 'Mexico|AT&T'],
+    'census20': ['Russia|MTS', 'Armenia|MTS', 'Russia|MegaFon', 'Russia|Beeline', 'Russia|T2'],
+    'census21': ['Kazakhstan|Tele2', 'Armenia|UCOM', 'Georgia|Cellfie', 'Georgia|MagtiCom', 'Georgia|Silknet'],
+    'census22': ['North Macedonia|Telekom', 'Serbia|mts', 'Slovenia|Telekom', 'Slovenia|T-2', 'Slovenia|Telemach'],
+    'census23': ['Albania|One Albania', 'Albania|Vodafone Albania', 'Cyprus|Cytamobile-Vodafone', 'Cyprus|Cablenet',
+                 'Andorra|Andorra Telecom'],
+    'census24': ['Monaco|Monaco Telecom', 'San Marino|TIM', 'Iceland|Nova', 'Iceland|Sýn', 'Faroe Islands|Faroese Telecom'],
+    'census25': ['New Zealand|2degrees', 'New Zealand|One', 'New Zealand|Spark', 'Åland Islands|Ålcom', 'Guernsey|JT'],
+    'census26': ['Algeria|Djezzy', 'Egypt|Telecom Egypt', 'Morocco|Inwi', 'Mauritania|Mattel', 'Mauritania|Chinguitel'],
+    'census27': ['Mauritania|Rimatel', 'Mauritius|Emtel', 'Mauritius|Mauritius Telecom', 'Seychelles|C&W', 'Malawi|TNM'],
+    'census28': ['Angola|Africell', 'Angola|Unitel', 'Namibia|MTC', 'Eswatini|Eswatini Mobile',
+                 'Lesotho|Econet Telecom Lesotho'],
+    'census29': ['South Africa|Rain', 'South Africa|Telkom', 'Bermuda|Paradise Mobile', 'Tajikistan|Babilon Mobile'],
+    'census30': ['Argentina|Personal', 'Bolivia|Entel', 'Chile|Entel', 'Chile|WOM'],
+    'census31': ['Colombia|DirecTV', 'Ecuador|CNT', 'Venezuela|Digitel'],
 }
-ROUNDS = {1: ['census03', 'census04', 'census05', 'census06'], 2: ['census07', 'census08', 'census09', 'census10'],
-          3: ['census11', 'census12', 'census13', 'census14'], 4: ['census15', 'census16', 'census17', 'census18'],
-          5: ['census19']}
+ROUNDS = {1: ['census03', 'census04', 'census05', 'census06'], 2: ['census07', 'census08', 'census09', 'census10']}
+ROUNDS.update({3 + i: [f'census{n:02d}' for n in (11 + 2 * i, 12 + 2 * i) if n <= 31] for i in range(11)})
 
 
 def check():

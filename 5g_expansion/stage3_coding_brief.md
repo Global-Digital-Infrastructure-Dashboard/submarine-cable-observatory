@@ -28,6 +28,15 @@ parent whose government figure you find has changed: report it, don't edit other
 - You may use WebSearch and WebFetch to find a better primary source, such as the regulator's market statistics or an
   annual report. **Do not run Perplexity or any other paid API.** If a targeted follow-up search would fill a gap, list
   it in your report and the coordinator will run it under the spend cap.
+- **Never read a whole document** (researcher, 2026-12-09). For a PDF, save it to `data/5g_direct/BATCH/` and use
+  `python3 5g_expansion/pdf_pages.py find FILE.pdf 'OPERATOR' 'FIELD_REGEX'` to list the matching pages. It extracts the
+  text once into `FILE.pages.txt`. Then run `pdf_pages.py show FILE.pdf N [N…]` for those pages only. Don't open a
+  PDF or its full text with Read or cat. For a saved HTML or text page, grep it for the operator and field
+  (`grep -n -i -C3`) instead of reading it whole. Earlier batches' extractions in `data/5g_direct/census*/` can be
+  searched the same way before you download again.
+- **Helpers run on Haiku.** If you spawn a helper agent for mechanical work (downloading a file, extracting text,
+  finding which page or URL holds a figure), set `model: "haiku"` and ask for the page numbers, URL and verbatim
+  quote only. You do the judging and coding yourself, and you check every quote you use against the saved page.
 - Hosts that refuse our fetches: bnamericas, datacenterdynamics, ookla, opensignal, lorientlejour, analysysmason,
   acma.gov.au PDFs. Don't retry them. If they are the only source, the fact is unverifiable.
 - Never cite Wikipedia, personal LinkedIn profiles, Scribd, eSIM/travel-SIM sites, or aggregators and directories.
