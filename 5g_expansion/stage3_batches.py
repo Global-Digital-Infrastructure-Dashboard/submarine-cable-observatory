@@ -47,7 +47,7 @@ BATCHES = {
                  'Taiwan|Taiwan Star'],
     'census15': ['Macau|China Telecom', 'Philippines|DITO', 'Cambodia|Metfone', 'Laos|Unitel', 'Peru|Bitel'],
     'census16': ['India|Jio', 'India|Vi', 'Bhutan|Bhutan Telecom', 'Bhutan|Tashicell', 'Sri Lanka|SLT-Mobitel'],
-    'census17': ['Malaysia|DNB', 'Malaysia|U Mobile', 'Cambodia|Smart', 'Cambodia|Cellcard', 'British Virgin Islands|CCT'],
+    'census17': ['Malaysia|U Mobile', 'Cambodia|Smart', 'Cambodia|Cellcard', 'British Virgin Islands|CCT'],   # DNB moved to census32
     'census18': ['Canada|Bell', 'Canada|Rogers', 'Canada|Telus', 'Canada|SaskTel', 'Canada|Eastlink'],
     'census19': ['Canada|Freedom Mobile / Vidéotron', 'Canada|Xplornet', 'Puerto Rico US Virgin Islands|T-Mobile',
                  'Puerto Rico US Virgin Islands|Aeronet', 'Mexico|AT&T'],
@@ -65,9 +65,14 @@ BATCHES = {
     'census29': ['South Africa|Rain', 'South Africa|Telkom', 'Bermuda|Paradise Mobile', 'Tajikistan|Babilon Mobile'],
     'census30': ['Argentina|Personal', 'Bolivia|Entel', 'Chile|Entel', 'Chile|WOM'],
     'census31': ['Colombia|DirecTV', 'Ecuador|CNT', 'Venezuela|Digitel'],
+    # Wholesale rule (Prof. Shen, 2026-12-09): each wholesale network with its retailers, so the network's vendors are coded once
+    # and reused 'via <network>' on the retail rows.
+    'census32': ['Malaysia|DNB', 'Malaysia|CelcomDigi', 'Malaysia|Maxis', 'Malaysia|unifi Mobile', 'Malaysia|YTL Yes'],
+    'census33': ['Belarus|beCloud', 'Belarus|life:)', 'Brunei|DST', 'Brunei|imagine', 'Brunei|Progresif'],
+    'census34': ['Ghana|Next-Gen Infraco', 'South Africa|Comsol', 'Australia|NBN Co'],
 }
 ROUNDS = {1: ['census03', 'census04', 'census05', 'census06'], 2: ['census07', 'census08', 'census09', 'census10']}
-ROUNDS.update({3 + i: [f'census{n:02d}' for n in (11 + 2 * i, 12 + 2 * i) if n <= 31] for i in range(11)})
+ROUNDS.update({3 + i: [f'census{n:02d}' for n in (11 + 2 * i, 12 + 2 * i) if n <= 34] for i in range(12)})   # rounds 3-14
 
 
 def check():

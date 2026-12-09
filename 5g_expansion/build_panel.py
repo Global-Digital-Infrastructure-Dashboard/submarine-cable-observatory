@@ -17,13 +17,19 @@ or be a primary source read directly: NBIM's holdings file, or any URL logged as
 Sample status (Prof. Shen, 2026-11-26): an operator with sample_status = pilot_only (Ukraine: pilots only, no commercial
 launch) stays in all four files but is outside the main sample; counts are printed for the main sample and pilots.
 
+Nothing here drops a country or an operator: every coded row goes into all four files (China and the US included);
+sample_status and the GSA-comparable count only affect counting. Prof. Shen's 2026-12-09 columns (network_model,
+wholesale_network, parent_group, mobile_customer_share_source, gsa_launch_year) are described in DATA_DICTIONARY.md.
+
 Spot-check: random.Random(SEED).sample over the non-European operators of batch 1 (kept as drawn on 2026-11-15).
 Run from the repo root: python3 5g_expansion/build_panel.py [--check]   (--check validates without writing)
 """
 import csv, glob, importlib, json, os, random, sys
 sys.path.insert(0, os.path.join(os.getcwd(), '5g_expansion'))
-from schema import ND, SAMPLE_STATUS, VENDORS, source_type
+from schema import ND, NETWORK_MODELS, SAMPLE_STATUS, SHARE_SOURCES, VENDORS, source_type
 from subscriber_counts import SUBS
+from shen_2026_12_09 import GSA_LAUNCH, NETWORK_MODEL, SHARE_SOURCE
+from parent_groups import PARENT_GROUPS
 
 SEED = 20261115
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
@@ -100,6 +106,24 @@ def main():
                        sample_status=op.get('sample_status', 'main'), sample_status_note=op.get('sample_status_note', ''))
             if row['sample_status'] not in SAMPLE_STATUS:
                 problems.append(f"{oid}: sample_status {row['sample_status']}")
+            # Prof. Shen 2026-12-09: network model, wholesale network and parent group. Batches from round 4 set them in the
+            # operator dict; rows coded earlier take them from shen_2026_12_09.NETWORK_MODEL and parent_groups.PARENT_GROUPS.
+            if 'network_model' in op:
+                nm = (op['network_model'], op.get('wholesale_network', 'not_applicable'), op.get('network_model_note', ''))
+                if oid in NETWORK_MODEL:
+                    problems.append(f'{oid}: network_model in the batch and in shen_2026_12_09.py')
+            else:
+                nm = NETWORK_MODEL.get(oid, ('own_network', 'not_applicable', ''))
+            row.update(network_model=nm[0], wholesale_network=nm[1], network_model_note=nm[2])
+            if nm[0] not in NETWORK_MODELS or (nm[0] == 'retail_on_wholesale') != (nm[1] != 'not_applicable'):
+                problems.append(f'{oid}: network_model {nm[0]} / wholesale_network {nm[1]}')
+            pg = op.get('parent_group') or PARENT_GROUPS.get(oid)
+            if 'parent_group' in op and oid in PARENT_GROUPS:
+                problems.append(f'{oid}: parent_group in the batch and in parent_groups.py')
+            if not pg:
+                problems.append(f'{oid}: parent_group missing (group, independent or not_yet_collected, with a note)')
+                pg = ('', '')
+            row.update(parent_group=pg[0], parent_group_note=pg[1])
             for field, name in SCALARS.items():
                 f = op[field] if field not in OPTIONAL_SCALARS else op.get(field, SUBS.get(oid) if field == 'subs' else None) \
                     or ND(OPTIONAL_SCALARS[field])
@@ -120,6 +144,20 @@ def main():
                 row[f'{name}_source_url'] = f['source_url']
                 row[f'{name}_source_type'] = sourced(f['source_url'], f'{oid} {field}')
                 row[f'{name}_note'] = f['note']
+                if field == 'share':
+                    ss = 'not_applicable'
+                    if f['status'] == 'value':
+                        ss = op.get('share_source') or SHARE_SOURCE.get(oid) or \
+                            ('regulator' if row[f'{name}_source_type'] == 'government' else '')
+                        if ss not in SHARE_SOURCES:
+                            problems.append(f'{oid} share: share_source {ss!r} (regulator / company_reported)')
+                    elif 'share_source' in op or oid in SHARE_SOURCE:
+                        problems.append(f'{oid} share: share_source given for a not_disclosed share')
+                    row['mobile_customer_share_source'] = ss
+                if field == 'launch':
+                    gy = GSA_LAUNCH.get(oid)
+                    row['gsa_launch_year'] = gy[0] if gy else 'not_disclosed'
+                    row['gsa_launch_year_note'] = gy[1] if gy else ''
             for gen in ('ran5', 'ran4'):
                 label = '5G' if gen == 'ran5' else '4G'
                 row[f'{label.lower()}_ran_vendors'] = '; '.join(f"{r['vendor']} ({r['share_category']})" for r in op[gen])
@@ -169,7 +207,13 @@ def main():
             row['batch'] = batch
             panel.append(row)
 
-    problems += [f'subscriber_counts.py: {k} is not a coded operator' for k in sorted(set(SUBS) - {r['operator_id'] for r in panel})]
+    coded = {r['operator_id'] for r in panel}
+    problems += [f'subscriber_counts.py: {k} is not a coded operator' for k in sorted(set(SUBS) - coded)]
+    problems += [f'shen_2026_12_09.py: {k} is not a coded operator' for k in sorted((set(SHARE_SOURCE) | set(NETWORK_MODEL)) - coded)]
+    problems += [f'parent_groups.py: {k} is not a coded operator' for k in sorted(set(PARENT_GROUPS) - coded)]
+    with open('data/5g_census_operators.csv') as f:
+        census = {f"{r['country']}|{r['operator']}" for r in csv.DictReader(f)}
+    problems += [f'shen_2026_12_09.py GSA_LAUNCH: {k} is neither coded nor a census row' for k in sorted(set(GSA_LAUNCH) - coded - census)]
     first = sorted(r['operator_id'] for r in panel if r['batch'] == 'coded_batch1' and r['region'] != 'Western Europe'
                    and not r['added_at'])
     # Widened from 2 to 6 on 2026-11-15; the same seed extends the sample. Results: 5g_expansion/spotcheck_2026-11-15.csv.
@@ -195,9 +239,16 @@ def main():
         n = [r for r in panel if keep(r['operator_id'])]
         g = [r for r in gov if keep(r['operator_id']) and r['government_linked'] == 'yes']
         print(f"{label}: {len(n)} operators in {len({r['country'] for r in n})} countries; {len(g)} stakes "
-              f"({sum(1 for r in g if r['government_level'] == 'local')} local); "
+              f"({sum(1 for r in g if r['government_level'] == 'local')} local, "
+              f"{sum(1 for r in g if r['government_level'] == 'territory')} territory); "
               f"{sum(1 for r in ran if keep(r['operator_id']))} RAN rows; {sum(1 for r in switches if keep(r['operator_id']))} switches")
     print(f"not government-linked (pension_rule partial, not counted): {sum(1 for r in gov if r['government_linked'] == 'no')}")
+    for col in ('network_model', 'mobile_customer_share_source'):
+        print(f"{col}: " + ', '.join(f'{v} {sum(1 for r in panel if r[col] == v)}' for v in sorted({r[col] for r in panel})))
+    print(f"parent_group: {len({r['parent_group'] for r in panel})} values; independent "
+          f"{sum(1 for r in panel if r['parent_group'] == 'independent')}; not_yet_collected "
+          f"{sum(1 for r in panel if r['parent_group'] == 'not_yet_collected')}; gsa_launch_year filled "
+          f"{sum(1 for r in panel if r['gsa_launch_year'] != 'not_disclosed')}")
     if '--check' in sys.argv:
         print(f'check passed: {len(panel)} operators, {sum(1 for r in gov if r["government_linked"] == "yes")} stakes, {len(ran)} RAN rows, {len(switches)} switches; nothing written')
         return

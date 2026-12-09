@@ -217,6 +217,7 @@ SWEEP_IN_COVERED = {'Benin|Moov Africa Benin', 'Laos|Unitel', 'Sri Lanka|SLT-Mob
                     'Tajikistan|ZET-Mobile', 'Montenegro|m:tel'}
 
 # Leased/wholesale-network cases from Step 8: held for Prof. Shen with Next-Gen Infraco and YTL Yes, not census rows.
+# Superseded 2026-12-09: Prof. Shen's wholesale rule; see census_list.WHOLESALE_ADD and NOT_ADDED (kept for the record).
 SWEEP_HELD = {
     'South Africa|Cell C': 'retail 5G mainly on MTN/Vodacom networks per the sweep (pointer, not read); leased-network rule question',
     'South Africa|Comsol': 'wholesale 5G network sold through partner providers (soft launch; same question as Next-Gen Infraco)',

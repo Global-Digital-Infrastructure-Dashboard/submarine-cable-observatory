@@ -23,7 +23,11 @@ operator's gov_dropped list instead, so the exclusion is visible.
                      state_owned_company (the fifth type, for state-owned operating companies such as e&, VNPT or
                      Tojiktelecom; approved by Prof. Shen 2026-11-26). A municipality or other local government
                      holding shares itself is coded government_ministry with government_level = local.
-  government_level   national / local (Prof. Shen, 2026-11-26): local = a municipality, county or province
+  government_level   national / territory / local (Prof. Shen, 2026-11-26; territory added 2026-12-09): local = a
+                     municipality, county, province or state; territory = the government of a non-sovereign territory or
+                     dependency that is its own place in the census (French Polynesia for Vini/OPT; Greenland, the Faroe
+                     Islands, Jersey, Guernsey, the Isle of Man, Guam, Puerto Rico and the like). Hong Kong and Macau SAR
+                     government stakes are coded territory and flagged in the note ('FLAG: SAR government')
   owner_body         state_owned_company rows: the government body that holds the company (ministry, state
                      investment agency, ...), with its source owner_body_url; '' when not found
   pension_rule       pension_fund rows (Prof. Shen's rule, 2026-11-26): a pension or social-security fund is
@@ -53,9 +57,19 @@ HOLDER_TYPES = ('government_ministry', 'state_holding_company', 'sovereign_wealt
 LINK_BASES = ('stated_in_source', 'reference_list', 'not_government_linked')
 BOARD_SEAT = ('yes', 'none_found', 'not_checked')
 SOURCE_TYPES = ('company', 'government', 'research_industry_group', 'news', 'other')
-GOV_LEVELS = ('national', 'local')
+GOV_LEVELS = ('national', 'territory', 'local')
 PENSION_RULES = ('law_coverage', 'gov_appoints_board', 'both', 'partial')   # partial = not government-linked
-SAMPLE_STATUS = ('main', 'pilot_only')   # pilot_only: kept but outside the main sample (Ukraine, Prof. Shen 2026-11-26)
+SAMPLE_STATUS = ('main', 'pilot_only')
+# Network model (Prof. Shen, 2026-12-09). own_network: runs its own radio network. wholesale: a network that sells 5G capacity
+# to retail operators (DNB, UNN, beCloud, Next-Gen Infraco, Comsol, NBN Co), its own row. retail_on_wholesale: sells 5G to
+# paying customers on a wholesale network; wholesale_network names it ('not_applicable' for every other row). A
+# retail_on_wholesale row's 5G RAN and core vendors are the network's, coded as the network's rows with the note 'via <network>'.
+NETWORK_MODELS = ('own_network', 'wholesale', 'retail_on_wholesale')
+# Share source (Prof. Shen, 2026-12-09): regulator (the regulator's figure, whoever republishes it; always wins) /
+# company_reported (the operator's or its parent's own stated share, used only where no regulator figure exists). Never a
+# share computed by combining separate company reports. third_party: first-half rows (coded before this rule) whose share
+# is an analyst, NGO, academic or another operator's figure; kept for now and flagged for the share-gap sweep.
+SHARE_SOURCES = ('regulator', 'company_reported', 'third_party')   # pilot_only: kept but outside the main sample (Ukraine, Prof. Shen 2026-11-26)
 
 # Canonical vendor names. A contract counterparty or predecessor company (NSN Israel, Alcatel-Lucent) is
 # coded as the vendor group, and the name as found goes in the note.
@@ -78,7 +92,7 @@ SOURCE_TYPES_BY_DOMAIN = {
         'ca.go.ke', 'vpcp.chinhphu.vn', 'gub.uy', 'ttparliament.org', 'nbim.no', 'itu.int', 'ilr.lu', 'gov.uz',
         'mst.gov.vn', 'mic.gov.vn', 'imda.gov.sg', 'cs.gov.tj', 'openinfo.uz',
         # pension and social-security funds and statute databases (Prof. Shen's pension rule, 2026-11-26)
-        'ssc.gov.jo', 'lom.agc.gov.my', 'lovdata.no', 'riksdagen.se', 'daman.gov.qa', 'api.sejm.gov.pl',
+        'ssc.gov.jo', 'lom.agc.gov.my', 'lloc.gov.bh', 'decree.om', 'lovdata.no', 'riksdagen.se', 'daman.gov.qa', 'api.sejm.gov.pl',
     ],
     'research_industry_group': [
         'inss.org.il', 'freedomhouse.org', 'gsma.com', 'oxfordbusinessgroup.com', 'library.oapen.org',
@@ -152,7 +166,17 @@ PENSION_FUNDS = {
     'Public Institution for Social Security': ('both',
         'https://www.pifss.gov.kw/sites/En/pages/abouttaminat/ourjourney.aspx'),
     'Fiji National Provident Fund': ('law_coverage', 'https://www.myfnpf.com.fj/about-us/'),
+    # Prof. Shen, 2026-12-09: Korea's NPS (National Pension Act, KLRI; census12), Argentina's ANSES-FGS (created by Decreto
+    # 897/2007 and administered by ANSES, a state agency; census08) and Bahrain's SIO (Law No. 3 of 2008, art. 2: manages the
+    # government-employee and social-insurance funds; board appointed by decree on the Prime Minister's nomination; census06).
+    'National Pension Service': ('both', 'https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=68719'),
+    'Fondo de Garantía de Sustentabilidad': ('gov_appoints_board',
+        'https://www.argentina.gob.ar/normativa/nacional/norma-130056/texto'),
+    'Social Insurance Organization (Bahrain)': ('both', 'https://www.lloc.gov.bh/Legislation/HTM/K0308'),
 }
+# Checked 2026-12-09 and NOT coded: Samoa National Provident Fund (its Act and site could not be read: PacLII and snpf.ws
+# refuse automated fetches); Oman's public pension funds were merged into the Social Protection Fund (Royal Decree 50/2023,
+# decree.om, art. II), but neither Omantel's 2025 report nor any Vodafone Oman filing read names the fund as a shareholder.
 # Also checked 2026-11-26 and NOT meeting the rule as written: the Botswana Public Officers Pension Fund (registered under the
 # general Pensions and Provident Funds Act 1987 rather than set up by its own law; the government nominates 5 of its 13
 # trustees, not the board; bpopf.co.bw About and Fund Rules pages). Prof. Shen (2026-11-26): code it pension_rule = partial,

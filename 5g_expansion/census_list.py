@@ -10,7 +10,9 @@ mobile and FWA) are the only basis; Stage 3 research confirms each launch from p
 operator between main and pilot_only, or out.
 
 list_source records where each operator came from, for later reconciliation against GSA's list (~360 operators,
-147 countries).
+147 countries). network_model / wholesale_network (Prof. Shen, 2026-12-09): for the GSA count a wholesale network counts
+once as an operator, and retail_on_wholesale rows are reported beside the count, not in it (DATA_DICTIONARY.md). The
+reconciliation only counts; it never removes a row or a country.
 
   python3 5g_expansion/census_list.py WIKI_JSON OUT_CSV
 WIKI_JSON: the MediaWiki parse API output (formatversion=2) for List_of_5G_NR_networks; its revid goes in list_source.
@@ -47,9 +49,8 @@ TERRITORIES = ['Reunion', 'Saint-Martin', 'Puerto Rico US Virgin Islands', 'Berm
                'British Virgin Islands', 'Saint Barthélemy']
 # Known list-stage questions for the inclusion rule (no research: these are what the Wikipedia row itself shows).
 FLAGS = {
-    'Malaysia|DNB': 'CHECK own-network/retail rule: DNB is a wholesale 5G network; Wikipedia lists CelcomDigi, Maxis, TM, '
-                    'U Mobile and Yes as leasing it (only U Mobile has its own row, building its own network in 2026); '
-                    'whether DNB or its retail users qualify is a researcher decision',
+    'Malaysia|DNB': 'wholesale 5G network (Prof. Shen, 2026-12-09); its retailers are rows of their own (WHOLESALE_ADD)',
+    'Malaysia|U Mobile': 'CHECK network_model: U Mobile sold 5G on DNB before building its own network (2026); coded own_network unless the coder finds otherwise',
     'Taiwan|Asia Pacific Telecom': 'CHECK still a separate operator in 2026 (Wikipedia notes RAN-sharing with FET)',
     'Taiwan|Taiwan Star': 'CHECK still a separate operator in 2026',
     'Nepal|Nepal Telecom': 'CHECK no status colour or date on the list',
@@ -140,11 +141,56 @@ GSA_ADD += [
               f'{GSA_SA_NOV}: {SA_FIRSTS}', territory=True),
 ]
 
-# Held for Prof. Shen (leased-network rule question only): NOT census rows. Printed on every run so they stay visible.
-HELD = {
-    'Ghana|Next-Gen Infraco': f'wholesale shared 5G network (leased-network rule question); {GSA_APR}',
-    'Malaysia|YTL Yes': ("leases DNB's network (leased-network rule question, with Next-Gen Infraco); GSA, State of the Market, "
-                         "Apr 2026, p.8 names its 5G SA launch"),
+# Wholesale networks (Prof. Shen, 2026-12-09): a wholesale 5G network is its own row (network_model 'wholesale'), and an
+# operator that sells 5G to paying customers on one is a row too ('retail_on_wholesale', wholesale_network = the network). Retail
+# ISPs that resell a fixed-wireless network are not added. These replace the old HELD list. Sources were read 2026-12-09
+# (copies in data/5g_direct/partA/wholesale/); statuses are provisional, as for every census row, and Stage 3 confirms them.
+UNN_SRC = ("https://unn.com.bn/brunei-darussalam-is-5g-ready (22 Jun 2023): 'AITI together with Unified National Networks (UNN), "
+           "Datastream Digital (DST), Imagine, and Progresif' ... '5G Mobile Services are now available nationwide'")
+DNB_SRC = "Wikipedia, List of 5G NR networks (revision 1379748547): CelcomDigi, Maxis, TM (unifi) and Yes listed as leasing DNB's network"
+WHOLESALE_SET = {   # existing census rows: (network_model, wholesale_network)
+    'Malaysia|DNB': ('wholesale', 'not_applicable'),
+    'Belarus|A1': ('retail_on_wholesale', 'beCloud'),
+    'Belarus|MTS': ('retail_on_wholesale', 'beCloud'),
+}
+# (region, country, operator, network_model, wholesale_network, sample_status_note, basis, source, flag)
+WHOLESALE_ADD = [
+    ('Asia-Pacific', 'Malaysia', 'CelcomDigi', 'retail_on_wholesale', 'DNB', '', 'retails 5G on DNB', DNB_SRC, ''),
+    ('Asia-Pacific', 'Malaysia', 'Maxis', 'retail_on_wholesale', 'DNB', '', 'retails 5G on DNB', DNB_SRC, ''),
+    ('Asia-Pacific', 'Malaysia', 'unifi Mobile', 'retail_on_wholesale', 'DNB', '', 'retails 5G on DNB (TM)', DNB_SRC, ''),
+    ('Asia-Pacific', 'Malaysia', 'YTL Yes', 'retail_on_wholesale', 'DNB', '', 'retails 5G on DNB',
+     DNB_SRC + "; GSA, State of the Market, Apr 2026, p.8 names YTL Communications (Yes) among the quarter's 5G SA launches", ''),
+    ('Asia-Pacific', 'Brunei', 'DST', 'retail_on_wholesale', 'UNN', '', 'retails 5G on UNN (UNN is a first-half panel row)', UNN_SRC, ''),
+    ('Asia-Pacific', 'Brunei', 'imagine', 'retail_on_wholesale', 'UNN', '', 'retails 5G on UNN', UNN_SRC, ''),
+    ('Asia-Pacific', 'Brunei', 'Progresif', 'retail_on_wholesale', 'UNN', '', 'retails 5G on UNN', UNN_SRC, ''),
+    ('Central Asia & Eastern Europe', 'Belarus', 'beCloud', 'wholesale', 'not_applicable', '', 'state wholesale 5G network',
+     "https://myfin.by/article/belarus/v-grodno-zarabotal-5g-ot-becloud-nazvany-pervye-rajony-s-novoj-setu-48948: 'beCloud запустил "
+     "сеть пятого поколения в Беларуси в Минске, Гомеле, Бресте, Витебске и Могилеве в январе 2026 года'", ''),
+    ('Central Asia & Eastern Europe', 'Belarus', 'life:)', 'retail_on_wholesale', 'beCloud', '', 'retails 5G on beCloud',
+     'list-gap sweep pointer: reform.news/en/life-launches-5g-network/ (not read)',
+     'CHECK: a paid 5G offer is not yet confirmed from a source read'),
+    ('Africa', 'Ghana', 'Next-Gen Infraco', 'wholesale', 'not_applicable', '', 'shared wholesale 5G network', GSA_APR,
+     "CHECK: Graphic.com.gh reports that operators 'have yet to lease capacity'; Developing Telecoms (2026) reports MTN Ghana and "
+     "Telecel got their own 5G licences when 'the existing wholesale exclusivity deal' was scrapped; no retailer on NGIC found"),
+    ('Africa', 'South Africa', 'Comsol', 'wholesale', 'not_applicable', 'fixed-wireless only', 'wholesale 5G FWA network',
+     "https://www.zawya.com/en/press-release/africa-press-releases/comsol-enters-wholesale-5g-home-broadband-market-with-backing-from-"
+     "new-shareholders-462340: 'purpose-built 5G-Advanced fixed wireless access (FWA) network. Wholesale model enables established ISPs, "
+     "MVNOs, WISPs and new market entrants'", 'CHECK: commercial (paid) service date; the release describes a buildout'),
+    ('Asia-Pacific', 'Australia', 'NBN Co', 'wholesale', 'not_applicable', 'fixed-wireless only', 'wholesale fixed-wireless network using 5G',
+     "nbnco.com.au media statement (nbn and Ericsson long-range fixed wireless): 'nbn and Ericsson have deployed 5G mmWave equipment to "
+     "approximately 850 of the 2,300 network sites within the nbn Fixed Wireless network'", 'CHECK: date paying end users could first use 5G'),
+]
+WHOLESALE_IN_COVERED = {'Brunei|DST', 'Brunei|imagine', 'Brunei|Progresif'}
+# Held cases where the wholesale rule does not clearly fit (Prof. Shen: apply it only where it clearly fits). Not census rows.
+NOT_ADDED = {
+    'South Africa|Cell C': ("MVNO rule: TechCentral ('Cell C launches 5G'): Cell C 'runs on roaming agreements with both of South Africa's "
+                            "largest mobile operators rather than building its own radio network'; MTN and Vodacom are own-network operators, "
+                            "not wholesale networks"),
+    'Belgium|DIGI': ("not a wholesale network case: Proximus (28 Aug 2023) sells DIGI and Citymesh 'wholesale access on its mobile network' "
+                     "while InSky builds DIGI's and Citymesh's own infrastructure; Belgium is a first-half country, so DIGI is for the "
+                     "four-operator-limit backfill"),
+    'Ghana|MTN, Telecel': "own 5G licences (Developing Telecoms, 2026), launches not yet read: for the list-gap follow-up, not NGIC retailers",
+    'Retail ISPs on Comsol and NBN Co': 'not added (Prof. Shen: no retail ISPs that resell a fixed-wireless network)',
 }
 # Notes that start with 'FWA' plus a band footnote, or put FWA after a footnote mark, are ambiguous on Wikipedia
 # (the footnote may refer to one band); only a bare 'FWA' note is read as fixed-wireless only.
@@ -183,8 +229,9 @@ def parse(path):
 
 def main():
     revid, rows = parse(sys.argv[1])
+    # First-half countries only: once Stage 3 rows are written to the panel, their countries must not count as covered.
     with open('data/5g_expansion_panel.csv') as f:
-        covered = {r['country'] for r in csv.DictReader(f)}
+        covered = {r['country'] for r in csv.DictReader(f) if not r['batch'].startswith('coded_batch_census')}
     region_of = {c: reg for reg, cs in REGIONS.items() for c in cs}
     source = f'Wikipedia, List of 5G NR networks (revision {revid}, fetched 2026-11-26)'
     out = []
@@ -265,6 +312,20 @@ def main():
                         list_flag='' if status == 'main' else 'CHECK: launch not confirmed as a dated commercial launch',
                         gsa_note='', list_source=f'{SWEEP}: {lsrc} (sole source)'))
         have.add(key)
+    for reg, country, op, nm, wn, ssn, basis, src, flag in WHOLESALE_ADD:
+        key = f'{country}|{op}'
+        assert key not in have and (country in covered) == (key in WHOLESALE_IN_COVERED), key
+        out.append(dict(region=reg, country=country, operator=op, wiki_section='', territory=country in TERRITORIES,
+                        provisional_sample_status='main', sample_status_note=ssn,
+                        qualification_basis=f'wholesale rule (Prof. Shen, 2026-12-09): {basis}', wiki_status='not_listed',
+                        wiki_launch_dates='', wiki_notes='', list_flag=flag, gsa_note=GSA_APR if 'Infraco' in op else '',
+                        list_source=src, network_model=nm, wholesale_network=wn))
+        have.add(key)
+    for o in out:
+        nm = WHOLESALE_SET.get(f"{o['country']}|{o['operator']}", ('own_network', 'not_applicable'))
+        o.setdefault('network_model', nm[0])
+        o.setdefault('wholesale_network', nm[1])
+    assert set(WHOLESALE_SET) <= have, set(WHOLESALE_SET) - have
     assert not [o for o in out if o['region'] == 'UNMAPPED'], [o['country'] for o in out if o['region'] == 'UNMAPPED']
     with open(sys.argv[2], 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
@@ -272,10 +333,10 @@ def main():
         w.writerows(out)
     allc = {r['country'] for r in rows}
     print(f'Wikipedia revision {revid}: {len(rows)} operator rows in {len(allc)} countries/territories')
-    held = {**HELD, **SWEEP_HELD}
-    assert not set(held) & {f"{o['country']}|{o['operator']}" for o in out}, 'a held operator is in the census'
-    for k, v in held.items():
-        print(f'HELD for Prof. Shen, not in the list: {k}: {v[:110]}...')
+    for k, v in NOT_ADDED.items():
+        print(f'wholesale rule, not added: {k}: {v[:90]}...')
+    counts = {m: sum(1 for o in out if o['network_model'] == m) for m in ('own_network', 'wholesale', 'retail_on_wholesale')}
+    print('network_model:', counts)
     print(f'already covered: {len(allc & covered)} countries; remaining: {len({o["country"] for o in out})} '
           f'({sum(1 for o in out if o["territory"])} territory rows)')
 
