@@ -48,21 +48,38 @@ FLAGS = {
     'Taiwan|Taiwan Star': 'CHECK still a separate operator in 2026',
     'Nepal|Nepal Telecom': 'CHECK no status colour or date on the list',
 }
-# GSA free summary reports (researcher decisions 2026-12-03). GSA_APR = GSA 'State of the Market', Apr 2026, which names the
-# 2026 commercial launches; GSA_AUG = GSA 'Public Networks and Operators' summary, Aug 2026 (data to 18 Aug 2026), p.5, which
-# names the 5G SA launches since the previous report. Held, NOT added: Next-Gen Infraco (Ghana), a wholesale shared network,
-# is with Prof. Shen. OPT (New Caledonia) is only planned per GSA_APR.
-GSA_APR = "GSA, State of the Market, Apr 2026: listed among the 2026 commercial 5G launches"
+# GSA free summary reports (researcher decisions 2026-12-03). GSA_APR = GSA 'State of the Market', Apr 2026
+# (GSA_SotM_Report_April_2026_V3.1.pdf, data correct to end Mar 2026 per p.3), p.4, which names all six 2026 commercial
+# launches; checked against the PDF 2026-12-08 (it was first coded from a researcher's summary). GSA_AUG = GSA 'Public
+# Networks and Operators' summary, Aug 2026 (data to 18 Aug 2026), p.5, which names the 5G SA launches since the previous
+# report. Held, NOT added: Next-Gen Infraco (Ghana), a wholesale shared network, is with Prof. Shen. OPT (New Caledonia) is
+# only planned: GSA_APR p.4, 'OPT in New Caledonia is planning to introduce a 5G commercial service in the near future.'
+# The other two p.4 names are first-half countries (data/5g_expansion_panel.csv), not census rows: Al Madar (Libya) and
+# Babilon Mobile (Tajikistan).
+GSA_APR = ("GSA, State of the Market, Apr 2026 (data to end Mar 2026), p.4: 'In 2026, 6 operators have launched a 5G "
+           "commercial service, including Djezzy (OptimumTelecom) in Algeria, Smart Axiata in Cambodia, Next-Gen Infraco "
+           "in Ghana, Al Madar in Libya, Digicel in Samoa and Babilon Mobile in Tajikistan.'")
 GSA_AUG = "GSA, Public Networks and Operators summary, Aug 2026 (data to 18 Aug 2026), p.5: 5G SA launched since the previous report"
 # A GSA-confirmed commercial launch moves a Wikipedia pre-commercial row to main.
-GSA_MAIN = {'Algeria|Djezzy': 'Djezzy (GSA: Djezzy/OptimumTelecom)', 'Cambodia|Smart': 'Smart Axiata'}
+GSA_MAIN = {'Algeria|Djezzy': 'Djezzy (GSA: Djezzy (OptimumTelecom))', 'Cambodia|Smart': 'Smart Axiata'}
 GSA_SA = {'Armenia|MTS': 'Vivacell-MTS', 'India|Airtel': 'Bharti Airtel', 'Slovenia|Telekom': 'Telekom Slovenije'}
 # Operators not on the Wikipedia revision, with GSA as the only list source.
 GSA_ADD = [dict(region='Asia-Pacific', country='Samoa', operator='Digicel', wiki_section='', territory=False,
                 provisional_sample_status='main', sample_status_note='',
                 qualification_basis='not on the Wikipedia list; GSA names it as a 2026 commercial launch',
                 wiki_status='not_listed', wiki_launch_dates='', wiki_notes='', list_flag='', gsa_note=GSA_APR,
+                list_source=GSA_APR + ' (sole source)'),
+           # Researcher decision 2026-12-08: same treatment as Digicel Samoa. Tajikistan is a first-half country (Tcell and
+           # MegaFon are in data/5g_expansion_panel.csv), so this is the one census row in a covered country; it is researched
+           # in Stage 3 with the rest of the census and then joins the panel.
+           dict(region='Central Asia & Eastern Europe', country='Tajikistan', operator='Babilon Mobile', wiki_section='',
+                territory=False, provisional_sample_status='main', sample_status_note='',
+                qualification_basis='not on the Wikipedia list; GSA names it as a 2026 commercial launch (launch year 2026 '
+                                    'per GSA); Tajikistan is a first-half country, the other operators are in the panel',
+                wiki_status='not_listed', wiki_launch_dates='', wiki_notes='', list_flag='', gsa_note=GSA_APR,
                 list_source=GSA_APR + ' (sole source)')]
+# GSA_ADD rows allowed in a country the first-half panel already covers.
+GSA_ADD_IN_COVERED = {'Tajikistan|Babilon Mobile'}
 # Notes that start with 'FWA' plus a band footnote, or put FWA after a footnote mark, are ambiguous on Wikipedia
 # (the footnote may refer to one band); only a bare 'FWA' note is read as fixed-wireless only.
 AMBIGUOUS_FWA = re.compile(r'^(FWA\s*†|†\s*FWA)')
@@ -135,7 +152,10 @@ def main():
                         list_flag=flag, gsa_note=gsa_note, list_source=src))
     seen = {f"{o['country']}|{o['operator']}" for o in out}
     assert set(GSA_MAIN) | set(GSA_SA) <= seen, (set(GSA_MAIN) | set(GSA_SA)) - seen
-    assert not [a for a in GSA_ADD if a['country'] in covered or f"{a['country']}|{a['operator']}" in seen]
+    for a in GSA_ADD:
+        key = f"{a['country']}|{a['operator']}"
+        assert key not in seen, key
+        assert (a['country'] in covered) == (key in GSA_ADD_IN_COVERED), key
     out += GSA_ADD
     assert not [o for o in out if o['region'] == 'UNMAPPED'], [o['country'] for o in out if o['region'] == 'UNMAPPED']
     with open(sys.argv[2], 'w', newline='') as f:

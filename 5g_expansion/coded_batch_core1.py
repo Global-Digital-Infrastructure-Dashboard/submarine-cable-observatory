@@ -183,7 +183,10 @@ OPERATORS = [
                R('Nokia', 'some', LR_BELLE, "about 45%: 'appears to have used Nokia in areas where Huawei is not its supplier' (basis: areas/sites not served by Huawei; Light Reading, 23 Jul 2020). Verified 2026-11-24")],
          gov=[], gov_note='no state holder found (Altice France / Next Alt, private)', gov_dropped=[],
          core=V('Nokia', 'https://static.s-sfr.fr/AlticeFrance/publications/Investors/Esg/2025/sfr-alticefrance-dpef-2024-en-250429.pdf',
-                'Nokia supports the rollout of its latest-generation core including 5G SA (Altice France sustainability disclosure, Apr 2025)'),
+                'Nokia supports the rollout of its latest-generation core including 5G SA (Altice France sustainability disclosure, Apr 2025). '
+                "5G SA launched in 4Q25: GSA, State of the Market, Apr 2026 (data to end Mar 2026), p.8: 'Similarly, UCOM in Armenia, "
+                "Altice (SFR) in France and YTL Communications (Yes) in Malaysia have also launched a 5G SA service during the quarter.' "
+                "[notes only, core_architecture untouched, same rule as the Aug 2026 GSA SA notes]"),
          first_contract=ND(), vendor_operates=ND(),
          switches=[S('RAN', '4G', 'Huawei', 'Nokia', '2021-03', 'not_confirmed', TT_PHASE,
                      "removal of Huawei 4G from dense areas, switching to Nokia (Mar 2021). UNVERIFIED: the article body could not be "

@@ -55,6 +55,9 @@ TELIA_AR25 = 'https://www.teliacompany.com/downloads/u5c1v3pt22v8/5rdR72LuLgRQ5G
 LR_TELIA_CORE = 'https://www.lightreading.com/5g/telia-picks-nokia-for-standalone-5g-core-in-six-markets'
 TELIA_CORE_NOTE = ("Light Reading (21 Oct 2020), verified 2026-11-24: Telia's CEO says Nokia 'is our sole supplier of 5G standalone core "
                    "in all markets'; the six markets include Estonia and Lithuania")
+# April 2026 GSA SA launch, notes only (core_architecture untouched; same rule as the Aug 2026 GSA SA notes).
+GSA_APR_SA_LT = ("5G SA launched Dec 2025: GSA, State of the Market, Apr 2026 (data to end Mar 2026), p.8: 'In 4Q25, 11 operators "
+                 "were investing in 5G SA services, with Sweden and Telia Lietuva having launched a 5G SA service in December 2025.'")
 NOKIA_TELE2_BALTICS = 'https://www.nokia.com/newsroom/nokia-and-tele2-expand-5g-partnership-in-the-baltics/'
 TELE2_BALTICS_NOTE = ("Nokia release (Jan 2022): 'Nokia is the incumbent and sole supplier in the deal' to modernize Tele2's nationwide "
                       "radio network in Estonia, Latvia and Lithuania (basis: Baltic 5G RAN deal; verified 2026-11-23 in batch 3 for Latvia)")
@@ -255,7 +258,7 @@ OPERATORS = [
                  "equipment'; the RAN upgrade begun in 2021 covered nearly 1,650 base stations (basis: whole mobile network, 2023)")],
          gov=telia_gov(TELIA_AR25, '2025-12-31', chain='Telia Company AB 88.15% of Telia Lietuva (itself listed on Nasdaq Vilnius)', parent_pct=88.15),
          gov_dropped=[],
-         core=V('Nokia', LR_TELIA_CORE, TELIA_CORE_NOTE),
+         core=V('Nokia', LR_TELIA_CORE, TELIA_CORE_NOTE + '. ' + GSA_APR_SA_LT),
          first_contract=V('2020-10', LR_TELIA_CORE, 'Nokia SA core deal covering Lithuania announced Oct 2020 (Ericsson RAN partnership 3 Nov 2020)'),
          vendor_operates=ND(),
          switches=[S('RAN', '4G', 'Huawei', 'Ericsson', '2020-11-03', '2023', LR_TELIA_LT,
