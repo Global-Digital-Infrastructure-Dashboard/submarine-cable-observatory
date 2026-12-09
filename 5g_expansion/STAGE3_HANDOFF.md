@@ -11,15 +11,15 @@ Updated 2026-12-09. The previous session stopped because the usage limit was clo
   (rounds 3–13).
 - New rules are in the brief: helpers run on Haiku, and coders read only matching pages using `5g_expansion/pdf_pages.py`.
 
-## Interrupted (rerun)
-- **Round 2 (census07–10)**: 4 Opus coders were running and had written no batch files when the session stopped. Check
-  for `coded_batch_census07..10.py`. Whatever is missing must be recoded. Any pages saved in `data/5g_direct/census07..10/`
-  can be reused. Under the new rules, rerun as 2 coders at a time (07+08, then 09+10).
+## In progress
+- **Round 2 (census07–10)**: 4 Opus coders were still running at 09:40 on 2026-12-09, with pages being saved. If this
+  session ends before they report, check for `coded_batch_census07..10.py`. Whatever is missing must be recoded,
+  reusing the pages in `data/5g_direct/census07..10/`, 2 coders at a time (07+08, then 09+10).
 - **Round-1 follow-up retrofit: DONE**, committed 4bc645d (stakes 244 -> 249). Coordinator to-do: add PIFSS (Kuwait,
   pension_rule both) to schema.PENSION_FUNDS, but only when no coder is running.
 
 ## Next
-1. Finish round 2 and the retrofit. Run `--check`, then commit and push to main.
+1. Finish round 2. Run `--check`, then commit and push to main.
 2. Round 3: census11 runs on **Sonnet** and census12 on **Opus**. Then spot-check about **10 facts per batch** against
    the saved pages: about 3 RAN share categories (all/most/some/small), 3 market shares, 3 gov stakes and 1 launch year.
    Pick them with a fixed seed. Log them to `spotcheck_2026-12-DD_round3.csv` and report the results side by side. Keep
