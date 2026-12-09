@@ -55,6 +55,7 @@ Batch notes:
 """
 from schema import E_AND_AR, G, ND, R, S, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (Optus share, launch notes)
 CODED_AT = '2026-12-09'
 
 ATH_AR26 = 'https://announcements.spx.com.fj/ftp/news/9102026152738ATH.PDF'
@@ -164,7 +165,7 @@ OPERATORS = [
                   "No source read gives the launch date. Royal Gazette (6 Aug 2025): 'The launch of Digicel 5G+ also came with a new suite "
                   "of postpaid plans'; Royal Gazette (29 Jul 2025): 'Digicel Bermuda has enhanced its island-wide 5G+ network' for Cup "
                   "Match (both verified). Paying customers used it by Jul 2025; an earlier start is not excluded ('data usage ... increased "
-                  "eightfold ... year-over-year'). The census row's Jul 2025 is from the Wikipedia list. Flagged"),
+                  "eightfold ... year-over-year'). The census row's Jul 2025 is from the Wikipedia list. Flagged" + ". One follow-up search (2026-12-09) found no operator source for an earlier paid offer (only a travel site, not cited); kept"),
          ran5=[], ran5_note='no 5G RAN vendor named in any source read',
          ran4=[], ran4_note=("no Bermuda 4G vendor named; Digicel's 2020 SEC filing names Huawei, Ericsson, ZTE and Alcatel as group-wide "
                              "suppliers without allocating markets; an Ericsson-to-ZTE swap appears only in a personal LinkedIn profile"),
@@ -198,7 +199,8 @@ OPERATORS = [
          launch=V(2024, DP_SAMOA_5G,
                   "Digicel Pacific (Monday 8 Jul 2024): 'five 5G sites going live in the Apia CBD today, kicking off its 5G rollout and "
                   "offering customers the opportunity to connect to 5G' (verified). CONFLICT: GSA's State of the Market (Apr 2026) lists "
-                  "Digicel Samoa among the 2026 commercial launches (census row); same kind of question as Al-Madar, held for Prof. Shen"),
+                  "Digicel Samoa among the 2026 commercial launches (census row); same kind of question as Al-Madar. Launch rule (Prof. Shen, 2026-12-09): the operator's own announcement wins, so 2024 stands; "
+                  "GSA's 2026 is in gsa_launch_year"),
          ran5=[R('Nokia', 'not_disclosed', DP_SAMOA_READY,
                  "Digicel Samoa (11 Mar 2024): 'it is working with Nokia to upgrade cell tower sites' for 5G; Nokia: 'Our industry-leading "
                  "AirScale portfolio ... will bring enhanced mobile broadband services' (verified); no share wording")],
@@ -285,8 +287,11 @@ OPERATORS = [
                           "was announced on October 24, 2018 at an event in Canberra' (page header 23 Oct 2018; verified)"),
          vendor_operates=ND("the 2025 Ericsson deal adds network-management automation, not outsourced operation")),
     dict(region='Asia-Pacific', country='Australia', operator_name='Optus', name_note="Singtel Optus Pty Limited (Singtel's wholly-owned subsidiary)",
-         share=ND(AU_SHARE_ND + ". Optus's own figure (not coded): Singtel FY2026 MD&A 'Mobile customer market share 31.1%' at 31 Mar 2026 "
-                  "(31.0% a year earlier), 'Based on latest available market share either as at the end of June or December'; flagged"),
+         share=V(31.1, OPTUS_MDA,
+                 "company_reported (Prof. Shen, 2026-12-09: the operator's own share where no regulator figure can be read). Singtel FY2026 "
+                 "MD&A, Australia product drivers, 31 Mar 2026: 'Mobile customer market share (5) 31.1%' (31.0% a year earlier); note 5: 'Based "
+                 "on latest available market share either as at the end of June or December' (verified), so the year is 2025. " + AU_SHARE_ND +
+                 ". The ACCC communications market report 2024-25 would win if read (URL in STAGE3_HANDOFF.md)", 2025),
          subs=V(10722000, OPTUS_MDA,
                 "Singtel FY2026 MD&A, Australia product drivers: mobile customers (000s) prepaid 3,867, postpaid 5,808, connected devices "
                 "(data-only SIMs) 1,047, total 10,722 at 31 Mar 2026 (verified)", '2026-03-31'),
@@ -328,7 +333,8 @@ OPERATORS = [
          launch=V(2020, VF_AU_5G,
                   "Vodafone network history: '2020 The first Vodafone 5G sites are switched on in areas of Sydney, Melbourne, Brisbane, "
                   "Adelaide, Canberra and Perth' (verified); SMH (30 Dec 2019): the Parramatta 5G sites 'will be the first sites available for "
-                  "the mobile provider's customers'. Neither says paying customers used 5G in 2020 in so many words; flagged"),
+                  "the mobile provider's customers'. Neither says paying customers used 5G in 2020 in so many words; flagged. One follow-up search (2026-12-09): VHA's 5 Mar 2020 release "
+                  "says only that it 'will switch on its first 5G sites within weeks' (no plan or price wording); flag kept"),
          ran5=[R('Nokia', 'not_disclosed', NOKIA_VHA,
                  "Nokia (30 Dec 2019): Vodafone Hutchison Australia deal 'including 5G radio access network (RAN), IP/Optical, Microwave, "
                  "deployment and managed services, as well as software' (verified)")],

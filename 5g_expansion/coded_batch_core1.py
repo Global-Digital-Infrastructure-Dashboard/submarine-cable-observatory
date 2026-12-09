@@ -65,9 +65,9 @@ def vod_gov(chain='', parent_pct=None, note=''):
 
 def tef_gov(chain='', parent_pct=None):
     return [G('Spain', 'Sociedad Estatal de Participaciones Industriales (SEPI)', 'state_holding_company', 10.0, 'Telefónica, S.A.', 'via_parent',
-              '2025-12-31', TEF_CGR, 'state link from data/state_holders.csv', link='reference_list', parent_pct=parent_pct, chain=chain),
+              '2025-12-31', TEF_CGR, "Telefónica IAGC 2025 (read 2026-12-09): 'Sociedad Estatal de Participaciones Industriales (10,00%), representado en el Consejo de Administración por el Consejero Dominical D. Carlos Ocaña Orbis'; state link from the holder's own name in the report (state holding company); previously reference_list", link='stated_in_source', link_url='https://www.telefonica.com/es/wp-content/uploads/sites/4/2026/02/Informe-Anual-Gobierno-Corporativo-2025.pdf', board_seat='yes', parent_pct=parent_pct, chain=chain),
             G('Saudi Arabia', 'Public Investment Fund', 'sovereign_wealth_fund', 9.97, 'Telefónica, S.A.', 'via_parent', '2025-12-31', TEF_CGR,
-              'state link from data/state_holders.csv', link='reference_list', parent_pct=parent_pct, chain=chain)]
+              "Telefónica IAGC 2025 (read 2026-12-09): PIF 9.97% indirect 'a través de Green Bridge Investment Company SCS (sociedad controlada por Saudi Telecom Company (STC) y esta, a su vez, controlada por Public Investment Fund)'; proprietary director D. Olayan M. Alwetaid appointed 'a propuesta de Green Bridge Investment Company SCS/ Stc'; state link from data/state_holders.csv", link='reference_list', board_seat='yes', parent_pct=parent_pct, chain=chain)]
 
 
 def orange_gov(basis='direct', chain='', parent_pct=None):

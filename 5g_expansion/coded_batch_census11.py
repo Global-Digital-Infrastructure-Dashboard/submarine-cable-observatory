@@ -33,6 +33,7 @@ Batch notes:
 """
 from schema import G, ND, R, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (au first contract, Docomo Pacific launch)
 CODED_AT = '2026-12-09'
 
 register(
@@ -108,11 +109,12 @@ OPERATORS = [
                 "Light Reading (10 Dec 2020): Ericsson 'has been selected to deploy a cloud-native dual-mode 5G core in KDDI's 5G standalone network' "
                 "(verified); 'not clear whether Nokia will also provide standalone 5G core technology'. The NSA-era EPC vendor is not named; "
                 "Nokia is described as an existing mobile-core supplier (Light Reading 2019)"),
-         first_contract=V('2015-11-25', LR_KDDI,
+         first_contract=V('2019-09-30', LR_KDDI,
                           "Light Reading (30 Sep 2019): Ericsson and KDDI 'have been collaborating on 5G since November 25, 2015, when they announced the "
                           "signing of a Memorandum of Understanding to advance the evolution of the latest mobile technology' (verified). The first "
                           "supply contract is the 30 Sep 2019 selection ('Under the agreement, Ericsson will supply KDDI with Radio Access Network "
-                          "equipment'). Coded to the 5G MoU as the first agreement; see the researcher question"),
+                          "equipment'). Coded to the 2019 supply contract (Prof. Shen, 2026-12-09: an MoU is not a supply contract); the 2015 MoU "
+                          "is the earlier 5G agreement (coded 2015-11-25 until 2026-12-09)"),
          vendor_operates=ND('no source read says a vendor operates or manages KDDI\'s network')),
     dict(region='Asia-Pacific', country='Japan', operator_name='NTT Docomo', name_note='NTT DOCOMO, INC. (100% subsidiary of NTT, Inc. since Dec 2020)',
          share=V(32.2, MIC, MIC_NOTE + ". 38.7% if MVNO contracts on Docomo's network are included. Docomo's own annual figure (42.3%, FY2024) includes MVNO and module "
@@ -174,7 +176,8 @@ OPERATORS = [
          launch=V(2019, NOKIA_DPAC,
                   "Nokia (19 Nov 2019): 'DOCOMO PACIFIC has launched the first operational 5G network in the region for enterprise customers in the villages of "
                   "Tamuning and Hagatna'; 'Nokia is enabling end-user (BtoB) commercial 5G services for enterprise customers on the islands of the Marianas' (verified). "
-                  "Consumer mobile 5G launched in Aug 2020 per a cached search (press report not readable); flagged"),
+                  "Consumer mobile 5G launched in Aug 2020 per a cached search (press report not readable). Launch rule (Prof. Shen, "
+                  "2026-12-09): business customers count, so 2019 stands; the vendor's release is used because no operator release was read"),
          ran5=[R('Nokia', 'not_disclosed', NOKIA_DPAC,
                  "Nokia (19 Nov 2019): 'Nokia is the primary vendor for DOCOMO PACIFIC' and the network uses 'Nokia's end-to-end 5G solution' (verified; no share category)")],
          ran5_note="no other 5G RAN vendor named in any source read",

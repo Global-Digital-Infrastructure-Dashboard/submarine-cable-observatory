@@ -42,6 +42,7 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (notes only)
 CODED_AT = '2026-12-09'
 
 register(
@@ -201,7 +202,7 @@ OPERATORS = [
          launch=V(2018, 'https://vodacom.com/news-article.php?articleID=4513',
                   "Vodacom (25 Aug 2018): 'created Africa's first standards-based, commercial 5G service in Lesotho using 3.5GHz "
                   "spectrum', 'to initially deliver Fixed-Wireless Access broadband services to two enterprise customers' "
-                  "(verified). Fixed wireless only; no mobile 5G launch date found"),
+                  "(verified). Fixed wireless only; no mobile 5G launch date found. Launch rule (Prof. Shen, 2026-12-09): business customers count and Vodacom calls the service commercial (the two customers are not named and it is not called a trial), so 2018 stands"),
          ran5=[], ran5_note=("no 5G RAN vendor named; Vodacom Lesotho's ESG snapshot FY2025: 'We partnered with Huawei to address "
                              "network outages and plan for future connectivity scenarios' (verified) is not a RAN supply statement"),
          ran4=[], ran4_note="no 4G vendor named (Vodacom Group's 2006/2008 reports name group-level radio suppliers only)",
@@ -410,7 +411,8 @@ OPERATORS = [
          first_contract=V('2021-12-13', 'https://itweb.africa/article/airtel-seychelles-partners-ericsson-on-turnkey-5g-project/lLn147mjg6bMJ6Aa',
                           "ITWeb (13 Dec 2021): Airtel Africa 'awarded Ericsson a turnkey project to relocate and modernise their "
                           "existing network and core services', which 'will prepare the service provider for VoLTE and 5G network "
-                          "infrastructure' (verified); a 5G-preparation agreement, the earliest found"),
+                          "infrastructure' (verified); a 5G-preparation agreement, the earliest found. Kept 2026-12-09: a supply contract (not an "
+                          "MoU, Prof. Shen's round-3 rule) that ITWeb's headline calls a 'turnkey 5G project'"),
          vendor_operates=ND('no managed-services arrangement found')),
     # ------------------------------------------------------------------ India: Airtel
     dict(region='Asia-Pacific', country='India', operator_name='Airtel', name_note='Bharti Airtel Limited',

@@ -62,6 +62,7 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (FLOW Cayman, SEPI/PIF, Movistar AR/CO, FGS)
 CODED_AT = '2026-12-09'
 
 LA = 'Latin America & Caribbean'
@@ -134,9 +135,9 @@ TEF_NOTE = ('state link from data/state_holders.csv; same row as the core1/core2
 
 def tef_gov(chain):
     return [G('Spain', 'Sociedad Estatal de Participaciones Industriales (SEPI)', 'state_holding_company', 10.0, 'Telefónica, S.A.',
-              'via_parent', '2025-12-31', TEF_CGR, TEF_NOTE, link='reference_list', chain=chain),
+              'via_parent', '2025-12-31', TEF_CGR, "Telefónica IAGC 2025 (read 2026-12-09): 'Sociedad Estatal de Participaciones Industriales (10,00%), representado en el Consejo de Administración por el Consejero Dominical D. Carlos Ocaña Orbis'; state link from the holder's own name in the report (state holding company); previously reference_list", link='stated_in_source', link_url='https://www.telefonica.com/es/wp-content/uploads/sites/4/2026/02/Informe-Anual-Gobierno-Corporativo-2025.pdf', board_seat='yes', chain=chain),
             G('Saudi Arabia', 'Public Investment Fund', 'sovereign_wealth_fund', 9.97, 'Telefónica, S.A.', 'via_parent', '2025-12-31',
-              TEF_CGR, TEF_NOTE, link='reference_list', chain=chain)]
+              TEF_CGR, "Telefónica IAGC 2025 (read 2026-12-09): PIF 9.97% indirect 'a través de Green Bridge Investment Company SCS (sociedad controlada por Saudi Telecom Company (STC) y esta, a su vez, controlada por Public Investment Fund)'; proprietary director D. Olayan M. Alwetaid appointed 'a propuesta de Green Bridge Investment Company SCS/ Stc'; state link from data/state_holders.csv", link='reference_list', board_seat='yes', chain=chain)]
 
 
 MILLICOM_NOTE = ("Millicom International Cellular S.A.: no government holder found. The cached 20-F search gives Atlas Investissement "
@@ -152,13 +153,19 @@ FGS_NOTE = ("Telecom Argentina integrated report 2025, capital stock table: 'ANS
             "resigned 30 Sep 2025). Controlling holders Fintech Telecom LLC and the Voting Trust are private. PENSION RULE (new fund, "
             "for the researcher): Decreto 897/2007 created the FGS of the public pay-as-you-go pension system; art. 5 gives its "
             "'administración operativa' to ANSES, and art. 7 makes its Comité de Administración de Inversiones the ANSES Executive "
-            "Director plus the Secretaries of Hacienda and of Finance. Coded gov_appoints_board; it was created by decree, not a law")
+            "Director plus the Secretaries of Hacienda and of Finance. Coded gov_appoints_board; it was created by decree, not a law. "
+            "Prof. Shen (2026-12-09): FGS meets the rule (gov_appoints_board) and is now in schema.PENSION_FUNDS. The 11.42% is from "
+            "Telecom Argentina's integrated report 2025 (31 Dec 2025); its 2025 Form 20-F could not be read (sec.gov refuses our "
+            "fetches), so the figure is not re-checked against the 20-F")
 
 OPERATORS = [
     # ------------------------------------------------------------------ Argentina: Movistar
     dict(region=LA, country='Argentina', operator_name='Movistar',
          name_note=('Telefónica Móviles Argentina S.A. (TMA, brand Movistar), 99.999625% owned by Telecom Argentina S.A. since 24 Feb '
-                    '2025 (formerly Telefónica)'),
+                    '2025 (formerly Telefónica)). Kept as a separate row (Prof. Shen, 2026-12-09): Telecom and Telefónica began working '
+                    "'como una única organización' on 1 Dec 2025 (Perfil, search only) and the legal merger is pending; Forbes Argentina "
+                    "(read 2026-12-09) says the filing 'no anuncia cambios de tarifas, planes ni marcas comerciales'. No source read says "
+                    'the two radio networks were merged; recheck in the follow-up pass'),
          share=V(24.4, ANC_AR,
                  "Autoridad Nacional de la Competencia, decision on Telecom's acquisition of Telefónica (June 2026): 'Prior to the "
                  "transaction, the domestic market had three players: AMX (Claro, 41.8%), Telecom (Personal, 33.8%) and Telefónica "
@@ -230,7 +237,9 @@ OPERATORS = [
     # ------------------------------------------------------------------ Colombia: Movistar
     dict(region=LA, country='Colombia', operator_name='Movistar',
          name_note=('Colombia Telecomunicaciones S.A. E.S.P. BIC (Coltel, brand Movistar), 100% Millicom since 27 Apr 2026 '
-                    '(Telefónica 67.5% bought 6 Feb 2026; La Nación 32.5% bought 27 Apr 2026)'),
+                    '(Telefónica 67.5% bought 6 Feb 2026; La Nación 32.5% bought 27 Apr 2026, also dplnews 27 Apr 2026). Kept as a '
+                    'separate row (Prof. Shen, 2026-12-09): no source read says the network or brand was merged into Tigo, though press '
+                    'reports (Oct 2026, search only) say Movistar will be renamed Tigo; recheck in the follow-up pass'),
          share=V(16.84, CRC_COMP,
                  "CRC documento soporte (2000-41-7-16), p.14: 'Con corte a diciembre de 2024, COMCEL registraba una participación de "
                  "51,65% en número de accesos, mientras que TIGO y MOVISTAR participaban con 21,59% y 16,84%, respectivamente' "
@@ -424,7 +433,8 @@ OPERATORS = [
          ran4=[], ran4_note="no 4G RAN vendor named (Huawei appears only on an aggregator page)",
          gov=[], gov_note=LLA_NOTE, gov_dropped=[],
          core=ND('no 5G core or NSA EPC vendor named'), first_contract=ND('no dated 5G vendor agreement found'),
-         vendor_operates=V(True, CWC_ERIC_MS,
+         vendor_operates=ND(
+                           "Rule 2026-12-09 (Prof. Shen; same standard as batch2 FLOW Jamaica): coded only where a source shows the deal covers the current network. Was True. "
                            "FLAGGED (dated). C&W release (12 Jul 2016): Ericsson 'Three-year contract for managed services of the Flow "
                            "mobile network in the North Caribbean region', 'including operating and managing the Flow mobile network and "
                            "field services', with 'corrective and preventive maintenance of the mobile core and radio equipment' and a "

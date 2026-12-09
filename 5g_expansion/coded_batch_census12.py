@@ -54,6 +54,7 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (launch rule, multi-vendor cores)
 CODED_AT = '2026-12-09'
 
 GLOBE_17A = 'https://edge.pse.com.ph/downloadFile.do?file_id=1898749'
@@ -85,8 +86,8 @@ MSIT_5GPLUS = 'https://msit.go.kr/ssm/file/fileDown.do?atchFileNo=30009&fileOrd=
 KR_LAUNCH_NOTE = ("MSIT, 5G+ Strategy (PDF p.14-15): 'Smart phone-based 5G was commercialized for the first time in the world (Apr. 3, 2019)'; "
                   "'5G commercialization was achieved for the first time in the world on April 3rd 2019' (verified). The same page: '5G "
                   "mobile network services based on mobile routers (dongles) were launched (Dec. 1, 2018) initially for corporate customers "
-                  "(B2B)'. The census row gives Dec 2018. FLAGGED: 2018 if the B2B router service counts (same open question as Vodacom "
-                  "Lesotho, census07)")
+                  "(B2B)'. The census row gives Dec 2018. Launch rule (Prof. Shen, 2026-12-09): business customers count, so the launch is "
+                  "the B2B router service of 1 Dec 2018 (coded 2019, the smartphone date, until 2026-12-09)")
 NPA = 'https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=68719'
 NPS_RULE_NOTE = ("Pension rule 'both' (founding law, National Pension Act, KLRI English translation): Art. 24 establishes the Service; "
                  "Art. 6 covers 'Korean citizens residing in the Republic of Korea over the age of 18 and below the age of 60' (law_coverage, "
@@ -137,7 +138,7 @@ OPERATORS = [
     dict(region='Asia-Pacific', country='South Korea', operator_name='LG U+', name_note='LG Uplus Corp. (LG Corp. 38.62%)',
          share=V(19.48, MSIT_SEP26, "LGU+ 11,048,165 / 56,701,457 customer-use handset lines. " + MSIT_TABLE, 2026),
          subs=V(11048165, MSIT_SEP26, 'MSIT customer-use handset lines (고객용), excl. tablets/wearables, IoT and other lines', '2026-09'),
-         launch=V(2019, MSIT_5GPLUS, KR_LAUNCH_NOTE + "; LG U+'s demonstration in MSIT's list: 'LS Mtron (remote-controlled tractor)'"),
+         launch=V(2018, MSIT_5GPLUS, KR_LAUNCH_NOTE + "; LG U+'s demonstration in MSIT's list: 'LS Mtron (remote-controlled tractor)'"),
          ran5=[R('Huawei', 'not_disclosed', BK_2018,
                  "BusinessKorea (9 Nov 2018): 'LG U+ included Huawei among its equipment vendors to ensure compatibility between its 5G "
                  "network and 4G LTE network' (verified); RCR (19 Apr 2021): 'LG Uplus also uses 5G equipment from Huawei, Samsung and "
@@ -174,14 +175,14 @@ OPERATORS = [
          core=V('Ericsson', ERIC_LGU,
                 "Ericsson (18 Oct 2019): 'Ericsson has already been selected by LG U+ as a preferred 5G core network vendor' (verified; "
                 "5GC vs NSA EPC not stated). ALSO: RCR (10 Apr 2019) says Samsung 'had provided 5G core solutions to the three carriers' "
-                "(SKT, KT, LG Uplus; verified). Multi-vendor core, flagged"),
+                "(SKT, KT, LG Uplus; verified). Multi-vendor core (rule 2026-12-09): one vendor in the field, the others here; Ericsson's own release (company) outranks RCR (news); no source says one replaced the other, so no switch"),
          first_contract=ND("no dated 5G contract or selection found: LG U+ said in Jun 2018 it would name its 5G contractors 'by the third "
                            "quarter of 2018' (RCR, 29 Jun 2018); Ericsson's 'already selected' core role is undated"),
          vendor_operates=KR_ND_VENDOR_OPS),
     dict(region='Asia-Pacific', country='South Korea', operator_name='KT', name_note='KT Corporation (no controlling shareholder)',
          share=V(23.29, MSIT_SEP26, "KT 13,204,058 / 56,701,457 customer-use handset lines. " + MSIT_TABLE, 2026),
          subs=V(13204058, MSIT_SEP26, 'MSIT customer-use handset lines (고객용), excl. tablets/wearables, IoT and other lines', '2026-09'),
-         launch=V(2019, MSIT_5GPLUS,
+         launch=V(2018, MSIT_5GPLUS,
                   KR_LAUNCH_NOTE + ". Samsung (26 Mar 2019) says KT's network 'has been providing 5G mobility commercial service from "
                   "December 1, 2018'"),
          ran5=[R('Samsung', 'not_disclosed', SAMSUNG_KT_2019,
@@ -219,7 +220,7 @@ OPERATORS = [
     dict(region='Asia-Pacific', country='South Korea', operator_name='SK Telecom', name_note='SK Telecom Co., Ltd. (SK Inc. 30.57%)',
          share=V(38.65, MSIT_SEP26, "SKT 21,916,302 / 56,701,457 customer-use handset lines. " + MSIT_TABLE, 2026),
          subs=V(21916302, MSIT_SEP26, 'MSIT customer-use handset lines (고객용), excl. tablets/wearables, IoT and other lines', '2026-09'),
-         launch=V(2019, MSIT_5GPLUS, KR_LAUNCH_NOTE + "; SKT's B2B demonstration in MSIT's list: 'Myunghwa (smart factory)'"),
+         launch=V(2018, MSIT_5GPLUS, KR_LAUNCH_NOTE + "; SKT's B2B demonstration in MSIT's list: 'Myunghwa (smart factory)'"),
          ran5=[R('Samsung', 'not_disclosed', SAMSUNG_SKT,
                  "Samsung (17 Sep 2018): 'selected by SK Telecom to supply the company with 5G solutions, including core and RAN'; "
                  "commercial deployments from Oct 2018 using NSA (verified)"),
@@ -246,7 +247,7 @@ OPERATORS = [
          core=V('Samsung', SAMSUNG_SKT,
                 "Samsung (17 Sep 2018): 5G solutions 'including core and RAN' for SKT's NSA deployment from Oct 2018 (verified). ALSO: "
                 "Ericsson (28 Nov 2019): 'turning on a Cloud Packet Core in the operator's commercial 5G core network' (verified). "
-                "Multi-vendor core, flagged"),
+                "Multi-vendor core (rule 2026-12-09): one vendor in the field, the others here; no source says one replaced the other, so no switch"),
          first_contract=V('2018-09-14', RCR_SKT,
                           "RCR (14 Sep 2018): 'SK Telecom has selected Samsung Electronics, Nokia and Ericsson as preferred bidders for its "
                           "5G network equipment' (verified); Samsung (17 Sep 2018) confirms it 'has been selected by SK Telecom'. Selection "

@@ -42,6 +42,7 @@ Batch notes:
 """
 from schema import G, ND, R, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (Togocom core, Zeop, Vini territory)
 CODED_AT = '2026-12-09'
 
 # ------------------------------------------------------------------ sources
@@ -147,7 +148,7 @@ OPERATORS = [
                   "Ericsson (15 Feb 2023): '5G is now launched in Dar Es Salaam, Dodoma, and Zanzibar' (verified). FLAG: neither "
                   "Ericsson nor Tigo's own release (Axian site, Feb 2023: 'the first to launch 5G technology in Zanzibar', 1 Gbps in "
                   "Dar es Salaam; 'will continue to provide more information about 5G services and products in the near future', "
-                  "verified) mentions paid offers"),
+                  "verified) mentions paid offers" + ". One follow-up search (2026-12-09) found no paid offer or price; flag kept"),
          ran5=[R('Ericsson', 'not_disclosed', TZ_ERIC,
                  "Ericsson (15 Feb 2023): products from the '5G Ericsson Radio System portfolio' are used to expand and upgrade the "
                  "network; Ericsson supplies 'solutions and software capabilities to provide 2G, 3G, 4G and 5G connectivity' (verified); "
@@ -258,9 +259,11 @@ OPERATORS = [
                    "did for Gabon Telecom's remainder). Agou Holding is now 100% Axian (note 18: the NCI's 20% of Agou Holding bought "
                    "20 Jul 2023). " + AXIAN_NOTE),
          gov_dropped=[],
-         core=ND("Nokia (30 Nov 2020) lists 'Policy Controller, Session Management, Subscriber Data Management, Signaling' software "
-                 "and edge/core routing within the 5G deal (verified) but does not say 5G core, 5GC or EPC; NEW QUESTION whether these "
-                 "functions suffice to code Nokia"),
+         core=V('Nokia', TG_NOKIA,
+                "Nokia (30 Nov 2020) lists 'Policy Controller, Session Management, Subscriber Data Management, Signaling' software "
+                "and edge/core routing within the 5G deal (verified); it never says 5G core, 5GC or EPC. Coded Nokia (Prof. Shen, "
+                "2026-12-09: SMF and PCF exist only in a 5G core; no earlier partial-core case was coded differently): the source "
+                "names policy control (PCF), session management (SMF), subscriber data management (UDM/SDM) and signalling only"),
          first_contract=V('2020-11-30', TG_NOKIA,
                           "Nokia (30 Nov 2020): 'selected by ... Togocom in a three-year deal to deploy 5G across the country' "
                           "(verified); announcement date (the network had launched three days earlier, so the deal predates it)"),
@@ -314,7 +317,10 @@ OPERATORS = [
          share=ND(OM_SHARE_ND), subs=ND('no Zeop count for Réunion published by Arcep or the operator'),
          launch=ND("no readable source: the census row's 16 Sep 2025 comes only from reunionenclair.re (publisher not identified, not "
                    "cited); Arcep's QoS release (16 Oct 2025, tests May-July 2025) says 'les réseaux 5G des opérateurs ayant déployé la "
-                   "technologie (Orange, Telco OI et SRR) ont été mesurés' (verified), consistent with a later Zeop launch. NEW QUESTION"),
+                   "technologie (Orange, Telco OI et SRR) ont été mesurés' (verified), consistent with a later Zeop launch. Stays main (Prof. Shen, 2026-12-09: move to check only if no source shows "
+                   "commercial 5G): Arcep's release of 3 Dec 2026 (en.arcep.fr, mobile QoS Indian Ocean, read in the list-gap sweep) says "
+                   "'Although commercially available, the 5G networks belonging to Zeop Mobile In Réunion and to Telco OI in Mayotte'; it "
+                   "gives no launch date, so the year stays not_disclosed"),
          ran5=[], ran5_note='no RAN vendor named in any source found',
          ran4=[], ran4_note='no RAN vendor named in any source found (Huawei is reported for Zeop fibre boxes only)',
          gov=[],
@@ -358,8 +364,8 @@ OPERATORS = [
                 "Polynesian Competition Authority, Avis 2024-AO-03 (29 Apr 2024), paras 19-21: 'OPT is a French Polynesian public "
                 "establishment of an industrial and commercial nature (EPIC)'; 'Since 2019, OPT's 100% subsidiary SAS Onati has grouped "
                 "together all wireline and mobile telephone telecommunications'; Avis 2023-A-02 para 23: Onati's 'sole shareholder is "
-                "OPT' (verified). government_level national: see batch notes (NEW QUESTION)",
-                owner_body=("Government of French Polynesia (seven of OPT's nine voting directors are representatives of French "
+                "OPT' (verified). government_level territory (Prof. Shen, 2026-12-09: the government of a non-sovereign territory that is its own census place; was national)",
+                level='territory', owner_body=("Government of French Polynesia (seven of OPT's nine voting directors are representatives of French "
                             "Polynesia, including five ministers; OPT's Managing Director is appointed by decree of the Council of "
                             "Ministers)"),
                 owner_body_url=PF_APC24)],

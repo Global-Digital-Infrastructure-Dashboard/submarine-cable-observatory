@@ -64,6 +64,7 @@ rows appended to verify_2026-12-08_census06.csv; CODED_AT unchanged). Supersedes
 """
 from schema import G, ND, R, V, register
 
+RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (SIO coded under the pension rule)
 CODED_AT = '2026-12-08'
 
 # ------------------------------------------------------------------ sources
@@ -187,14 +188,21 @@ MUMTALAKAT_NOTE = ("Beyon annual report 2025, governance (PDF p.41): 'Mumtalakat
                    "Local' among shareholders holding 5% or more at 31/12/2025; directors 'Appointed by Mumtalakat' (PDF p.33-35; "
                    "verified). holder_type sovereign_wealth_fund is a researcher classification (Mumtalakat is not on "
                    "data/state_holders.csv); the state link is Beyon's own 'Government' classification")
-SIO_NOTE = ("NOT CODED, researcher question: Social Insurance Organization 20.31% of Beyon B.S.C. ('Government Local', two directors "
-            "'Appointed by Social Insurance Organization', Beyon annual report 2025), a pension fund not in schema.PENSION_FUNDS. "
-            "Follow-up 2026-12-09: its founding law (Legislative Decree No. 24 of 1976, sio.gov.bh, verified) excludes 'Bahraini "
-            "employees and workers of the Government, appointed to established posts' (Art. 3; they fall under Law No. 13 of 1975 on "
-            "government pensions), and its board is 'formed by an order of the Prime Minister', eight of fifteen members "
-            "'representing the Government' (Art. 8); the later merger that put the government pension fund under the SIO was not "
-            "read, so neither criterion of the pension rule is settled. Amber Holding Company 20% of Beyon is classified "
-            "'Organization Foreign' and not identified as state-owned")
+SIO_NOTE = ("Social Insurance Organization 20.31% of Beyon B.S.C. ('Government Local', two directors 'Appointed by Social Insurance "
+            "Organization', Beyon annual report 2025). Coded 2026-12-09 under the pension rule (Prof. Shen's instruction to check it "
+            "from the fund's own law): Law No. 3 of 2008 on the SIO (lloc.gov.bh, Arabic, read 2026-12-09), art. 2: the SIO manages the "
+            "funds set up under Law No. 13 of 1975 (pensions of government employees), the Social Insurance Law (Decree-Law No. 24 of "
+            "1976) and Decree-Law No. 6 of 1991 (defence and security forces), so it is the fund set up by law for public employees and "
+            "private-sector workers (law_coverage); its chairman and members are appointed 'by decree ... on the nomination of the Prime "
+            "Minister' (gov_appoints_board): both. Earlier note: Decree-Law 24/1976 alone excluded established government employees, "
+            "which the 2008 law brought under the SIO. Amber Holding Company 20% of Beyon is classified 'Organization Foreign' and "
+            "not identified as state-owned")
+
+
+def sio_row(chain, parent_pct=None):
+    return G('Bahrain', 'Social Insurance Organization (Bahrain)', 'pension_fund', 20.31, 'Beyon B.S.C.',
+             'direct' if not chain else 'via_parent', '2025-12-31', BEYON_AR25, SIO_NOTE, board_seat='yes',
+             parent_pct=parent_pct, chain=chain)
 
 
 def mumtalakat_row(chain, parent_pct=None):
@@ -493,7 +501,7 @@ OPERATORS = [
          ran4=[R('Ericsson', 'not_disclosed', BATELCO_ERIC_25,
                  "Ericsson (29 Jan 2025): Batelco deployed Ericsson Massive MIMO antennas, dual-mode triple-band radios and AIR 3218 to "
                  "'enhance its 4G and 5G capabilities' 'across Bahrain', a 'long-standing partnership' (verified); no share wording")],
-         gov=[mumtalakat_row('')],
+         gov=[mumtalakat_row(''), sio_row('')],
          gov_note=SIO_NOTE,
          gov_dropped=[],
          core=V('Ericsson', BATELCO_ERIC_26,
@@ -525,7 +533,7 @@ OPERATORS = [
                 "70(A)(ii): 'To the extent the Government holds at least five per cent (5%) of the issued share capital of the "
                 "Company, the Chairperson shall be a non-executive Government Director' (verified, " + DHIRAAGU_AOA + ")",
                 board_seat='yes'),
-              mumtalakat_row('Beyon B.S.C. -> BTC Islands Limited 100% (Beyon annual report 2024, subsidiaries) -> 52.0% of Dhiraagu')],
+              mumtalakat_row('Beyon B.S.C. -> BTC Islands Limited 100% (Beyon annual report 2024, subsidiaries) -> 52.0% of Dhiraagu'), sio_row('Beyon B.S.C. -> BTC Islands Limited 100% (Beyon annual report 2024, subsidiaries) -> 52.0% of Dhiraagu')],
          gov_note=SIO_NOTE,
          gov_dropped=[],
          core=ND("Huawei supplied 'the equipment' for the 2019 launch; no source says 5G core or NSA EPC"),
@@ -546,6 +554,7 @@ OPERATORS = [
          ran4=[R('Ericsson', 'all', UMNIAH_ERIC_25, "same release: 'exclusive radio access network (RAN) provider for 3G, 4G, and 5G' (verified)")],
          ran4_note="'exclusive' is the 2025 agreement's wording; the release does not say whether another vendor's 4G equipment remains",
          gov=[mumtalakat_row('Beyon B.S.C. -> Batelco Middle East Holding Co. 100% -> Batelco Middle East Jordan LLC 100% -> Umniah '
+                             'Mobile Company PSC 96% (Beyon annual report 2024, consolidated subsidiaries, at 31 Dec 2024)'), sio_row('Beyon B.S.C. -> Batelco Middle East Holding Co. 100% -> Batelco Middle East Jordan LLC 100% -> Umniah '
                              'Mobile Company PSC 96% (Beyon annual report 2024, consolidated subsidiaries, at 31 Dec 2024)')],
          gov_note=SIO_NOTE,
          gov_dropped=["Student Support Fund (Ministry of Higher Education and Scientific Research, Jordan) 4% of Umniah (Umniah 2022 "
