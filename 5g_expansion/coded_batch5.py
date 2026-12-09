@@ -9,8 +9,8 @@ Batch notes:
 - Shared parent groups follow the templates of the earlier batches: MTN opcos carry the GEPF row (19.94% of MTN Group,
   MTN FY2025 annual financial statements p.146) as in batch 4's MTN Irancell row, with MTN Group's own percentage of the
   opco from the same statements; Airtel opcos follow batch 1's Airtel Kenya row (no state holder at 5%; Qatar Holding and
-  NBIM listed in gov_dropped); Vodacom Mozambique follows batch 1's Safaricom row (e& via Vodafone) and adds GEPF's 12.24%
-  of Vodacom Group from Vodacom's 2025 AGM notice; Orange Botswana follows the Orange S.A. rows (French State + Bpifrance).
+  NBIM listed in gov_dropped); Vodacom Mozambique follows batch 1's Safaricom row (e& via Vodafone) and adds GEPF's share of
+  Vodacom Group (12.24%, 2025 AGM notice; 11.27% at 31 Mar 2026 since the 2026-12-08 retrofit); Orange Botswana follows the Orange S.A. rows (French State + Bpifrance).
 - Pension-style holders outside the PENSION_FUNDS registry are not coded (Prof. Shen's rule needs the fund's own site or
   law): Uganda's National Social Security Fund (10.547% of Airtel Uganda) and the Botswana Public Officers Pension Fund
   (controls Deci Investments, Mascom's 60% holder). Both were then sourced from the funds' own sites (2026-11-26): NSSF
@@ -24,6 +24,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-26'
+RETROFIT_AT = '2026-12-08'   # Vodacom Mozambique: GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026)
 
 register(domains={
     'government': ['competitionauthority.co.bw', 'ncc.gov.ng', 'incm.gov.mz', 'bocra.org.bw', 'ucc.co.ug', 'worldbank.org'],
@@ -155,18 +156,17 @@ OPERATORS = [
                              "Vodafone-group RAN refresh (Ericsson, Huawei, Nokia, Samsung) are not attributed to Mozambique"),
          ran4=[], ran4_note=("the 4G Open RAN trial (Parallel Wireless, Mavenir, CrowdCell, Lime Microsystems) was a trial, not a "
                              "commercial deployment"),
-         gov=[G('South Africa', 'Government Employees Pension Fund (GEPF)', 'pension_fund', 12.24, 'Vodacom Group Limited', 'via_parent',
-                '2025-03-31', VODACOM_AGM,
-                "Vodacom notice of AGM 2025 (dated 6 Jun 2025, JSE 11.26 major shareholders): 'Government Employee Pension Fund (GEPF) "
-                "254 385 551 12.24' (verified). Coded under Prof. Shen's pension rule (2026-11-26): GEPF covers government employees "
-                "under the Government Employees Pension Law 1996 (GEPF website)", chain=VODACOM_MZ_CHAIN),
+         gov=[G('South Africa', 'Government Employees Pension Fund (GEPF)', 'pension_fund', 11.27, 'Vodacom Group Limited', 'via_parent',
+                '2026-03-31', 'https://vodacom-reports.co.za/integrated-reports/ir-2026/documents/Share-information.pdf',
+                "Vodacom integrated report 2026, share information (FY2026, 31 Mar 2026): 'Government Employees Pension Fund 234 160 239 11.27 %' of 2 077 841 204 shares (verified 2026-12-08; 12.24% at 31 Mar 2025 per the 2025 AGM notice). Coded under Prof. Shen's pension rule (2026-11-26); GEPF covers government employees under the Government Employees Pension Law 1996 (GEPF website)",
+                chain=VODACOM_MZ_CHAIN),
               G('United Arab Emirates', 'e& (Emirates Telecommunications Group)', 'state_owned_company', 17.005026, 'Vodafone Group Plc',
                 'via_parent', '2026-03-31', VODAFONE_AR, E_AND_NOTE, link_url=E_AND_AR,
                 chain=("Vodafone Group Plc -> Vodacom Group 65.10% (Vodafone Investments SA 46.55% + Vodafone International Holdings "
                        "18.55%, Vodacom AGM notice 2025) -> Vodacom Mozambique (percentage not confirmed; the search gives 85%)"))],
          gov_note=("Vodacom Group's percentage of Vodacom Mozambique and the holders of the remainder were not found in a primary "
                    "source, so no Mozambican state holder could be checked. YeboYethu (5.51% of Vodacom Group) is a BEE vehicle, not "
-                   "identified as a state entity. The batch-1 Safaricom row has no GEPF row; the same 12.24% applies to it (see report)"),
+                   "identified as a state entity. The batch-1 Safaricom row carries the same GEPF row (11.27% since 2026-12-08)"),
          gov_dropped=["Norges Bank 3.0004% of Vodafone Group Plc (2026-03-31; NBIM's file shows 1.56% at 2025-12-31; board seat not checked)"],
          core=ND("no Mozambique core vendor named; Vodacom's 'best technology' page says only that the group's mobile core is 5G-ready"),
          first_contract=ND('no 5G vendor contract date found'),

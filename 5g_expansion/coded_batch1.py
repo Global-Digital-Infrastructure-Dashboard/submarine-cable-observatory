@@ -10,8 +10,9 @@ gov_dropped. Not cited at all: Wikipedia, personal LinkedIn profiles, eSIM/aggre
 """
 from schema import G, ND, R, S, V
 
+
 CODED_AT = '2026-11-15'
-RETROFIT_AT = '2026-11-23'
+RETROFIT_AT = '2026-12-08'   # GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026); earlier retrofit 2026-11-23
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
 E_AND_AR = 'https://www.eand.com/content/dam/eand/assets/docs/annual-report/2025/eand-integrated-annualreporten.pdf'
 OOREDOO_GOV = 'https://www.ooredoo.com/2025-annual-report/pdfs/Ooredoo_English_2025_Corporate-Governance.pdf'
@@ -90,14 +91,13 @@ OPERATORS = [
               G('United Arab Emirates', 'e& (Emirates Telecommunications Group)', 'state_owned_company', 17.005026, 'Vodafone Group Plc', 'via_parent', '2026-03-31', VODAFONE_AR,
                 E_AND_NOTE, link_url=E_AND_AR,
                 chain='Vodafone Group Plc -> Vodacom Group 65.10% -> Vodafone Kenya (Vodacom majority since 30 Jun 2026; % not stated) -> Safaricom PLC 55%'),
-              G('South Africa', 'Government Employees Pension Fund (GEPF)', 'pension_fund', 12.24, 'Vodacom Group Limited', 'via_parent',
-                '2025-03-31', 'https://www.vodacom.com/pdf/agm/2025/notice-of-annual-general-meeting-2025.pdf',
-                "Vodacom notice of AGM 2025, p.11 major shareholders: 'Government Employee Pension Fund (GEPF) 254 385 551 12.24' "
-                "(verified in batch 5, 2026-11-26). Added under Prof. Shen's pension rule (2026-11-26)",
+              G('South Africa', 'Government Employees Pension Fund (GEPF)', 'pension_fund', 11.27, 'Vodacom Group Limited', 'via_parent',
+                '2026-03-31', 'https://vodacom-reports.co.za/integrated-reports/ir-2026/documents/Share-information.pdf',
+                "Vodacom integrated report 2026, share information (FY2026, 31 Mar 2026): 'Government Employees Pension Fund 234 160 239 11.27 %' of 2 077 841 204 shares (verified 2026-12-08; 12.24% at 31 Mar 2025 per the 2025 AGM notice). Coded under Prof. Shen's pension rule (2026-11-26)",
                 chain='Vodacom Group -> Vodafone Kenya (Vodacom majority since 30 Jun 2026; % not stated) -> Safaricom PLC 55%')],
          gov_dropped=['Norges Bank Investment Management 0.82% of Safaricom PLC (2025-12-31; board seat not checked)',
                       "Norges Bank 3.0004% of Vodafone Group Plc (2026-03-31; NBIM's file shows 1.56% at 2025-12-31; board seat not checked)"],
-         gov_note=('GEPF added 2026-11-26 from the Vodacom 2025 AGM notice (an older report gave 12.9% in 2017); NBIM held no Vodacom '
+         gov_note=('GEPF added 2026-11-26 from the Vodacom 2025 AGM notice (12.24%), updated 2026-12-08 to 11.27% (integrated report 2026; an older report gave 12.9% in 2017); NBIM held no Vodacom '
                    'shares at 31 Dec 2025'),
          core=ND('Nokia and Huawei are the named 5G partners; the core vendor is not specified'),
          first_contract=ND("Huawei/Nokia partner selection was announced in the 'switches on 5G' release; the searches disagree on its date (19 Mar 2021 vs 20 Oct 2022)"),
@@ -385,7 +385,7 @@ OPERATORS = [
          core=V('Viettel High Tech', 'https://viettel.com.vn/en/news-events/news/viettel-telecommunications-equipment-on-gartners-prestigious-list/', 'in-house (Viettel subsidiary): own cloud-native 4G EPC/5G core in network since 2022'),
          first_contract=ND('first 5G call with Ericsson in May 2019; contract date not found'),
          vendor_operates=ND('vertically integrated: its own subsidiary Viettel High Tech makes the core and some gNodeBs; no external vendor runs the network')),
-    dict(region='Asia-Pacific', country='Vietnam', operator_name='VinaPhone', added=RETROFIT_AT,
+    dict(region='Asia-Pacific', country='Vietnam', operator_name='VinaPhone', added='2026-11-23',
          name_note='VNPT-VinaPhone Corporation (VNPT group)',
          share=V(30.0, GSMA_VN, GSMA_VN_NOTE + "; the ministry publishes no current operator table (exp|supp|reg-share-vn)", 2024),
          launch=V(2024, TELEGEO_VN, "commercial 5G from 20 Dec 2024 on 3.7-3.8 GHz (TeleGeography); VNPT's release reproduced by SAMENA "
@@ -405,7 +405,7 @@ OPERATORS = [
          core=ND('2020 trial ran on the existing core; core vendor not named'),
          first_contract=V('2024-10', TELEGEO_VN, 'Nokia contract signed Oct 2024; day and scope not stated'),
          vendor_operates=ND('Nokia is the rollout vendor; no managed operations stated')),
-    dict(region='Asia-Pacific', country='Vietnam', operator_name='MobiFone', added=RETROFIT_AT,
+    dict(region='Asia-Pacific', country='Vietnam', operator_name='MobiFone', added='2026-11-23',
          share=V(16.0, GSMA_VN, GSMA_VN_NOTE + "; the ministry publishes no current operator table", 2024),
          launch=V(2025, 'https://beta-en.mic.gov.vn/5g-expansion-in-vietnam-mobifone-joins-the-race-to-accelerate-connectivity-197250328092041599.htm',
                   "MIC (28 Mar 2025): officially launched, Vietnam's third 5G operator; Vietnam News dates it 26 Mar 2025. A later MIC "

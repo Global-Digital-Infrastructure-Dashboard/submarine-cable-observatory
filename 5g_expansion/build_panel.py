@@ -23,15 +23,21 @@ Run from the repo root: python3 5g_expansion/build_panel.py [--check]   (--check
 import csv, glob, importlib, json, os, random, sys
 sys.path.insert(0, os.path.join(os.getcwd(), '5g_expansion'))
 from schema import ND, SAMPLE_STATUS, VENDORS, source_type
+from subscriber_counts import SUBS
 
 SEED = 20261115
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
-SCALARS = {'share': 'mobile_customer_share_pct', 'launch': 'fiveg_launch_year',
+SCALARS = {'share': 'mobile_customer_share_pct', 'subs': 'mobile_subscribers', 'launch': 'fiveg_launch_year',
            'dedicated_launch': 'dedicated_spectrum_launch_year', 'core': '5g_core_vendor',
            'first_contract': 'first_5g_contract_date', 'vendor_operates': 'vendor_also_operates_network'}
 # Prof. Shen (2026-11-26): fiveg_launch_year counts a launch once paying customers could use 5G, even over 4G spectrum
 # shared through DSS; dedicated_spectrum_launch_year is filled only where a source gives it easily (optional per operator).
-OPTIONAL_SCALARS = {'dedicated_launch': 'not researched (column added 2026-11-26; filled only where a source gives it easily)'}
+OPTIONAL_SCALARS = {'dedicated_launch': 'not researched (column added 2026-11-26; filled only where a source gives it easily)',
+                    'subs': 'not recorded (column added 2026-12-08: filled where only subscriber counts exist or a share was computed from counts)'}
+# Prof. Shen (via the researcher, 2026-12-08): where only subscriber counts exist, record the operator's count with its date
+# (mobile_subscribers, with the date in mobile_subscribers_as_of) and leave the share not_disclosed; she computes shares.
+# Never combine separate company reports into a share. Where we computed a share from one regulator table, the count is
+# recorded too so she can check it. Rows coded before the column existed get their counts from subscriber_counts.py.
 
 
 def batches():
@@ -95,7 +101,10 @@ def main():
             if row['sample_status'] not in SAMPLE_STATUS:
                 problems.append(f"{oid}: sample_status {row['sample_status']}")
             for field, name in SCALARS.items():
-                f = op[field] if field not in OPTIONAL_SCALARS else op.get(field, ND(OPTIONAL_SCALARS[field]))
+                f = op[field] if field not in OPTIONAL_SCALARS else op.get(field, SUBS.get(oid) if field == 'subs' else None) \
+                    or ND(OPTIONAL_SCALARS[field])
+                if field == 'subs' and 'subs' in op and oid in SUBS:
+                    problems.append(f'{oid}: subs coded in the batch and in subscriber_counts.py')
                 if f['status'] == 'value' and not f['source_url']:
                     problems.append(f'{oid} {field}: value without a source')
                 if field == 'core' and f['status'] == 'value' and f['value'] not in VENDORS:
@@ -104,6 +113,10 @@ def main():
                 row[f'{name}_status'] = f['status']
                 if field == 'share':
                     row['mobile_customer_share_year'] = f['year'] or ''
+                if field == 'subs':
+                    row['mobile_subscribers_as_of'] = f['year'] or ''
+                    if f['status'] == 'value' and not isinstance(f['value'], int):
+                        problems.append(f'{oid} subs: count must be an integer')
                 row[f'{name}_source_url'] = f['source_url']
                 row[f'{name}_source_type'] = sourced(f['source_url'], f'{oid} {field}')
                 row[f'{name}_note'] = f['note']
@@ -156,6 +169,7 @@ def main():
             row['batch'] = batch
             panel.append(row)
 
+    problems += [f'subscriber_counts.py: {k} is not a coded operator' for k in sorted(set(SUBS) - {r['operator_id'] for r in panel})]
     first = sorted(r['operator_id'] for r in panel if r['batch'] == 'coded_batch1' and r['region'] != 'Western Europe'
                    and not r['added_at'])
     # Widened from 2 to 6 on 2026-11-15; the same seed extends the sample. Results: 5g_expansion/spotcheck_2026-11-15.csv.

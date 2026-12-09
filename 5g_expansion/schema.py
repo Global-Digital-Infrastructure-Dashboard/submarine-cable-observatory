@@ -72,6 +72,7 @@ SOURCE_TYPES_BY_DOMAIN = {
         'antel.com.uy', 'almadar.ly', 'eand.com', 'prnewswire.com', 'linkedin.com',
         # funds writing about themselves (pension rule, 2026-11-26)
         'gepf.co.za', 'vodacom.com', 'nssfug.org', 'bpopf.co.bw', 'atp.dk', 'ap3.se', 'epf.lk', 'ilmarinen.fi', 'tdcgroup.com', 'tdcnet.dk',
+        'enpf.kz', 'lsr.is', 'vodacom-reports.co.za',
     ],
     'government': [
         'ca.go.ke', 'vpcp.chinhphu.vn', 'gub.uy', 'ttparliament.org', 'nbim.no', 'itu.int', 'ilr.lu', 'gov.uz',
@@ -142,6 +143,9 @@ PENSION_FUNDS = {
     "Employees' Provident Fund (Sri Lanka)": ('both', 'https://epf.lk/?page_id=2'),
     'National Social Security Fund (Uganda)': ('gov_appoints_board',
         'https://nssfug.org/media-center/latest-news/media/labour-minister-appoints-new-nssf-board-of-directors'),
+    # Researcher decision 2026-12-08 (census01, Kcell): the fund's own site names its sole shareholder as the Ministry of
+    # Finance's State Property and Privatization Committee, and its board is chaired by a National Bank deputy chairman.
+    'Unified Accumulative Pension Fund': ('gov_appoints_board', 'https://www.enpf.kz/en/corporate/'),
 }
 # Also checked 2026-11-26 and NOT meeting the rule as written: the Botswana Public Officers Pension Fund (registered under the
 # general Pensions and Provident Funds Act 1987 rather than set up by its own law; the government nominates 5 of its 13

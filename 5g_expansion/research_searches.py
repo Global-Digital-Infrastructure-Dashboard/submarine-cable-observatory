@@ -10,6 +10,11 @@ a board seat) with holder type, the parent's stake at each step, and whether the
 link. A key that is already cached is never searched again, whatever prompt it was asked with.
 
 Run from the repo root:  python3 5g_expansion/research_searches.py --countries Libya,Kenya --cap 1.00 [--dry]
+Stage 3 (second-half census, 2026-12-08): --census reads the main rows of data/5g_census_operators.csv and keys the
+searches 'cen|LAYER|COUNTRY|OPERATOR' (same prompts), so Stage 3 spend can be summed by prefix:
+  python3 5g_expansion/research_searches.py --census --ops 'Tunisia|Tunisie Telecom,Peru|Entel' --stage-cap 8 [--dry]
+--stage-cap caps the 'cen|' spend only; --cap still caps the whole cache file.
+Coordinator follow-ups after each round: --census --fu ROUND --stage-cap 8 (questions in stage3_followups.py).
 """
 import argparse
 import os
@@ -17,6 +22,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.getcwd())
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd
 
 from enrich_5g_operators import SearchCache
@@ -27,12 +33,15 @@ OPERATORS = 'data/5g_expansion_operators.csv'
 EST = 0.0075
 
 
-def spent_on_disk():
+def spent_on_disk(prefix=''):
     """Every billed search ever made: one line per search, so a repeated key is still counted."""
     import json
     if not os.path.exists(CACHE):
         return 0.0
-    return sum(json.loads(l)['search']['cost'] for l in open(CACHE))
+    return sum(e['search']['cost'] for e in map(json.loads, open(CACHE)) if e['key'].startswith(prefix))
+
+
+CENSUS = 'data/5g_census_operators.csv'
 
 SYSTEM = """You research mobile network operators for an academic dataset on telecom vendor \
 dependence and state ownership. Use regulator statistics, operator annual reports and filings, \
@@ -91,33 +100,65 @@ state-controlled; and the date and document. Prefer the latest annual report or 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--countries', required=True)
-    ap.add_argument('--cap', type=float, required=True)
+    ap.add_argument('--countries', default='')
+    ap.add_argument('--census', action='store_true', help='Stage 3: main rows of the census list')
+    ap.add_argument('--ops', default='', help="with --census: comma-separated 'COUNTRY|OPERATOR' keys (default: all main)")
+    ap.add_argument('--cap', type=float, default=None, help='cap on the whole cache file')
+    ap.add_argument('--stage-cap', type=float, default=None, help="with --census: cap on 'cen|' spend only")
+    ap.add_argument('--fu', type=int, default=None, help='with --census: run the coordinator follow-ups for this round '
+                    '(stage3_followups.FU) instead of the four standard searches')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--workers', type=int, default=4)
     a = ap.parse_args()
 
-    ops = pd.read_csv(OPERATORS)
-    ops = ops[ops.country.isin(a.countries.split(','))]
+    if a.census:
+        if a.stage_cap is None:
+            sys.exit('--census needs --stage-cap')
+        ops = pd.read_csv(CENSUS, keep_default_na=False)
+        ops = ops[ops.provisional_sample_status == 'main']
+        if a.ops:
+            want = a.ops.split(',')
+            have = set(ops.country + '|' + ops.operator)
+            if set(want) - have:
+                sys.exit(f'not main census rows: {sorted(set(want) - have)}')
+            ops = ops[(ops.country + '|' + ops.operator).isin(want)]
+        prefix, cap, spent_of = 'cen', a.stage_cap, (lambda: spent_on_disk('cen|'))
+    else:
+        if a.cap is None or not a.countries:
+            sys.exit('--countries and --cap are required without --census')
+        ops = pd.read_csv(OPERATORS)
+        ops = ops[ops.country.isin(a.countries.split(','))]
+        prefix, cap, spent_of = 'exp', a.cap, spent_on_disk
     jobs = []
-    for r in ops.itertuples():
+    if a.census and a.fu is not None:
+        from stage3_followups import FU
+        have = set(ops.country + '|' + ops.operator)
+        bad = sorted({oid for oid, _, _ in FU[a.fu]} - have)
+        if bad:
+            sys.exit(f'follow-ups for non-main rows: {bad}')
+        jobs = [(f"cen|fu-{tag}|{oid}", f"{oid.split('|')[1]} ({oid.split('|')[0]}) - follow-up.\n{q}\n"
+                 "Give the URL of each source next to each fact; write 'not found' if sources don't cover it.")
+                for oid, tag, q in FU[a.fu]]
+        ops = ops[(ops.country + '|' + ops.operator).isin({oid for oid, _, _ in FU[a.fu]})]
+    for r in ([] if jobs else ops.itertuples()):
         oid = f"{r.country}|{r.operator}"
         for layer, q in QUESTIONS.items():
-            jobs.append((f"exp|{layer}|{oid}", q.format(operator=r.operator, country=r.country)))
+            jobs.append((f"{prefix}|{layer}|{oid}", q.format(operator=r.operator, country=r.country)))
 
     cache = SearchCache(CACHE)
     todo = [(k, p) for k, p in jobs if cache.get(k) is None]
-    spent = spent_on_disk()
-    print(f"{len(ops)} operators, {len(jobs)} searches, {len(todo)} uncached; spent so far ${spent:.4f}; cap ${a.cap:.2f}")
+    spent = spent_of()
+    print(f"{len(ops)} operators, {len(jobs)} searches, {len(todo)} uncached; spent so far ${spent:.4f} "
+          f"({'Stage 3 cen|' if a.census else 'whole cache'}); cap ${cap:.2f}")
     if a.dry:
         return
-    if spent + len(todo) * EST > a.cap:
-        sys.exit(f"Estimated ${spent + len(todo) * EST:.2f} would exceed the cap ${a.cap:.2f}.")
+    if spent + len(todo) * EST > cap:
+        sys.exit(f"Estimated ${spent + len(todo) * EST:.2f} would exceed the cap ${cap:.2f}.")
     key = env_key('PERPLEXITY_API_KEY')
 
     def run(job):
         k, p = job
-        if spent_on_disk() + EST > a.cap:
+        if spent_of() + EST > cap:
             return k, 'skipped: cap'
         try:
             cache.put(k, perplexity_search(SYSTEM, p, key), p)
@@ -129,7 +170,7 @@ def main():
         for k, status in ex.map(run, todo):
             if status != 'ok':
                 print(k, status)
-    print(f"done; spent from cache file ${spent_on_disk():.4f}")
+    print(f"done; spent from cache file ${spent_of():.4f} ({'Stage 3 cen|' if a.census else 'whole cache'})")
 
 
 if __name__ == '__main__':

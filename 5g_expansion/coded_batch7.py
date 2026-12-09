@@ -25,6 +25,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-11-26'
+RETROFIT_AT = '2026-12-08'   # UAE shares: no share from two separate company reports (Prof. Shen)
 
 ALGAR_AR = 'https://tic-cms-prod-br.s3.amazonaws.com/originals/report-algar-2022.pdf'
 DU_AR = 'https://feeds.dfm.ae/documents/2026/Mar/19/9569a4e2-7b46-4b32-86c1-d71e637ed2b6/Du%20Integrated%20Annual.pdf'
@@ -242,7 +243,8 @@ OPERATORS = [
     # ------------------------------------------------------------------ United Arab Emirates
     dict(region='Middle East', country='United Arab Emirates', operator_name='e& (Etisalat)',
          name_note='Emirates Telecommunications Group Company PJSC (e&), UAE operations',
-         share=V(60.08, E_AND_Q4, UAE_NOTE, 2025),
+         share=ND("TDRA publishes no operator split. Rule 2026-12-08 (Prof. Shen): a share is not computed from separate company "
+                  "reports; the count is in mobile_subscribers (14.6m, end-2025). Previously coded 60.08% = 14.6 / (14.6 + du 9.7). " + UAE_NOTE),
          launch=V(2018, 'https://www.khaleejtimes.com/business/etisalat-unveils-commercial-5g-network',
                   "Khaleej Times (14 May 2018): 'the launch of the first commercial 5G wireless network in the UAE'; commercial fixed devices "
                   "and services from Sep 2018 (verified). Full commercial mobile 5G followed in May 2019 (TeleGeography). Coded 2018 as for "
@@ -277,7 +279,9 @@ OPERATORS = [
                             "naming the vendor or scope")),
     dict(region='Middle East', country='United Arab Emirates', operator_name='du',
          name_note='Emirates Integrated Telecommunications Company PJSC (EITC), brand du',
-         share=V(39.92, DU_AR, UAE_NOTE, 2025),
+         share=V(39.9, DU_AR, "du's own reported figure, integrated annual report 2025 p.37: 'Mobile subscribers 9.7 mn Mobile "
+                 "market share 39.9%' (verified, see verify_2026-11-26_batch7.csv). Previously coded 39.92% computed from du's and e&'s "
+                 "separate reports, which the 2026-12-08 rule no longer allows. " + UAE_NOTE, 2025),
          launch=V(2019, TELEGEO, "TeleGeography: 'Du launched 5G in June 2019, just days after Etisalat' (commercial mobile; verified)"),
          ran5=[R('Huawei', 'not_disclosed', MTNC_UAE, "MTN Consulting (15 Nov 2019): 'Huawei and Nokia are du's 5G network suppliers' (verified)"),
                R('Nokia', 'not_disclosed', 'https://www.nokia.com/newsroom/nokia-expands-dus-5g-network-to-enable-enhanced-broadband-for-more-customers-in-uae/',
