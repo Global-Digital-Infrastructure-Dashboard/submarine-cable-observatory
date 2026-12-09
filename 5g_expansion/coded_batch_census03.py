@@ -39,6 +39,16 @@ Batch notes:
   no shareholder table was read.
 - Senegal: GSMA's 'Mobile Economy: 5G in Africa 2025' says Orange Senegal launched commercial 5G FWA in March 2024 and mobile 5G
   in June 2024 (coded 2024); Orange's 2025 URD still calls Sonatel's 5G 'a 5G pilot project' (flagged).
+
+Follow-up retrofit, 2026-12-09 (coordinator's Stage 3 follow-up searches, cen|fu-* keys; each value re-read on the primary page,
+rows appended to verify_2026-12-08_census03.csv; CODED_AT unchanged):
+- Liberia: the Ivorian State's 5.00% of Orange Côte d'Ivoire is now coded (Orange CI integrated annual report 2023, filed on the
+  BRVM 22 Apr 2024: shareholder table and 'deux représentants permanents de l'Etat de Côte d'Ivoire' on the board), via_parent with
+  Orange CI 100% of Orange Liberia from the same report's participations chart. Dated 2023-12-31 (no later register read).
+- Tunisia: Orange's H1 2025 financial report (30 Jun 2025) again names 'Investec (51%)' without calling it state-owned; the
+  DISPUTED state row and the researcher question are unchanged (no source read says who owns Investec now).
+- Morocco (CDG/O Capital percentages), Senegal (launch), Moldova (launch date, RAN vendor): the follow-up answers add nothing a
+  primary page supports; unchanged.
 """
 from schema import G, ND, R, V, register
 
@@ -92,6 +102,9 @@ OLR_ZTE4G = 'https://www.telecomreview.com/articles/telecom-vendors/8648-zte-dep
 ARCOM_Q1_25 = 'https://www.arcom.md/files/filefield/Raport%20CE%20tr.I%202025_29.07.2025.pdf'
 MD_BUSINESSDAILY = 'https://businessdaily.md/en/infomarket/401211'
 ERICSSON_ORANGE_MS19 = 'https://news.cision.com/ericsson/r/orange-opts-for-ericsson-operations-engine-in-managed-services-extension,c2974155'
+# Follow-up retrofit 2026-12-09
+ORANGE_CI_RAI23 = 'https://www.brvm.org/sites/default/files/20240422_-_rapport_annuel_integre_-_exercice_2023_-_orange_ci.pdf'
+ORANGE_H1_25 = 'https://assets.orange.com/pm_12751_463_463635-sk8q2b87w0.pdf'
 
 register(
     domains={
@@ -104,6 +117,8 @@ register(
     overrides={
         # Ericsson's own press release, distributed on Cision
         ERICSSON_ORANGE_MS19: 'company',
+        # Orange Côte d'Ivoire's own integrated annual report, filed on the BRVM (follow-up retrofit 2026-12-09)
+        ORANGE_CI_RAI23: 'company',
     },
 )
 
@@ -255,7 +270,9 @@ OPERATORS = [
                 "stake in Orange Tunisie since 2011', 'the remaining 49 percent stake is owned by the multinational group Orange' "
                 "(verified). Orange's 2025 URD note 11.1 names the 51% co-shareholder as 'Investec (51%)' and does not call it "
                 "state-owned (verified); Investec was Marouane Mabrouk's vehicle, confiscated in 2011 (searches only). The holding "
-                "body (Al Karama Holding or a ministry) is not identified; board seat not checked")],
+                "body (Al Karama Holding or a ministry) is not identified; board seat not checked. Follow-up 2026-12-09: Orange's H1 2025 "
+                "financial report (30 Jun 2025) lists Orange Tunisie under 'Entities under significant influence' with partner "
+                "'Investec (51%)', Orange 49% (verified; " + ORANGE_H1_25 + "); it does not say who owns Investec")],
          gov_note=("researcher decision needed: whether the confiscated Investec stake still counts as a state holding at 2025-12-31 "
                    "(Orange's 2024 statements also mention a call option over 1% plus one share and a possible 15% sale)"),
          gov_dropped=[NBIM_DROPPED],
@@ -302,11 +319,20 @@ OPERATORS = [
                  "Telecom Review (6 Dec 2024): 'ZTE collaborated with Orange Liberia on the 'Enhancing Rural Area' project in 2024', "
                  "128 rural sites; 'The network offers 2G voice services for users in remote areas and supports 4G data services' "
                  "(verified); rural sites only, no network share")],
-         gov=orange_gov("Orange S.A. -> Orange Côte d'Ivoire and its subsidiaries 72.50% (2025 URD Note 20; Liberia is in the Côte "
-                        "d'Ivoire sub-group) -> Orange Liberia (percentage not stated)"),
-         gov_note=("NOT CODED (follow-up): news searches say the Ivorian State kept 5% of Orange Côte d'Ivoire and a board seat after "
-                   "selling 9.95% on the BRVM in Dec 2022; no Orange Côte d'Ivoire shareholder table was read. No Liberian state "
-                   "holder found"),
+         gov=[*orange_gov("Orange S.A. -> Orange Côte d'Ivoire and its subsidiaries 72.50% (2025 URD Note 20; Liberia is in the Côte "
+                          "d'Ivoire sub-group) -> Orange Liberia (100% per Orange CI's 2023 participations chart)"),
+              G("Côte d'Ivoire", "State of Côte d'Ivoire (État de Côte d'Ivoire)", 'government_ministry', 5.0,
+                "Orange Côte d'Ivoire S.A.", 'via_parent', '2023-12-31', ORANGE_CI_RAI23,
+                "Orange Côte d'Ivoire, Rapport annuel intégré 2023 (BRVM, 22 Apr 2024), 'Structure de l'actionnariat' 2023: 'Orange "
+                "111 600 850 74,08%; État de Côte d'Ivoire 7 539 763 5,00%; SIFCOM 15 514 650 10,30%; Autres actionnaires 15 999 598 "
+                "10,62%' (verified; after the State's Dec 2022 BRVM sale of 14,990,207 shares). Board: directors' fees were split "
+                "'entre la SIFCOM et les deux représentants permanents de l'Etat de Côte d'Ivoire' (verified). Holding ministry not "
+                "named. Follow-up retrofit 2026-12-09",
+                parent_pct=100.0, board_seat='yes',
+                chain=("Orange Côte d'Ivoire 100% of Orange Liberia (participations chart, same report); Orange CI is 72.50% Orange "
+                       "S.A. (2025 URD) / 74.08% Orange (2023 register)"))],
+         gov_note=("Ivorian State coded at its 2023 figure (5.00%, exactly the threshold); no later Orange CI register read. No "
+                   "Liberian state holder found"),
          gov_dropped=[NBIM_DROPPED],
          core=ND('ZTE is named for 5G equipment without the element; no source names the 5G core or NSA EPC vendor'),
          first_contract=ND('ZTE is reported as supplier in Oct 2024 without a contract or agreement date'),

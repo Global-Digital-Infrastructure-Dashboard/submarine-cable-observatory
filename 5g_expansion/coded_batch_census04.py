@@ -36,6 +36,17 @@ Batch notes:
   each (a regional split). Alcatel-Lucent (Puerto Rico LTE, 2012) and Nokia Siemens Networks (Chile LTE, 2013) are coded as
   Nokia. Claro Peru's Huawei link is a 5G-Advanced trial only (not coded); the Huawei FWA and Costa Rica Ericsson/Huawei claims
   are bnamericas-only (unverifiable).
+
+Follow-up retrofit, 2026-12-09 (coordinator's Stage 3 follow-up searches, cen|fu-* keys; rows appended to
+verify_2026-12-08_census04.csv; CODED_AT unchanged). No coded value changed:
+- Puerto Rico launch stays ND. The follow-up answer's 'December 2019' (BNamericas only, refuses our fetches) is contradicted by
+  DPL News: on 31 Dec 2019 it reports T-Mobile as the first to switch on 5G in Puerto Rico and Claro only with 5G demonstrations
+  (Nov 2018); on 29 Jul 2020 Claro's president expected its 5G 'para el cuarto trimestre del 2020 o en el primero del 2021'. By
+  25 Jun 2021 (TeleSemana) Claro had doubled its 5G capacity and coverage with 860 antennas. So the launch was between Aug 2020
+  and Jun 2021, year not established.
+- Argentina (launch 2025, flagged) and Chile (launch ND): the answers give no new readable source (Analysys Mason refuses our
+  fetches); unchanged.
+- Guatemala share stays ND: sit.gob.gt returned 403 to our fetches again; the answer itself found no operator figures.
 """
 from schema import G, ND, R, V, register
 
@@ -175,7 +186,8 @@ OPERATORS = [
          name_note='Telecomunicaciones de Guatemala S.A. (Telgua) / Claro Guatemala S.A., América Móvil',
          share=ND("no readable regulator figure: SIT's Boletín Estadístico de Telefonía 2025 is reported (AGN/DPL News, Sep 2025) but "
                   "not found online, and sit.gob.gt served no statistics; 44.03% of 20.7m lines at Dec 2024 (SIT, via BNamericas) "
-                  "is unverifiable. América Móvil reports Guatemala only inside 'Central America', so no count either"),
+                  "is unverifiable. América Móvil reports Guatemala only inside 'Central America', so no count either. Follow-up "
+                  "2026-12-09: sit.gob.gt (Estadísticas de Telefonía, 'Líneas Móviles por Operador') returned 403 again"),
          launch=V(2022, 'https://www.telecompaper.com/news/claro-guatemala-launches-5g-services--1431794',
                   "Telecompaper (21 Jul 2022): 'America Movil's Claro brand has announced the launch of 5G in Guatemala'; 'The new "
                   "service is available to both prepaid and postpaid clients and is available in all 22 departments' (verified)"),
@@ -235,7 +247,11 @@ OPERATORS = [
                   "Dominican Republic), so no operator count"),
          launch=ND("no source dates Claro's first commercial 5G. DPL News (3 Nov 2023): Claro 'expandió su red 5G' to 77 municipalities, "
                    "94% of the population (verified), so 5G was commercial by 2023 at the latest; the census row's 'Nov 2023' is that "
-                   "expansion report. 5G demonstrations with Ericsson date from Nov 2018"),
+                   "expansion report. 5G demonstrations with Ericsson date from Nov 2018. Follow-up 2026-12-09: not launched by mid-2020 "
+                   "(DPL News, 29 Jul 2020, verified: Claro's president expected 5G 'para el cuarto trimestre del 2020 o en el primero "
+                   "del 2021'; DPL News, 31 Dec 2019, verified: T-Mobile the first to switch on 5G, in Dec 2019); by 25 Jun 2021 Claro "
+                   "had doubled 'la capacidad y de la cobertura 5G con 860 antenas' (TeleSemana, verified). Launch 2020 or 2021, not "
+                   "dated; BNamericas' 'December 2019' is unverifiable and contradicted"),
          ran5=[], ran5_note='Ericsson radios at one site appear only in a Reddit/CellMapper post (not cited)',
          ran4=[R('Nokia', 'not_disclosed',
                  'https://developingtelecoms.com/telecom-business/vendor-news/3750-america-movil-selects-alcatel-lucent-as-a-provider-of-lte-infrastructure-for-4g-networks-in-latin-america.html',

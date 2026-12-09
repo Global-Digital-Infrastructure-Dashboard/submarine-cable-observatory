@@ -38,6 +38,29 @@ Batch notes:
   (the holding ministry is not named in the sources read).
 - Egyptian National Post Authority (20% of Etisalat Misr): the only source read is Gulf News (last updated 16 Sep 2018), which
   says it is overseen by the Ministry of Communications and Information Technology. Coded as a dated stake, flagged.
+
+Follow-up retrofit, 2026-12-09 (coordinator's Stage 3 follow-up searches, cen|fu-* keys; each value re-read on the primary page,
+rows appended to verify_2026-12-08_census06.csv; CODED_AT unchanged). Supersedes the notes above where they differ:
+- e& Egypt: the 20% holder is now coded from its own site: Post For Investment (PFI), 'the Investment Holding of Egypt Post',
+  says 'PFI owns a 20% stake' in Etisalat Egypt, investment status 'Active' (page undated, read 2026-12-09); replaces the Gulf
+  News 2018 row. Owner body: Egypt Post (Egyptian National Post Organization), per PFI's about page.
+- Dhiraagu: board_seat = yes for the Government of Maldives from Dhiraagu's Articles of Association (art. 69: five Majority
+  Shareholder Directors, three Government Directors 'appointed by the Government', one Public Director; art. 70: the chair is a
+  non-executive Government Director while the Government holds 5% or more). The 2025 annual report (soegateway, '452,000
+  customers') still refused our fetch, so subs stays empty and share ND.
+- Bahrain shares: Batelco and stc Bahrain now use the TRA's own Quarterly Market Indicators Report Q2 2026 (p.7: Batelco 38.3%,
+  STC 32.4%, Zain 29.3%), replacing Telecom Review's Q1 2026 figures, so the three Bahrain operators (census05 Zain Bahrain) share
+  one regulator table. The TRA's own Q1 2026 bars (38.7 / 32.1 / 29.2) differ slightly from Telecom Review's (38.6 / 32.3 / 29.2).
+- Social Insurance Organization (Bahrain): its founding law could now be read (sio.gov.bh, Legislative Decree No. 24 of 1976),
+  but it does not settle the pension rule: Article 3 excludes 'Bahraini employees and workers of the Government, appointed to
+  established posts' (they fall under the separate pensions law, Law No. 13 of 1975), and Article 8 has a 15-member board 'formed
+  by an order of the Prime Minister' with eight members 'representing the Government', three employers and three insured workers.
+  The 2008 merger that put the government pension fund under the SIO was not read. Still NOT CODED: researcher question.
+- stc Kuwait: still unverifiable (cws.stc.com.kw 403 again). Note the follow-up answer gives KIA 8.9% and PIFSS 6.0% (with a
+  PIFSS-designated director from 1 Jul 2025), the reverse of the figures recorded below from the original search; PIFSS would now
+  meet the pension rule (both; census05 retrofit), so the stakes only need a readable register.
+- Gabon Telecom: unchanged (49% remains the remainder; Maroc Telecom's 2025 report and Moov Africa Gabon's own page state only
+  that the State ceded 51%).
 """
 from schema import G, ND, R, V, register
 
@@ -91,11 +114,24 @@ DHIRAAGU_SAMENA = 'https://www.samenacouncil.org/samena_daily_news?news=74684'
 UMNIAH_SAMENA = 'https://www.samenacouncil.org/samena_daily_news?news=95441'
 UMNIAH_ERIC_25 = 'https://www.ericsson.com/en/press-releases/5/2025/umniah-partners-ericsson-to-boost-jordan-connectivity'
 UMNIAH_DEVTEL_23 = 'https://developingtelecoms.com/telecom-business/operator-news/14528-umniah-taps-ericsson-for-5g-launch-in-jordan.html'
+# Follow-up retrofit 2026-12-09
+PFI_ETISALAT = 'https://pfi.com.eg/investments/etisalat-misr/'
+PFI_ABOUT = 'https://pfi.com.eg/about/'
+DHIRAAGU_AOA = ('https://www.dhiraagu.com.mv/clients/Dhiraagu_CA2BB809-3A22-485B-A518-DA6B6DE653A5/contentms/img/about-us/investor/2024/'
+                '2025%20(2024%20Update%20Jan%2030)/AOA001-compressed.pdf')
+SIO_LAW24 = 'https://www.sio.gov.bh/en/law-no-24-of-1976'
+TRA_BH_Q2_26 = ('https://ir-tra-website-prod-01.s3-eu-west-1.amazonaws.com/Media/Documents/Market-indicators/'
+                '20261005140548064_wao5nxy0_mbk.pdf')
+TRA_BH_NOTE = ("TRA (Telecommunications Regulatory Authority, Bahrain), Quarterly Market Indicators Report Q2 2026, p.7 'Total Mobile "
+               "Market share': Q2 2026 Zain 29.3%, Batelco 38.3%, STC 32.4% (Q1 2026 bars: 29.2 / 38.7 / 32.1); 2,312,393 mobile "
+               "subscriptions at end Q2 2026, p.6 (verified; chart labels). Follow-up retrofit 2026-12-09, replacing Telecom Review's "
+               "report of the Q1 2026 results")
 
 register(
     domains={
-        'government': ['ratel.rs', 'arcep.bj', 'arcep.ga', 'digital-strategy.ec.europa.eu'],
-        'company': ['stc.com', 'stc.com.bh', 'ir.mobily.link', 'eand.com', 'etisalat.eg', 'beyon.com', 'huawei.com', 'ericsson.com'],
+        'company': ['stc.com', 'stc.com.bh', 'ir.mobily.link', 'eand.com', 'etisalat.eg', 'beyon.com', 'huawei.com', 'ericsson.com',
+                    'pfi.com.eg', 'dhiraagu.com.mv'],
+        'government': ['ratel.rs', 'arcep.bj', 'arcep.ga', 'digital-strategy.ec.europa.eu', 'sio.gov.bh'],
         'news': ['telecomtv.com', 'telecompaper.com', 'rcrwireless.com', 'zawya.com', 'telecomreview.com', 'argaam.com',
                  'gulfnews.com', 'fnh.ma', 'aujourdhui.ma', 'ecofinagency.com', 'gabonreview.com', 'le360.ma',
                  'developingtelecoms.com'],
@@ -112,6 +148,8 @@ register(
         DHIRAAGU_Q4_25: 'company',
         # VIVA Kuwait's own press release, republished in Zawya's press-release section
         VIVA_KW_HUAWEI: 'company',
+        # the TRA's own quarterly market indicators report, served from its S3 bucket (follow-up retrofit 2026-12-09)
+        TRA_BH_Q2_26: 'government',
     },
 )
 
@@ -149,10 +187,14 @@ MUMTALAKAT_NOTE = ("Beyon annual report 2025, governance (PDF p.41): 'Mumtalakat
                    "Local' among shareholders holding 5% or more at 31/12/2025; directors 'Appointed by Mumtalakat' (PDF p.33-35; "
                    "verified). holder_type sovereign_wealth_fund is a researcher classification (Mumtalakat is not on "
                    "data/state_holders.csv); the state link is Beyon's own 'Government' classification")
-SIO_NOTE = ("NOT CODED: Social Insurance Organization 20.31% of Beyon B.S.C. ('Government Local', two directors 'Appointed by "
-            "Social Insurance Organization', Beyon annual report 2025): a pension fund not in schema.PENSION_FUNDS whose own site and "
-            "founding law could not be read (sio.gov.bh, lloc.gov.bh, ILO NATLEX refused), so the pension rule is unchecked. "
-            "Amber Holding Company 20% of Beyon is classified 'Organization Foreign' and not identified as state-owned")
+SIO_NOTE = ("NOT CODED, researcher question: Social Insurance Organization 20.31% of Beyon B.S.C. ('Government Local', two directors "
+            "'Appointed by Social Insurance Organization', Beyon annual report 2025), a pension fund not in schema.PENSION_FUNDS. "
+            "Follow-up 2026-12-09: its founding law (Legislative Decree No. 24 of 1976, sio.gov.bh, verified) excludes 'Bahraini "
+            "employees and workers of the Government, appointed to established posts' (Art. 3; they fall under Law No. 13 of 1975 on "
+            "government pensions), and its board is 'formed by an order of the Prime Minister', eight of fifteen members "
+            "'representing the Government' (Art. 8); the later merger that put the government pension fund under the SIO was not "
+            "read, so neither criterion of the pension rule is settled. Amber Holding Company 20% of Beyon is classified "
+            "'Organization Foreign' and not identified as state-owned")
 
 
 def mumtalakat_row(chain, parent_pct=None):
@@ -223,7 +265,9 @@ OPERATORS = [
                       "subsidiaries table (PDF p.120): 51.84% (verified)")],
          gov_note=("NOT CODED, unverifiable: the Public Institution for Social Security (8.9%) and the Kuwait Investment Authority (6.0%, "
                    "with a director representing KIA since Sep 2024) are named only in stc Kuwait's own 2025 shareholder section "
-                   "(cws.stc.com.kw, 403) and on aggregators. Follow-up needed; PISS would also need the pension rule"),
+                   "(cws.stc.com.kw, 403) and on aggregators. Follow-up 2026-12-09: cws.stc.com.kw refused again; the follow-up answer "
+                   "gives the reverse split (KIA 8.9% with a director since Sep 2024; PIFSS 6.0% with a designated director from 1 Jul "
+                   "2025), so the figures are unsettled. PIFSS now meets the pension rule (both; census05 retrofit)"),
          gov_dropped=[],
          core=ND("stc Kuwait's Q4 2023 investor presentation (per the search) mentions a Huawei 5G MoU; cws.stc.com.kw refuses fetches. "
                  "Ericsson's 2022 5G core deal is stc Saudi Arabia's"),
@@ -231,10 +275,8 @@ OPERATORS = [
          vendor_operates=ND('no managed-services operation of the network found')),
     # ------------------------------------------------------------------ Bahrain: stc
     dict(region='Middle East', country='Bahrain', operator_name='stc', name_note='stc Bahrain B.S.C. (c) (formerly VIVA Bahrain), wholly owned by stc',
-         share=V(32.3, BH_TRA_Q1_26,
-                 "TRA Q1 2026 results as reported by Telecom Review (24 Aug 2026): total mobile market shares Batelco 38.6%, stc Bahrain "
-                 "32.3%, Zain Bahrain 29.2%; 2,286,794 active mobile subscriptions (verified). The TRA's own report (S3 host) did not "
-                 "answer our fetches", 2026),
+         share=V(32.4, TRA_BH_Q2_26,
+                 TRA_BH_NOTE + ". Previously coded 32.3% (TRA Q1 2026 via Telecom Review, 24 Aug 2026)", 2026),
          launch=V(2019, STC_BH_WINWIN,
                   "Huawei WinWin interview with stc Bahrain's CEO Nezar Banabeela: 'In 2019, we adopted the latest 5G core technologies, "
                   "spectrum sharing between LTE and 5G ... using Huawei's solutions. We thus became the first operator in Bahrain to "
@@ -275,14 +317,18 @@ OPERATORS = [
                 "e& 2025 integrated report, subsidiaries note (PDF p.207): 'Etisalat Misr S.A.E. Egypt Telecommunications services "
                 "66.4%' (2025 and 2024) (verified); e& states the EIA (60%) is ultimately controlled by the UAE Federal Government",
                 link_url=E_AND_AR),
-              G('Egypt', 'Egyptian National Post Authority (Egypt Post)', 'state_owned_company', 20.0, 'Etisalat Misr S.A.E.', 'direct',
-                '2018-09-16', EG_GULFNEWS,
-                "Gulf News (last updated 16 Sep 2018; the original date may be earlier): 'Etisalat is a 66 per cent shareholder in "
-                "Etisalat Misr' and the Egyptian National Post Authority holds 20%; the Post Authority is 'overseen by the Ministry of "
-                "Communications and Information Technology' (verified). SAMENA (15 Feb 2018) names the 20% holder 'Al-Bared Investment "
-                "Company' (verified), apparently the Post's investment arm. DATED: no current Etisalat Misr shareholder register read",
-                owner_body='Ministry of Communications and Information Technology (oversees the Post Authority, Gulf News)',
-                owner_body_url=EG_GULFNEWS)],
+              G('Egypt', 'Post For Investment (PFI), investment holding of Egypt Post', 'state_owned_company', 20.0,
+                'Etisalat Misr S.A.E.', 'direct', '2026-12-09', PFI_ETISALAT,
+                "Post For Investment, 'Etisalat Egypt' page: 'PFI owns a 20% stake with an amount of EGP 4.2bn', 'INVESTMENT START "
+                "DATE 2007', 'Investment Status Active' (verified; page undated, as_of is the reading date). PFI about page: 'Post For "
+                "Investment (PFI) is the Investment Holding of Egypt Post', mission 'to fully support the Egyptian National Post "
+                "Organization (ENPO)' (verified). Earlier sources: Gulf News (last updated 16 Sep 2018) gives the Egyptian National "
+                "Post Authority 20%, 'overseen by the Ministry of Communications and Information Technology'; SAMENA (15 Feb 2018) "
+                "names 'Al-Bared Investment Company'. Follow-up retrofit 2026-12-09, replacing the Gulf News 2018 row",
+                link_url=PFI_ABOUT,
+                owner_body=("Egypt Post (Egyptian National Post Organization), PFI's parent; overseen by the Ministry of Communications "
+                            "and Information Technology (Gulf News, 2018)"),
+                owner_body_url=PFI_ABOUT)],
          gov_note=("the rest of Etisalat Misr (about 14%) is held by smaller UAE and Saudi investors (SAMENA, 2018); none identified as "
                    "state-owned"),
          gov_dropped=[],
@@ -434,9 +480,8 @@ OPERATORS = [
     # ------------------------------------------------------------------ Bahrain: Batelco
     dict(region='Middle East', country='Bahrain', operator_name='Batelco',
          name_note='Batelco by Beyon: the Bahrain telecom business of Beyon B.S.C. (formerly Bahrain Telecommunications Company)',
-         share=V(38.6, BH_TRA_Q1_26,
-                 "TRA Q1 2026 results as reported by Telecom Review (24 Aug 2026): Batelco 38.6%, stc Bahrain 32.3%, Zain Bahrain 29.2% "
-                 "of total mobile subscriptions (2,286,794) (verified); the TRA's S3-hosted report did not answer our fetches", 2026),
+         share=V(38.3, TRA_BH_Q2_26,
+                 TRA_BH_NOTE + ". Previously coded 38.6% (TRA Q1 2026 via Telecom Review, 24 Aug 2026)", 2026),
          launch=V(2019, BATELCO_TP_LAUNCH,
                   "Telecompaper (4 Jun 2019): 'Batelco has announced the commercial launch of 5G in Bahrain in collaboration with "
                   "partners', first in key locations (verified)"),
@@ -462,8 +507,8 @@ OPERATORS = [
     # ------------------------------------------------------------------ Maldives: Dhiraagu
     dict(region='Asia-Pacific', country='Maldives', operator_name='Dhiraagu', name_note='Dhivehi Raajjeyge Gulhun Plc (Dhiraagu), Beyon 52%',
          share=ND("the Communications Authority of Maldives publishes national totals only; Dhiraagu's reports give no share. Its 2025 "
-                  "count ('over 452,000' customers, annual report 2025) is on soegateway.finance.gov.mv, which refused our fetch; the Q4 "
-                  "2025 report says only 'over half a million customers'"),
+                  "count ('over 452,000' customers, annual report 2025) is on soegateway.finance.gov.mv, which refused our fetch (again "
+                  "on 2026-12-09, now redirecting to soegateway.pcb.gov.mv); the Q4 2025 report says only 'over half a million customers'"),
          launch=V(2019, DHIRAAGU_SAMENA,
                   "SAMENA (5 Aug 2019): Dhiraagu announced 'the commercial launch of 5G services'; customers with 5G devices in covered "
                   "areas connect on their existing SIM (verified); the operator's own release (31 Jul 2019) returned 403"),
@@ -474,9 +519,12 @@ OPERATORS = [
          gov=[G('Maldives', 'Government of Maldives', 'government_ministry', 41.8, 'Dhivehi Raajjeyge Gulhun Plc (Dhiraagu)', 'direct',
                 '2025-12-31', DHIRAAGU_Q4_25,
                 "Dhiraagu Q4 2025 report, shareholding at 31 Dec 2025 (PDF p.41): 'BTC Islands Limited 52.0% 39,520,000; Government of "
-                "Maldives 41.8% 31,770,150; Public 6.2%' (verified). Board: the annual report 2025 says (per the search) the Government "
-                "appoints three of nine directors incl. the chair; that report could not be fetched, and the Q4 board table lists all "
-                "non-executives as independent", board_seat='not_checked'),
+                "Maldives 41.8% 31,770,150; Public 6.2%' (verified). Board (follow-up retrofit 2026-12-09): Dhiraagu's Articles of "
+                "Association, art. 69(A): 'the Board shall consist of five (5) Majority Shareholder Directors, three (3) Government "
+                "Directors and one (1) Public Director'; 69(B)(i): 'any Government Director shall be appointed by the Government'; "
+                "70(A)(ii): 'To the extent the Government holds at least five per cent (5%) of the issued share capital of the "
+                "Company, the Chairperson shall be a non-executive Government Director' (verified, " + DHIRAAGU_AOA + ")",
+                board_seat='yes'),
               mumtalakat_row('Beyon B.S.C. -> BTC Islands Limited 100% (Beyon annual report 2024, subsidiaries) -> 52.0% of Dhiraagu')],
          gov_note=SIO_NOTE,
          gov_dropped=[],

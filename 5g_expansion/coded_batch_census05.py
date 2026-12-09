@@ -56,6 +56,27 @@ Batch notes:
 - Ooredoo Maldives: the Maldives Pension Administration Office (5.64%) meets the pension rule (both): the Maldives Pension Act
   (8/2009, consolidated translation on the Pension Office's site) establishes the Office to administer the pension schemes
   under the Act, and all board members are appointed by the President, three of them civil servants designated by ministers.
+
+Follow-up retrofit, 2026-12-09 (coordinator's Stage 3 follow-up searches, cen|fu-* keys; each value re-read on the primary page,
+rows appended to verify_2026-12-08_census05.csv; CODED_AT unchanged). Supersedes the PIFSS and Bahrain-share notes above:
+- Zain parent: the Public Institution for Social Security (PIFSS, 6.0% of Zain Group, 'indirect') is now coded as a pension_fund
+  with pension_rule = both, applying the pension rule as for Qatar's GRSIA (schema.PENSION_FUNDS: a general social-insurance fund
+  set up by its own law, government-appointed board) and Iceland's LSR (census02): PIFSS's own site says it was established under
+  Amiri Decree-Law No. 61 of 1976 and that the law applied from 1977 to 'civilians employed in the public sector as well as the
+  private and oil sectors'; its board page lists a minister as chair and members representing the Ministries of Defense, Interior
+  and Social Affairs and the Civil Service Commission; the English High Court ([2026] EWHC 2847 (Comm), para 740) summarises
+  Article 5 of the Social Security Law: board chaired by the Minister of Finance, four members nominated by government bodies and
+  the Minister, three experts nominated by the Minister and appointed by Emiri decree. Added to every Zain row through zain_gov().
+- Zain Kuwait: subs filled (2.6m active customers at 31 Dec 2025, Zain Sustainability Report 2025, Customer Base); share stays ND
+  (the 33% is on zain.com's annual-report pages, still behind a JavaScript challenge).
+- Zain Bahrain: share 29.3% from the TRA's own Quarterly Market Indicators Report Q2 2026 (Total Mobile Market share chart, p.7;
+  the TRA's S3 host answered this time). census06's Batelco and stc Bahrain rows are moved to the same report.
+- Ooredoo Oman: chain refined (Seyoula International Investment W.L.L., an Ooredoo subsidiary, holds the 55%: Ooredoo Oman 2025
+  statements); the Social Protection Fund and OIA stakes remain unconfirmed (the 2025 statements list holders of 10% or more only).
+- Vodafone Oman: Oman Observer (29 Sep 2021) says Omani pension funds hold 'the balance 55 per cent' of Oman Future
+  Telecommunications, but names no fund and no individual percentage; still gov = [] (researcher question in gov_note).
+- Vodafone Qatar: unchanged (Qatar Foundation's state status is still a researcher question; the 2025 annual report could not be
+  fetched: vodafone.qa served an error page, and the PDF exceeds the fetch tool's size limit).
 """
 from schema import G, ND, R, V, register
 
@@ -92,6 +113,7 @@ def ooredoo_gov(chain, direct=False):
 
 # ------------------------------------------------------------------ shared Zain parent
 ZAIN_SR25 = 'https://zain.com/SR2025/wp-content/uploads/2026/04/02-Company-Overview.pdf'
+ZAIN_SR25_CUST = 'https://zain.com/SR2025/wp-content/uploads/2026/04/16-Customer-Base.pdf'
 OMANTEL_FS25 = 'https://ir.omantel.om/media/egze4v5i/english-fs-oman-telecommunication-company-saog-dec-2025.pdf'
 ZAIN_SH_QUOTE = ("Zain Sustainability Report 2025, Company Overview: 'Oman Telecommunications Group holds the largest single stake in the "
                  "Company, with an indirect ownership of 21.9%. This is followed by the Kuwait Investment Authority, which holds a direct "
@@ -101,9 +123,23 @@ OMANTEL_STATE = ("Omantel consolidated financial statements 2025 (note 1): 'The 
                  "Sultanate of Oman through Oman Investment Authority' (verified in census01)")
 OMANTEL_OWNER = ('Oman Investment Authority (51% of Omantel through its wholly owned United International Telecommunications Investment '
                  'and Projects LLC; Omantel 2025 financial statements, as coded for census01 Omantel)')
-ZAIN_GOV_NOTE = ("Not coded: the Public Institution for Social Security (6.0% of Zain Group, 'indirect'), because no fund page or founding "
-                 "law could be read for the pension rule (follow-up); Al-Sharq Holding Co. (5.05%, indirect), not identified as a state "
-                 "entity. Zain board seats not checked (zain.com annual-report pages are behind a JavaScript challenge)")
+ZAIN_GOV_NOTE = ("Not coded: Al-Sharq Holding Co. (5.05% of Zain Group, indirect), not identified as a state entity. The Public "
+                 "Institution for Social Security (6.0%, indirect) is coded since the 2026-12-09 follow-up retrofit (pension rule: both). "
+                 "Zain board seats not checked (zain.com annual-report pages are behind a JavaScript challenge)")
+# Follow-up retrofit 2026-12-09: PIFSS pension rule sources
+PIFSS_JOURNEY = 'https://www.pifss.gov.kw/sites/En/pages/abouttaminat/ourjourney.aspx'
+PIFSS_BOARD = 'https://www.pifss.gov.kw/sites/En/Pages/AboutTaminat/BoardDirectors.aspx'
+EWHC_PIFSS = 'https://caselaw.nationalarchives.gov.uk/ewhc/comm/2026/2847'
+PIFSS_NOTE = ("Pension rule (both), follow-up retrofit 2026-12-09: PIFSS 'Our Journey': 'The first Social Security Law was issued in the "
+              "State of Kuwait in 1976 ... by Law No. (61) of 1976. The Public Institution for Social Security was established to "
+              "undertake the implementation of the system'; 1977: 'Application of insurance against old-age, disability, sickness and "
+              "death for civilians employed in the public sector as well as the private and oil sectors' (verified). Board: PIFSS board "
+              "page lists 'Minister of State for Economic Affairs and Investment and the Chairman of the Board' and members "
+              "'representing the Ministry of Defense', 'Ministry of Interior', 'Ministry of Social Affairs and Labour', 'Civil Service "
+              "Commission' (verified, " + PIFSS_BOARD + "); [2026] EWHC 2847 (Comm) para 740: Article 5 of the Social Security Law "
+              "provides a board 'under the chairmanship of the Minister of Finance', with representatives 'nominated by the "
+              "organisations/departments and the MoF' and 'three experts nominated by the MoF and appointed by Emiri decree' "
+              "(verified, " + EWHC_PIFSS + ")")
 
 
 def zain_gov(chain, parent_pct=None, direct=False):
@@ -117,7 +153,11 @@ def zain_gov(chain, parent_pct=None, direct=False):
               owner_body=OMANTEL_OWNER, owner_body_url=OMANTEL_FS25),
             G('Kuwait', 'Kuwait Investment Authority', 'sovereign_wealth_fund', 15.9, 'Mobile Telecommunications Company K.S.C.P. (Zain Group)',
               basis, '2025-12-31', ZAIN_SR25, ZAIN_SH_QUOTE + '. KIA is on data/state_holders.csv; the report does not describe it',
-              link='reference_list', chain=ch, parent_pct=pp)]
+              link='reference_list', chain=ch, parent_pct=pp),
+            G('Kuwait', 'Public Institution for Social Security (PIFSS)', 'pension_fund', 6.0,
+              'Mobile Telecommunications Company K.S.C.P. (Zain Group)', basis, '2025-12-31', ZAIN_SR25,
+              ZAIN_SH_QUOTE + ". The holding is 'indirect' (vehicle not named). " + PIFSS_NOTE,
+              pension_rule='both', link_url=PIFSS_JOURNEY, chain=ch, parent_pct=pp)]
 
 
 # ------------------------------------------------------------------ Qatar
@@ -167,6 +207,7 @@ VOM_DECREE = 'https://www.vodafone.om/royal-decree-license-vodafone'
 VOM_TPAPER = 'https://www.telecompaper.com/news/vodafone-oman-starts-services-as-third-mobile-operator-in-country--1409393'
 VOM_OBS_ERIC = 'https://www.omanobserver.om/article/1107467/business/vodafone-omans-new-5g-network-to-be-powered-by-ericsson'
 VOM_DEVTEL_ERIC = 'https://developingtelecoms.com/telecom-technology/wireless-networks/12009-vodafone-oman-selects-ericsson-as-core-network-supplier.html'
+VOM_OBS_FUNDS = 'https://www.omanobserver.om/article/1107469/business/omans-third-telecom-operator-gears-up-for-launch'
 VOM_ZAWYA = 'https://www.zawya.com/en/economy/gcc/vodafone-oman-hits-17-share-as-growth-accelerates-349551'
 # ------------------------------------------------------------------ Maldives
 OMV_AR25 = 'https://storage.googleapis.com/informinvestor.cmda.gov.mv/Z3qlZywX/cvauaoxp.pdf'
@@ -184,6 +225,8 @@ INT_TR1_2026 = 'https://intt.tn/upload/files/TB%20Trimestriel-TR1-2026.pdf'
 TN_LAUNCH = 'https://www.telecompaper.com/news/tunisian-operators-launch-5g-services--1527944'
 OTN_NOKIA_CORE = 'https://www.nokia.com/newsroom/nokia-prepares-ooredoo-tunisia-for-5g-with-cloud-mobile-core-project/'
 # ------------------------------------------------------------------ Bahrain / Saudi Arabia / Jordan
+TRA_BH_Q2_26 = ('https://ir-tra-website-prod-01.s3-eu-west-1.amazonaws.com/Media/Documents/Market-indicators/'
+                '20261005140548064_wao5nxy0_mbk.pdf')
 ZBH_AR25 = 'http://www.bh.zain.com/sites/default/files/ImagesDir/Investor%20Relations/Zain%20Bahrain%20Annual%20Report%202025%20-%20English.pdf'
 ZBH_BOURSE19 = ('https://bahrainbourse.com/sysimages/companyannouncement/documents/Zain%205G%20agreement%20with%20Ericsson%20-%20ENG.pdf_'
                 '41557.pdf?637090665299305894')
@@ -200,7 +243,7 @@ ZJO_NOKIA = ('https://developingtelecoms.com/telecom-technology/wireless-network
 
 register(
     domains={
-        'government': ['cra.gov.qa', 'arpce.dz', 'intt.tn'],
+        'government': ['cra.gov.qa', 'arpce.dz', 'intt.tn', 'pifss.gov.kw', 'caselaw.nationalarchives.gov.uk'],
         'company': ['ooredoo.com.kw', 'ooredoo.om', 'ooredoo.qa', 'zain.com', 'vodafone.qa', 'vodafone.om', 'ir.omantel.om'],
         'news': ['rcrwireless.com', 'telecomlead.com', 'technicalreviewmiddleeast.com', 'arabtimesonline.com', 'developingtelecoms.com',
                  'omanobserver.om', 'zawya.com', 'edition.mv', 'techafricanews.com', 'teletimesinternational.com', 'jordanpulse.com'],
@@ -214,6 +257,8 @@ register(
         ZBH_BOURSE19: 'company',
         # Teletimes piece written by Nokia (vendor writing about its own contract)
         ZSA_TELETIMES19: 'company',
+        # the TRA's own quarterly market indicators report, served from its S3 bucket (follow-up retrofit 2026-12-09)
+        TRA_BH_Q2_26: 'government',
     },
 )
 
@@ -283,7 +328,10 @@ OPERATORS = [
                    "By virtue of agreements entered into by the shareholders of VFQF, the Company is not controlled or consolidated by VFQF "
                    "or any other parties. Hence, there is no parent or ultimate parent' (verified); VFQF's own shareholders are not "
                    "disclosed. Vodafone Group sold its equity stake in 2018 (annual report timeline). The company's shareholder base page "
-                   "gives 'Qatar Government' 17.2% of capital in aggregate"),
+                   "gives 'Qatar Government' 17.2% of capital in aggregate. Follow-up 2026-12-09: the answer cites the 2025 annual report "
+                   "for 45.00% / 5.00% and for Qatar Foundation Endowment LLC being wholly owned by Qatar Foundation for Education, "
+                   "Science and Community Development, but found no source on Qatar Foundation's state status; the report could not be "
+                   "fetched (error page / over the size limit). Still a researcher question"),
          gov_dropped=["Military Pension Fund - General Retirement Authority 5.26% of Vodafone Qatar (2025-12-31, annual report 2025); not in "
                       "the 31 May 2026 list of holders of 5% and above, so below 5% now; board seat not checked"],
          core=V('Nokia', VQ_NOKIA,
@@ -328,7 +376,11 @@ OPERATORS = [
                            "management and service quality improvement' (verified). Whether it is still in force is not stated")),
     dict(region='Middle East', country='Kuwait', operator_name='Zain', name_note='Mobile Telecommunications Company K.S.C.P. (Zain Group; Zain Kuwait is its domestic operation)',
          share=ND("no regulator split found. Zain's annual report 2025 (zain.com) gives Zain Kuwait 2.6 million customers and a 33% share per "
-                  "the search, but zain.com's report pages sit behind a JavaScript challenge and could not be read"),
+                  "the search, but zain.com's report pages sit behind a JavaScript challenge and could not be read (again on "
+                  "2026-12-09). Count in subs"),
+         subs=V(2600000, ZAIN_SR25_CUST, "Zain Sustainability Report 2025, 'Customer Base': Kuwait 'Active Customers (M)' 2.6 at "
+                "December 31, 2025 (2.6 at December 31, 2024), 5% of the group's 50.9 million (verified; active customers, mobile "
+                "not separated). Follow-up retrofit 2026-12-09", '2025-12-31'),
          launch=V(2019, ZKW_OBG,
                   "Oxford Business Group, Kuwait 2019 report: 'In June 2019 Zain Kuwait launched the country's first fully integrated 5G "
                   "mobile internet service' (verified). TelecomTV (28 May 2019): network 'fully ready for the commercial launch' (verified)"),
@@ -361,13 +413,17 @@ OPERATORS = [
          ran5_note="Ericsson's 2021 five-year agreement 'to develop its 5G platform' (Developing Telecoms, per the search) was not found on the page read",
          ran4=[], ran4_note='no 4G RAN vendor named in a source read (a LinkedIn profile names Huawei for 2G/3G/4G; not cited)',
          gov=ooredoo_gov("Ooredoo Q.P.S.C. group effective shareholding 55% of Omani Qatari Telecommunications Company S.A.O.G. (Ooredoo 2025 "
-                         "consolidated statements); Ooredoo Oman's 2025 governance report: 'Ooredoo Group is the only shareholder that holds "
+                         "consolidated statements); held through Seyoula International Investment W.L.L. (Doha), 358,019,310 shares, 55% "
+                         "(Ooredoo Oman 2025 statements, major shareholders of 10% or more; 'The Company is a subsidiary of Seyoula "
+                         "International Investment W.L.L ... The ultimate parent of the Company is Ooredoo Q.P.S.C.'); Ooredoo's percentage "
+                         "of Seyoula not stated. Ooredoo Oman's 2025 governance report: 'Ooredoo Group is the only shareholder that holds "
                          "more than 10% of the Company's issued shares'"),
          gov_note=("NOT CODED: the Social Protection Fund (8.976%) and the Oman Investment Authority (7.169%) appear only on an aggregator "
                    "(Mubasher, per the search); Ooredoo Oman's report names holders above 10% only (Omanis held 40.03% at Dec 2025). Board: "
                    "Dr. Faisal Al Farsi is 'currently the CEO of the Social Protection Fund' and Shabib Al Darmaki 'previously held the "
                    "position of Director-General of the Civil Service Employees' Pension Fund' (2025 governance report, verified), but "
-                   "neither is described as a shareholder representative. Follow-up search"),
+                   "neither is described as a shareholder representative. Follow-up 2026-12-09: the answer found no holder of 5% or more "
+                   "other than Seyoula; the 2025 statements list only holders of 10% or more, so the two stakes remain unconfirmed"),
          gov_dropped=OOREDOO_DROPPED,
          core=V('Huawei', OOREDOO_HUAWEI20,
                 "same RCR report: the deal covers '5G cloud core solution with a convergent platform' for the five markets incl. Oman "
@@ -397,7 +453,11 @@ OPERATORS = [
          gov=[], gov_note=("Vodafone Oman: 'The shareholders of the \"Oman Future Telecommunications Company SAOC\" represent Omani "
                            "institutions such as government pensions and investment funds, as well as private investors' (vodafone.om, "
                            "verified); no holder is named and no percentage is given (a closed SAOC). A third-party profile names Oman 70 "
-                           "Holding / Itqan Tech Development as promoter (not cited). Follow-up search"),
+                           "Holding / Itqan Tech Development as promoter (not cited). Follow-up 2026-12-09: Oman Observer (29 Sep 2021): "
+                           "'Muscat-based Oman 70 Holding is a primary shareholder in Oman Future Telecommunications (OFT). Private "
+                           "investors, including Oman 70 Holding, account for around 45 per cent of OFT's equity, while the balance 55 per "
+                           "cent is made up of Omani pension funds' (verified, " + VOM_OBS_FUNDS + "). NOT CODED, researcher question: the "
+                           "funds are not named and no fund's own percentage is given, and holders are never summed"),
          gov_dropped=[],
          core=V('Ericsson', VOM_OBS_ERIC,
                 "Oman Observer (29 Sep 2021): 'Ericsson will supply a complete core network solution based on Ericsson Cloud Core, NFVI and "
@@ -502,7 +562,10 @@ OPERATORS = [
          vendor_operates=ND('no managed-services operation by an equipment vendor found')),
     # ------------------------------------------------------------------ Bahrain
     dict(region='Middle East', country='Bahrain', operator_name='Zain', name_note='Zain Bahrain B.S.C.',
-         share=ND('the TRA publishes market indicators but no operator split was found; no Zain Bahrain customer count in its 2025 report'),
+         share=V(29.3, TRA_BH_Q2_26,
+                 "TRA (Telecommunications Regulatory Authority, Bahrain), Quarterly Market Indicators Report Q2 2026, p.7 'Total Mobile "
+                 "Market share': Q2 2026 Zain 29.3%, Batelco 38.3%, STC 32.4% (Q1 2026: 29.2 / 38.7 / 32.1); 2,312,393 mobile "
+                 "subscriptions at end Q2 2026 (p.6) (verified; read from the chart labels). Follow-up retrofit 2026-12-09", 2026),
          launch=V(2020, ZBH_DEVTEL20,
                   "Developing Telecoms (30 Jun 2020): 'Zain Bahrain has launched commercial 5G using equipment from Ericsson'; 'The commercial "
                   "launch in Bahrain follows the launch of 5G services in Zain Kuwait and Zain Saudi Arabia during 2019' (verified)"),
