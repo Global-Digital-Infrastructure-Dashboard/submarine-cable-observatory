@@ -79,3 +79,10 @@ follow-up searches.
   (6) Vodafone Fiji: FNPF has two rows (49% direct + 72.71% of ATH), not summed. Is that intended?
   Samoa NPF 20% is uncoded (pension rule unchecked). It proposes 10 follow-ups (Samoa NPF, Neotel owner and RAN,
   TCC %, Digicel Tonga RAN, Bermuda launch, ACMA shares, Vodafone AU core, Fiji RANs).
+- **census07 done** (10 ops; verify: 77 confirmed / 5 unverifiable / 1 wrong). New questions:
+  (1) Add the Temasek→Singtel→Bharti chain (Singtel 49.4% of Bharti Telecom, which holds 40.5% of Airtel) to the
+      Airtel Africa opcos too? Those notes say OPEN, so a retrofit would be needed.
+  (2) Seychelles Airtel 49% is a 2018 Delta Partners estimate. Keep it or ND?
+  (3) The Vodacom Lesotho 2018 launch was fixed wireless for 2 enterprise customers. Accept, or find a mobile date?
+  (4) The Seychelles first_contract is a 2021 Ericsson modernisation "to prepare for VoLTE and 5G". Accept?
+  (5) LIC's total holding in Airtel may reach 5% (one fund shows 4.14%). Check it?
