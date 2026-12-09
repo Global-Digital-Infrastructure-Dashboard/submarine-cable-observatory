@@ -15,10 +15,8 @@ Updated 2026-12-09. The previous session stopped because the usage limit was clo
 - **Round 2 (census07–10)**: 4 Opus coders were running and had written no batch files when the session stopped. Check
   for `coded_batch_census07..10.py`. Whatever is missing must be recoded. Any pages saved in `data/5g_direct/census07..10/`
   can be reused. Under the new rules, rerun as 2 coders at a time (07+08, then 09+10).
-- **Round-1 follow-up retrofit**: the 20 cached answers (`cen|fu-*`, questions in `stage3_followups.py` FU[1]) still need
-  to be applied to census03–06. Check `git diff 5g_expansion/coded_batch_census0[3-6].py`: if it shows a partial edit,
-  finish it or revert it. The retrofit must verify each answer against the primary page and append rows to that batch's
-  verify CSV.
+- **Round-1 follow-up retrofit: DONE**, committed 4bc645d (stakes 244 -> 249). Coordinator to-do: add PIFSS (Kuwait,
+  pension_rule both) to schema.PENSION_FUNDS, but only when no coder is running.
 
 ## Next
 1. Finish round 2 and the retrofit. Run `--check`, then commit and push to main.
@@ -39,6 +37,10 @@ or rate-limit error it stops immediately. Its report keeps "precedent applied" s
 follow-up searches.
 
 ## Open questions
+- From the retrofit (new, for the user): Bahrain SIO 20.31% of Beyon, where the pension rule is unsettled (its 1976 law
+  excludes established government employees; the PM's order gives 8 of 15 board seats to the government). Vodafone
+  Oman: unnamed Omani pension funds hold 55% between them, and none can be coded without a name. Still open: Orange
+  Tunisie/Investec, Qatar Foundation.
 - Round 1's coder reports (with their new questions) were in the session before last. It's unclear whether the user
   received them. The retrofit agent is meant to re-list anything still open for census03–06.
 - Still held for Shen: Next-Gen Infraco, YTL Yes/DNB and the leased-network rule, the Al-Madar launch year, UCOM.
