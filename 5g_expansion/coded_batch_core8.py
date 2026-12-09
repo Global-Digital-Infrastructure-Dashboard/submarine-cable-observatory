@@ -228,7 +228,7 @@ OPERATORS = [
                 chain='Elisa Oyj -> Elisa Eesti AS (sole shareholder per the Estonian register)')],
          gov_dropped=[],
          core=V('Ericsson', 'https://www.ericsson.com/en/press-releases/3/2022/elisa-selects-ericsson-5g-core-to-empower-standalone-network-in-estonia',
-                'dual-mode 5G Core for the Estonian SA network (Nov 2022)'),
+                'dual-mode 5G Core for the Estonian SA network (Nov 2022). ' + "5G SA launch: GSA, 5G Standalone summary, Nov 2025 (data to mid-Nov 2025), p.2: 'Sunrise Communications in Switzerland, Elisa in Estonia, LMT in Latvia, Ucom in Armenia, U Mobile in Malaysia and JT in Jersey have also launched networks, becoming the first to launch the service in their respective countries.'; GSA, Region Spotlight: Europe summary, Dec 2025 (data to mid-Nov 2025), p.3: 'In 2025, the following European operators have launched 5G standalone: ... Elisa in Estonia ...' [notes only, core_architecture untouched; an SA date is not the first 5G launch]"),
          first_contract=ND('the Nokia RAN deal (Dec 2021) followed the 2018 launch; no dated earlier 5G contract found'),
          vendor_operates=ND(),
          switches=[S('RAN', '4G', 'Huawei', 'Nokia', '2021-12-20', 'deadline 2025-12-31',

@@ -118,7 +118,7 @@ OPERATORS = [
                R('Ericsson', 'some', 'https://www.lightreading.com/open-ran/vodafone-spring-6-lands-with-a-whimper-for-ericsson-and-samsung', "about 45%: 'Ericsson, with the rest' of Vodafone's roughly 26,000 existing German RAN sites (basis: existing RAN sites, all generations; Strand Consult via Light Reading, 14 Oct 2025) [decision 2026-11-24: all-generation share, coded to 4G only]")],
          gov=vod_gov(chain="Vodafone Group Plc -> Vodafone GmbH; the group's percentage is not published"),
          gov_dropped=VOD_DROPPED,
-         core=ND('no current 5G core vendor named; Nokia replaced Huawei in parts of the core (reported 2019)'),
+         core=ND('no current 5G core vendor named; Nokia replaced Huawei in parts of the core (reported 2019). ' + "5G SA launch: GSA, Region Spotlight: Europe summary, Dec 2025 (data to mid-Nov 2025), p.2: 'The first operator to launch 5G standalone in Europe was Vodafone Germany.' [notes only, core_architecture untouched; an SA date is not the first 5G launch]" + ' (no date given)'),
          first_contract=ND(), vendor_operates=ND(),
          switches=[S('core', '4G', 'Huawei', 'Nokia', '2019-02-07', 'not_confirmed', 'https://www.lightreading.com/5g/nokia-replacing-huawei-in-vodafone-s-german-core',
                      'Nokia won a tender about two years earlier to replace Huawei in parts of the German core; some Huawei components remained')]),
@@ -184,7 +184,7 @@ OPERATORS = [
          gov=[], gov_note='no state holder found (Altice France / Next Alt, private)', gov_dropped=[],
          core=V('Nokia', 'https://static.s-sfr.fr/AlticeFrance/publications/Investors/Esg/2025/sfr-alticefrance-dpef-2024-en-250429.pdf',
                 'Nokia supports the rollout of its latest-generation core including 5G SA (Altice France sustainability disclosure, Apr 2025). '
-                "5G SA launched in 4Q25: GSA, State of the Market, Apr 2026 (data to end Mar 2026), p.8: 'Similarly, UCOM in Armenia, "
+                "5G SA launched to consumers Oct 2025: " + "GSA, 5G Standalone summary, Nov 2025 (data to mid-Nov 2025), p.2: 'French operator SFR launched 5G SA to consumers in October 2025.'" + "; GSA, State of the Market, Apr 2026 (data to end Mar 2026), p.8: 'Similarly, UCOM in Armenia, "
                 "Altice (SFR) in France and YTL Communications (Yes) in Malaysia have also launched a 5G SA service during the quarter.' "
                 "[notes only, core_architecture untouched, same rule as the Aug 2026 GSA SA notes]"),
          first_contract=ND(), vendor_operates=ND(),

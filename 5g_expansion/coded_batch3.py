@@ -151,7 +151,7 @@ OPERATORS = [
          gov_dropped=[],
          core=V('Nokia', 'https://www.nokia.com/newsroom/nokia-5g-standalone-core-selected-by-lmt-to-deliver-advanced-5g-services-in-latvia/',
                 "Nokia 5G SA core selected 6 Jun 2022; LMT already used Nokia Cloud Packet Core. Ericsson's 2025 deal modernises subscriber "
-                "infrastructure (UDM), not the packet core"),
+                "infrastructure (UDM), not the packet core. " + "5G SA launch: GSA, 5G Standalone summary, Nov 2025 (data to mid-Nov 2025), p.2: 'Sunrise Communications in Switzerland, Elisa in Estonia, LMT in Latvia, Ucom in Armenia, U Mobile in Malaysia and JT in Jersey have also launched networks, becoming the first to launch the service in their respective countries.'; GSA, Region Spotlight: Europe summary, Dec 2025 (data to mid-Nov 2025), p.3: 'In 2025, the following European operators have launched 5G standalone: ... Telia in Latvia ...' [notes only, core_architecture untouched; an SA date is not the first 5G launch]. The two GSA reports name different operators for Latvia's 2025 SA launch; Telia Company is a shareholder in LMT, so both most likely mean LMT (shareholder link UNVERIFIED: no source checked)"),
          first_contract=ND('2018 Nokia live demo was cooperation, not a contract; the 2022 SA-core deal post-dates the 2019 launch'),
          vendor_operates=ND()),
     dict(region='Central Asia & Eastern Europe', country='Latvia', operator_name='Tele2',

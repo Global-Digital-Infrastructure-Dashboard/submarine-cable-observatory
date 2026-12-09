@@ -200,7 +200,7 @@ OPERATORS = [
                 "(Orange Romania was the lead example for summing across states)"),
               *orange_gov('Orange S.A. 80% of Orange Romania', 80.0)],
          gov_dropped=[],
-         core=ND('commercial core vendor not named; Ericsson vEPC and Nokia 5G core appear only in the Bucharest 5G Labs testbed'),
+         core=ND('commercial core vendor not named; Ericsson vEPC and Nokia 5G core appear only in the Bucharest 5G Labs testbed. ' + "5G SA launch: GSA, 5G Standalone summary, Nov 2025 (data to mid-Nov 2025), p.2: 'So far in 2025, Orange has launched 5G SA services in Slovakia and Romania.' [notes only, core_architecture untouched; an SA date is not the first 5G launch]"),
          first_contract=ND(), vendor_operates=ND(),
          switches=[S('RAN', '4G', 'Huawei', 'Samsung', '2024-05-28', 'not_confirmed; ' + RO_DEADLINE, LR_RO_SHARING,
                      "at sites shared with Vodafone only: Samsung 'is replacing the out-of-favor Huawei, which previously supplied all the 4G kit "

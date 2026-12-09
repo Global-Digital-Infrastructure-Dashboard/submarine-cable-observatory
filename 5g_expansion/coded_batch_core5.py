@@ -93,7 +93,7 @@ OPERATORS = [
          gov=[], gov_dropped=[],
          gov_note='listed on SIX since the Nov 2024 spin-off from Liberty Global; controlling holder John C. Malone (individual); no state holder',
          core=V('Huawei', 'https://www.huawei.com/ch-en/news/2019/switzerland-first-5g-sunrise-commercial-march',
-                'Huawei end-to-end 5G solution including the core network (2019, verified); the later 5G SA core vendor is not named'),
+                'Huawei end-to-end 5G solution including the core network (2019, verified); the later 5G SA core vendor is not named. ' + "5G SA launch: GSA, 5G Standalone summary, Nov 2025 (data to mid-Nov 2025), p.2: 'Sunrise Communications in Switzerland, Elisa in Estonia, LMT in Latvia, Ucom in Armenia, U Mobile in Malaysia and JT in Jersey have also launched networks, becoming the first to launch the service in their respective countries.'; GSA, Region Spotlight: Europe summary, Dec 2025 (data to mid-Nov 2025), p.3: 'In 2025, the following European operators have launched 5G standalone: Sunrise in Switzerland ...' [notes only, core_architecture untouched; an SA date is not the first 5G launch]"),
          first_contract=ND(),
          vendor_operates=V(True, 'https://www.huawei.com/en/news/2015/12/Sunrise%20Achieves%20High%20Scores%20in%20Leading%20Independent%20Mobile%20Benchmark%20Test%20with%20Huawei%20Solutions',
                            "Huawei 'providing the managed service' (Dec 2015, verified); a 2026 report describes the Huawei partnership as "

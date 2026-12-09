@@ -15,8 +15,10 @@ list_source records where each operator came from, for later reconciliation agai
   python3 5g_expansion/census_list.py WIKI_JSON OUT_CSV
 WIKI_JSON: the MediaWiki parse API output (formatversion=2) for List_of_5G_NR_networks; its revid goes in list_source.
 """
-import csv, json, re, sys
+import csv, json, os, re, sys
 import bs4
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from census_sweep import (SWEEP, SWEEP_MAIN, SWEEP_CHECK, SWEEP_RENAME, SWEEP_ADD, SWEEP_IN_COVERED, SWEEP_FWA_ONLY, SWEEP_HELD, SWEEP_FLAGS, R as SWEEP_REGION)
 
 COM = ('#9eff9e', '#bfd')
 PRE = ('#ffb', '#fdf2d5')
@@ -38,7 +40,11 @@ SECTION_DEFAULT = {'Africa': 'Africa', 'Americas': 'Latin America & Caribbean', 
                    'Europe': 'Western Europe'}   # Europe default only reaches the Faroe Islands (a territory)
 # Excluded from the first half as territories (draw.py); Greenland is new to the list and is a territory too.
 TERRITORIES = ['Reunion', 'Saint-Martin', 'Puerto Rico US Virgin Islands', 'Bermuda', 'Cayman Islands', 'Faroe Islands',
-               'Hong Kong', 'Macau', 'Guam N. Mariana Islands', 'French Polynesia', 'Greenland']
+               'Hong Kong', 'Macau', 'Guam N. Mariana Islands', 'French Polynesia', 'Greenland',
+               'Jersey',   # Jersey: GSA-only candidate (GSA_ADD), a Crown dependency
+               # places added by the list-gap sweep (census_sweep.SWEEP_ADD)
+               'Åland Islands', 'American Samoa', 'Guernsey', 'Guadeloupe', 'Martinique', 'French Guiana', 'Mayotte',
+               'British Virgin Islands', 'Saint Barthélemy']
 # Known list-stage questions for the inclusion rule (no research: these are what the Wikipedia row itself shows).
 FLAGS = {
     'Malaysia|DNB': 'CHECK own-network/retail rule: DNB is a wholesale 5G network; Wikipedia lists CelcomDigi, Maxis, TM, '
@@ -80,6 +86,66 @@ GSA_ADD = [dict(region='Asia-Pacific', country='Samoa', operator='Digicel', wiki
                 list_source=GSA_APR + ' (sole source)')]
 # GSA_ADD rows allowed in a country the first-half panel already covers.
 GSA_ADD_IN_COVERED = {'Tajikistan|Babilon Mobile'}
+
+# More GSA free reports (researcher decisions 2026-12-08), checked against the PDFs in ~/Downloads/gsa_reports/ and
+# ~/Downloads. An SA launch is not necessarily the first 5G launch, so SA dates go in gsa_note only and never set a
+# launch year or a sample status.
+GSA_SA_NOV = "GSA, 5G Standalone summary, Nov 2025 (data to mid-Nov 2025), p.2"
+GSA_AFR = "GSA, Region Spotlight: Africa summary, Nov 2025 (data to end Sep 2025), p.2"
+GSA_EXP = "GSA, 5G Experience, Jun 2026 (Opensignal data), p.6"
+GSA_FWA = "GSA 4G-5G FWA Forum, Trends in FWA e-book, Dec 2025 (V3.3), p.21"
+SA_FIRSTS = ("'Sunrise Communications in Switzerland, Elisa in Estonia, LMT in Latvia, Ucom in Armenia, U Mobile in Malaysia "
+             "and JT in Jersey have also launched networks, becoming the first to launch the service in their respective "
+             "countries.'")
+AFR_2025 = ("'Operators that have launched 5G in 2025 include MTC in Namibia, Swazi Mobile in Eswatini and three operators in "
+            "Tunisia.'")
+GSA_SA_MORE = {
+    'Malaysia|U Mobile': f'5G SA launch (notes only): {GSA_SA_NOV}: {SA_FIRSTS}',
+    'Australia|Telstra': (f"5G SA network (notes only, no date): {GSA_FWA}: 'The highlight of Telstra's presentation was its "
+                          "Dynamic 5G Slicing capability, launched commercially on its 5G standalone (SA) network.'"),
+    # Pointer only: GSA names no Tunisian operator, so no status change and no added rows (the list-gap sweep checks each).
+    'Tunisia|Tunisie Telecom': f'pointer, not a status change: {GSA_AFR}: {AFR_2025} (operators not named)',
+}
+CANDIDATE_FLAG = 'CANDIDATE: commercial launch and launch year to be confirmed by the list-gap sweep'
+
+
+def candidate(region, country, operator, basis, source, territory=False):
+    return dict(region=region, country=country, operator=operator, wiki_section='', territory=territory,
+                provisional_sample_status='check', sample_status_note='', qualification_basis=basis,
+                wiki_status='not_listed', wiki_launch_dates='', wiki_notes='', list_flag=CANDIDATE_FLAG,
+                gsa_note=source, list_source=source + ' (sole source)')
+
+
+GSA_ADD += [
+    candidate('Africa', 'Namibia', 'MTC', 'not on the Wikipedia list; GSA names it among the 2025 5G launches',
+              f'{GSA_AFR}: {AFR_2025}'),
+    candidate('Africa', 'Eswatini', 'Swazi Mobile', 'not on the Wikipedia list; GSA names it among the 2025 5G launches',
+              f'{GSA_AFR}: {AFR_2025}'),
+    candidate('Latin America & Caribbean', 'Costa Rica', 'Liberty Latin America',
+              'not on the Wikipedia list; GSA names a 5G SA launch only (Jul 2025), which is not necessarily the first 5G launch',
+              f"{GSA_SA_NOV}: 'Liberty Latin America in Costa Rica launched its 5G SA network in July 2025.'"),
+    candidate('Latin America & Caribbean', 'Costa Rica', 'Claro',
+              'not on the Wikipedia list; named only in an Opensignal speed ranking, a pointer and not proof of a commercial launch',
+              f"{GSA_EXP}: 'Claro from Costa Rica has speeds of 52.6 Mbps.' (5G upload speed; also in Figure 4 as 'Claro (Costa Rica)')"),
+    # Researcher decision 2026-12-08: GSA is an allowed list source, so UCOM is a candidate like the others (was held).
+    candidate('Central Asia & Eastern Europe', 'Armenia', 'UCOM',
+              'not on the Wikipedia revision; GSA names its 5G SA launch, and Ucom dates commercial 5G (NSA era) from 1 Nov 2024 '
+              '(old.ucom.am/en/news/2024/11/01/ucom-launches-5g-network-across-nine-armenian-cities/646, read 2026-12-08); '
+              'the SA launch is an upgrade, not the first 5G launch',
+              "GSA, State of the Market, Apr 2026 (data to end Mar 2026), p.8: 'Similarly, UCOM in Armenia, Altice (SFR) in "
+              "France and YTL Communications (Yes) in Malaysia have also launched a 5G SA service during the quarter.'; "
+              f'{GSA_SA_NOV}: {SA_FIRSTS}'),
+    candidate('Western Europe', 'Jersey', 'JT',
+              'not on the Wikipedia list; GSA names a 5G SA launch only (2025), which is not necessarily the first 5G launch',
+              f'{GSA_SA_NOV}: {SA_FIRSTS}', territory=True),
+]
+
+# Held for Prof. Shen (leased-network rule question only): NOT census rows. Printed on every run so they stay visible.
+HELD = {
+    'Ghana|Next-Gen Infraco': f'wholesale shared 5G network (leased-network rule question); {GSA_APR}',
+    'Malaysia|YTL Yes': ("leases DNB's network (leased-network rule question, with Next-Gen Infraco); GSA, State of the Market, "
+                         "Apr 2026, p.8 names its 5G SA launch"),
+}
 # Notes that start with 'FWA' plus a band footnote, or put FWA after a footnote mark, are ambiguous on Wikipedia
 # (the footnote may refer to one band); only a bare 'FWA' note is read as fixed-wireless only.
 AMBIGUOUS_FWA = re.compile(r'^(FWA\s*†|†\s*FWA)')
@@ -144,6 +210,14 @@ def main():
             basis += '; moved to main because GSA confirms a 2026 commercial launch'
         if key in GSA_SA:
             gsa_note = f'{GSA_SA[key]}: {GSA_AUG}'
+        if key in GSA_SA_MORE:
+            gsa_note = '; '.join(x for x in (gsa_note, GSA_SA_MORE[key]) if x)
+        if key in SWEEP_MAIN:
+            launch, lsrc = SWEEP_MAIN[key]
+            status = 'main'
+            basis += f'; moved to main by the {SWEEP}: commercial launch {launch} per {lsrc}'
+        if key in SWEEP_FLAGS:
+            flag = '; '.join(x for x in (flag, SWEEP_FLAGS[key]) if x)
         out.append(dict(region=region, country=r['country'], operator=r['operator'], wiki_section=r['wiki_section'],
                         territory=territory, provisional_sample_status=status,
                         sample_status_note='fixed-wireless only' if fwa_only else '',
@@ -151,12 +225,46 @@ def main():
                         wiki_status=r['wiki_status'], wiki_launch_dates=r['wiki_launch_dates'], wiki_notes=r['wiki_notes'],
                         list_flag=flag, gsa_note=gsa_note, list_source=src))
     seen = {f"{o['country']}|{o['operator']}" for o in out}
-    assert set(GSA_MAIN) | set(GSA_SA) <= seen, (set(GSA_MAIN) | set(GSA_SA)) - seen
+    assert set(GSA_MAIN) | set(GSA_SA) | set(GSA_SA_MORE) <= seen, (set(GSA_MAIN) | set(GSA_SA) | set(GSA_SA_MORE)) - seen
     for a in GSA_ADD:
         key = f"{a['country']}|{a['operator']}"
         assert key not in seen, key
         assert (a['country'] in covered) == (key in GSA_ADD_IN_COVERED), key
-    out += GSA_ADD
+        if key in SWEEP_MAIN:
+            launch, lsrc = SWEEP_MAIN[key]
+            a = dict(a, provisional_sample_status='main', list_flag='',
+                     qualification_basis=a['qualification_basis'] + f'; confirmed by the {SWEEP}: commercial launch {launch} per {lsrc}')
+        if key in SWEEP_CHECK:
+            launch, lsrc = SWEEP_CHECK[key]
+            a = dict(a, list_flag='CHECK: launch not confirmed as a dated commercial launch',
+                     qualification_basis=a['qualification_basis'] + f'; {SWEEP}: {launch} per {lsrc}')
+        if key in SWEEP_RENAME:
+            a = dict(a, operator=SWEEP_RENAME[key],
+                     qualification_basis=a['qualification_basis'] + f"; GSA's name: {a['operator']}")
+        out.append(a)
+    gsa_keys = {f"{a['country']}|{a['operator']}" for a in GSA_ADD}
+    assert set(SWEEP_MAIN) <= seen | gsa_keys, set(SWEEP_MAIN) - seen - gsa_keys
+    assert set(SWEEP_CHECK) <= gsa_keys and not set(SWEEP_CHECK) & set(SWEEP_MAIN)
+    assert set(SWEEP_RENAME) <= gsa_keys, set(SWEEP_RENAME) - gsa_keys
+    assert SWEEP_FWA_ONLY <= {f'{x[1]}|{x[2]}' for x in SWEEP_ADD}
+    assert set(SWEEP_FLAGS) <= seen, set(SWEEP_FLAGS) - seen
+    have = {f"{o['country']}|{o['operator']}" for o in out}
+    for reg, country, op, status, launch, lsrc, terr, note in SWEEP_ADD:
+        key = f'{country}|{op}'
+        assert key not in have, key
+        assert status in ('main', 'check'), key
+        assert terr == (country in TERRITORIES), key
+        assert (country in covered) == (key in SWEEP_IN_COVERED), key
+        basis = ('not on the Wikipedia revision; ' + (f'commercial launch {launch}' if status == 'main' else
+                 f'CHECK: 5G live per the source, but {launch}; not counted as a dated commercial launch'))
+        out.append(dict(region=SWEEP_REGION[reg], country=country, operator=op, wiki_section='', territory=terr,
+                        provisional_sample_status=status,
+                        sample_status_note='fixed-wireless only' if key in SWEEP_FWA_ONLY else '',
+                        qualification_basis=basis + (f' ({note})' if note else ''),
+                        wiki_status='not_listed', wiki_launch_dates='', wiki_notes='',
+                        list_flag='' if status == 'main' else 'CHECK: launch not confirmed as a dated commercial launch',
+                        gsa_note='', list_source=f'{SWEEP}: {lsrc} (sole source)'))
+        have.add(key)
     assert not [o for o in out if o['region'] == 'UNMAPPED'], [o['country'] for o in out if o['region'] == 'UNMAPPED']
     with open(sys.argv[2], 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
@@ -164,6 +272,10 @@ def main():
         w.writerows(out)
     allc = {r['country'] for r in rows}
     print(f'Wikipedia revision {revid}: {len(rows)} operator rows in {len(allc)} countries/territories')
+    held = {**HELD, **SWEEP_HELD}
+    assert not set(held) & {f"{o['country']}|{o['operator']}" for o in out}, 'a held operator is in the census'
+    for k, v in held.items():
+        print(f'HELD for Prof. Shen, not in the list: {k}: {v[:110]}...')
     print(f'already covered: {len(allc & covered)} countries; remaining: {len({o["country"] for o in out})} '
           f'({sum(1 for o in out if o["territory"])} territory rows)')
 
