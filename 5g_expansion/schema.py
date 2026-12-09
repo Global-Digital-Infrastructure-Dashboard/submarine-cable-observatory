@@ -146,6 +146,12 @@ PENSION_FUNDS = {
     # Researcher decision 2026-12-08 (census01, Kcell): the fund's own site names its sole shareholder as the Ministry of
     # Finance's State Property and Privatization Committee, and its board is chaired by a National Bank deputy chairman.
     'Unified Accumulative Pension Fund': ('gov_appoints_board', 'https://www.enpf.kz/en/corporate/'),
+    # Stage 3 coders, precedent applied (2026-12-09): PIFSS as Qatar's GRSIA (census05 retrofit, Zain); FNPF as Jordan's
+    # SSC, mandated by the FNPF Act 2011 to collect contributions of all workers in Fiji (census10). Listed so later
+    # batches reuse them.
+    'Public Institution for Social Security': ('both',
+        'https://www.pifss.gov.kw/sites/En/pages/abouttaminat/ourjourney.aspx'),
+    'Fiji National Provident Fund': ('law_coverage', 'https://www.myfnpf.com.fj/about-us/'),
 }
 # Also checked 2026-11-26 and NOT meeting the rule as written: the Botswana Public Officers Pension Fund (registered under the
 # general Pensions and Provident Funds Act 1987 rather than set up by its own law; the government nominates 5 of its 13
