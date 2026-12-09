@@ -11,24 +11,29 @@ Updated 2026-12-09. The previous session stopped because the usage limit was clo
   (rounds 3–13).
 - New rules are in the brief: helpers run on Haiku, and coders read only matching pages using `5g_expansion/pdf_pages.py`.
 
-## In progress (2026-12-09)
-- Round 2 (census07–10) committed 3f89703: 282 operators, 278 stakes. Round-1 retrofit committed 4bc645d.
-- PIFSS and FNPF added to schema.PENSION_FUNDS.
-- Round-2 follow-ups FU[2]: 31 searches, run and cached ($0.18; Stage 3 total $5.46 of $8). **Not applied yet.** Apply
-  them to census07–10 with a retrofit agent after round 3, keeping 2 agents at a time.
-- **Round 3 running:** census11 on Sonnet, census12 on Opus. When both finish: `--check`, commit, then the spot-check
-  described under Next step 2.
+## State (2026-12-09, after round 3)
+- Committed through round 3 (7746b6c): census01–12, 292 operators, 287 stakes, 524 RAN rows. `--check` passes.
+- Stage 3 Perplexity spend: $5.46 of the $8 cap.
+- **Sonnet vs Opus check: done.** Each batch went 10 of 10 confirmed (spotcheck_2026-12-09_round3.csv). The Opus sample
+  had the harder judgments (Huawei "most" from "80%", shares computed from the MSIT workbook). Sonnet used about 30%
+  fewer tokens and half the tool calls. **Decision under the user's rule: Sonnet codes from round 4 on.** Proposed
+  safeguard (not yet confirmed by the user): a 5-fact spot-check of each Sonnet batch in rounds 4–5 (run
+  `spotcheck_sample.py`, then check the coded categories most/some/small and any computed share). Any error means back to
+  Opus.
+- **Round-2 follow-ups FU[2]**: 31 searches, cached, NOT applied. Run one retrofit agent for census07–10 (same prompt as the
+  round-1 retrofit: verify each answer against the primary page and append to that batch's verify CSV). Run it as one of
+  the 2 agents in a round, or on its own.
+- **Round-3 follow-ups**: not yet written to FU[3]. The proposed lists are in the round-3 reports below and in this
+  session's census11/12 reports.
+- Coordinator to-do: add NPS (Korea, `both`, https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=68719) to
+  schema.PENSION_FUNDS when no coder is running.
 
 ## Next
-1. Finish round 2. Run `--check`, then commit and push to main.
-2. Round 3: census11 runs on **Sonnet** and census12 on **Opus**. Then spot-check about **10 facts per batch** against
-   the saved pages: about 3 RAN share categories (all/most/some/small), 3 market shares, 3 gov stakes and 1 launch year.
-   Pick them with a fixed seed. Log them to `spotcheck_2026-12-DD_round3.csv` and report the results side by side. Keep
-   Sonnet for coding only if its error rate holds; otherwise go back to Opus.
-3. Rounds 4–13: 2 coders each. After each round, run `--check`, commit, and update this note.
-4. For each round, send the user one batched list of genuinely new questions, kept separate from "precedent applied".
-   Coordinator follow-up searches go in `stage3_followups.py` FU[round] and run with
-   `research_searches.py --census --fu N --stage-cap 8`.
+1. Round 4: census13 (HK) + census14 (Taiwan) on Sonnet, or census13 + the FU[2] retrofit. Then the 5-fact spot-check,
+   `--check`, commit, and update this note.
+2. Rounds 5–13: 2 coders each, census15–31 (`stage3_batches.py ROUNDS`).
+3. For each round: one batched list of genuinely new questions for the user, plus the follow-up searches
+   (`research_searches.py --census --fu N --stage-cap 8`).
 
 ## Coder launch prompt (per batch)
 General-purpose agent (model as decided above). Give it the batch name and today's date for CODED_AT and the verify-file
@@ -86,3 +91,26 @@ follow-up searches.
   (3) The Vodacom Lesotho 2018 launch was fixed wireless for 2 enterprise customers. Accept, or find a mobile date?
   (4) The Seychelles first_contract is a 2021 Ericsson modernisation "to prepare for VoLTE and 5G". Accept?
   (5) LIC's total holding in Airtel may reach 5% (one fund shows 4.14%). Check it?
+
+## Round 3 reports (committed 7746b6c)
+- **census11 (Sonnet) done**: 5 ops; verify 39 confirmed / 7 unverifiable / 0 wrong; check passed at 287 ops.
+  Spot-check: 10 of 10 confirmed (spotcheck_2026-12-09_round3.csv). Caveat: the facts weren't independent (the 3 shares
+  come from one MIC table, the 3 gov rows from one NTT figure), and every RAN row is coded not_disclosed, which is
+  conservative. Nit: the au note leaves UQ out of "KDDI group".
+  New questions:
+  (1) Docomo Pacific launch: 2019 (Nokia: enterprise commercial 5G) or Aug 2020 (consumer)?
+  (2) au first_contract: count the 2015 Ericsson MoU, or the 2019 supply contract?
+  (3) Docomo core is NEC (SA 2020); the NSA vEPC vendor isn't named.
+  (4) The NTT MoF stake is 35.83% (yuho) vs 36.05% or 33.33% on NTT's page, which uses different denominators.
+  (5) Docomo Pacific 4G "all" rests on 2013 wording.
+  It proposes 11 follow-ups (Smart share/RAN/core/contract, Docomo Pacific launch/share/core, Docomo RAN/contract,
+  KDDI RAN, SoftBank RAN).
+- **census12 (Opus) done**: 5 ops; verify 54 confirmed / 10 unverifiable / 0 wrong. Spot-check 10/10.
+  New questions:
+  (1) Korean launch: 2018 (B2B router, 1 Dec 2018) or 2019 (smartphones, 3 Apr 2019)? Coded 2019. Same question as
+      Vodacom Lesotho.
+  (2) Multi-vendor 5G cores (SKT Samsung then Ericsson; LG U+ Ericsson or Samsung): record both vendors?
+  (3) NPS 7.45% of SK Inc. is from 2023, NPS's last report. Accept it?
+  (4) Korean shares: customer-use handset lines or all handset lines? The difference is under 0.5 points.
+  NPS is coded pension_rule both, so add it to PENSION_FUNDS. It proposes 9 follow-ups (LG U+ contract/gov, SK Inc. NPS,
+  SKT SA core, Globe contract/core/Asiacom, GTA RAN/share).
