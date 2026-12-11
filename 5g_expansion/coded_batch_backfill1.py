@@ -84,7 +84,7 @@ OPERATORS = [
          name_note='Brisanet Servicos de Telecomunicacoes S.A. (listed B3; Ceara)',
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note="census row: own_network. Teletime (3 Nov 2023): 'comercializacao de seus servicos moveis por rede propria 4G e 5G em 24 cidades' (verified)",
-         parent_group=('not_yet_collected', 'shareholder register not read; Verde Asset held 5.42% in 2021 (Teletime), no telecom-group owner seen'),
+         parent_group=('independent', "founders' group: José Roberto Nogueira 33.00% of ordinary shares plus relatives, free float 21.12%, shareholder agreement with the founding partners (InvestNews); no telecom group controls it (parentA 2026-12-11)"),
          share=V(0.42, ANATEL_ZIP, ANATEL_NOTE.format(who='BRISANET 1,179,131 (0.42%)'), 2026),
          share_source='regulator',
          subs=V(1179131, ANATEL_ZIP, 'Anatel open data, Sep 2026: mobile accesses of the BRISANET economic group, all product types incl. M2M', '2026-09'),
@@ -109,7 +109,7 @@ OPERATORS = [
          name_note='Unifique Telecomunicacoes S.A. (Santa Catarina); 5G through the 5G Sul consortium (Unifique 62.77% / Ligga 37.23% per TeleGeography)',
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note="census row: own_network. Minha Operadora (9 Nov 2023): 'ativacao da sua rede propria pela cidade de Garuva' (verified)",
-         parent_group=('not_yet_collected', 'shareholder register not read; no controlling telecom group seen'),
+         parent_group=('independent', "Teletime (23 Nov 2026): controlling shareholder Unitá Participações holds 65.04% (founders' holding company); no telecom group controls it (parentA 2026-12-11)"),
          share=V(0.14, ANATEL_ZIP, ANATEL_NOTE.format(who='UNIFIQUE 381,525 (0.14%)'), 2026),
          share_source='regulator',
          subs=V(381525, ANATEL_ZIP, 'Anatel open data, Sep 2026: mobile accesses of the UNIFIQUE economic group, all product types incl. M2M', '2026-09'),
@@ -132,7 +132,7 @@ OPERATORS = [
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note=("census row: own_network. Mobile Time (27 Nov 2023): runs 5G NSA and 4G on secondary 700 MHz and 2.6 GHz spectrum with 'dois cores e todos os outros "
                              "equipamentos da Huawei'; 'nao tem licenca de SMP, mas de SCM' - SIM plans work only in the locality (verified)"),
-         parent_group=('not_yet_collected', 'owner (CEO Junior Veloso) not researched; no telecom group seen'),
+         parent_group=('not_yet_collected', 'parentA 2026-12-11: no operator, regulator or press page read names Veloso NET owners (BNamericas names Junior Veloso as founder/CEO only; registry aggregators not usable)'),
          share=ND("not in Anatel's mobile accesses file (Sep 2026): no SMP licence, an SCM provider; Teletime (4 Jan 2023): Veloso Net 'nao apresenta base no banco de dados da Anatel'"),
          launch=V(2023, VEL,
                   "Mobile Time/Teletime (27 Nov 2023): 'Tambem tem plano pos-pago com 5G por R$ 50 mensais' (verified). Year of the earliest page showing a paid 5G plan; "
@@ -151,7 +151,7 @@ OPERATORS = [
          network_model='wholesale', wholesale_network='not_applicable',
          network_model_note=("coordinator 2026-12-11: wholesale (partner ISPs sell the mobile service on iez!'s network; census row said own_network). Teletime (7 May 2026): 5G mobile operation in Itau de Minas 'em parceria com a NetSpeed'; partner ISPs 'vendem servicos "
                              "moveis utilizando infraestrutura e capacidade de rede fornecidas por outra empresa' (iez!'s network; verified)"),
-         parent_group=('not_yet_collected', "Teletime (19 Oct 2022): Cloud2U is 'parte do Grupo Greatek'; Greatek's ownership and any telecom group not researched"),
+         parent_group=('not_yet_collected', "Teletime (19 Oct 2022): Cloud2U is 'parte do Grupo Greatek'; parentA 2026-12-11: searches found no page naming Greatek's owners"),
          share=ND("not in Anatel's mobile accesses file (Sep 2026): 5G operation began only on 18 Apr 2026 and the plans are sold by the partner ISP NetSpeed"),
          launch=V(2026, IEZ_MAY,
                   "Teletime (7 May 2026): 'iniciou uma operacao movel 5G em Itau de Minas (MG) em parceria com a NetSpeed ... A operacao comecou em 18 abril ... A NetSpeed passou "
@@ -194,7 +194,7 @@ OPERATORS = [
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note=("census row: own_network, for the 2021 launch. CorCom (5 Feb 2024): WindTre buys 100% of a NewCo holding all OpNet's telecom activities; "
                              "OpNet's Feb 2026 L3 FWA sheet: service 'erogata su rete mobile 4G/5G del Gruppo WindTre' (verified)"),
-         parent_group=('not_yet_collected', "OpNet's own shareholders not read (CorCom: OpNet holds 59.26% of Tessellis); its telecom business is WindTre's (CK Hutchison) since the 2024 sale"),
+         parent_group=('CK Hutchison', "the service is sold by WindTre (CK Hutchison): CK Hutchison release (1 Aug 2024) 'WINDTRE has completed the acquisition of OpNet' (100% of the company holding OpNet's business unit and assets, excluding Tessellis); OpNet S.p.A. itself keeps only Tessellis and wholesale (parentA 2026-12-11)"),
          share=ND('wholesale FWA operator with no mobile subscribers; no regulator share found'),
          launch=V(2021, OPN_EDP,
                   "Linea EDP (28 Nov 2022, Ericsson release): 'Nel 2021 ... OpNet - allora Linkem - e stato il primo operatore italiano ... a commercializzare su tutto il territorio "

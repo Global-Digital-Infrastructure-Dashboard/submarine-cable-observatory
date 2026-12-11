@@ -71,6 +71,19 @@ follow-ups. Then stop and report; Excel workbook after.
   Yettel BG launch -> RCR Wireless (2021). ND/dropped: Iran MCI launch (no allowed source), Somtel 4G RAN row.
   Selectra (Eolo spectrum) removed in step 2. Still open: cms.law law-firm guide question (step 2).
 
+- **Step 5 done.** parent_group nyc 11 -> 5. Brisanet, Unifique, C Spire, Afrihost (MTN sold its 50.02% to management,
+  TechCentral 2016), MTS Belarus (MTS AR2019: 49% 'not consolidated'; Beltelecom 51% state) -> independent; OpNet -> CK
+  Hutchison (WindTre completed the acquisition, 1 Aug 2024); Zain KSA -> Zain (Zain KSA AR25: 'a subsidiary of ... Zain
+  Group'). Still nyc: Veloso NET, iez!, Aeronet, Rimatel, Digitel (no owner source; Digitel's only sources are 2006/09).
+  Temasek chain now on all 7 Airtel Africa opcos (Singtel 49.4% of BTL -> BTL 39.51% + Singtel/Pastel 7.31% of Bharti
+  Airtel -> Bharti 79.22% of Airtel Africa plc (TR-1, 22 Jun 2026) -> opco % from AA FY2026 note 36; caveat: note 36 gives
+  effective interests, e.g. Nigeria 99.96 vs the BV's 91.74). LIC 4.14% of Bharti Airtel -> gov_dropped (below 5%).
+  SaskTel CIC 100% (CIC AR 2025-26). FGS 11.42% confirmed by Telecom Argentina's 2025 20-F (no change). NPS: SKT 8.70%
+  (6-K, 30 Sep 2026), SK Inc. 7.75% (Energy Economics, 27 Feb 2026; filing unseen); KT 7.09%, LG U+ 7.38% unchanged.
+  Korean launches stay 2018, now on each operator's own source (SKT 29 Nov 2018 release; LG U+ 3 Dec 2018; KT IR 2019).
+  Not coded: NPPF Bhutan (board seat on Tashicell, no stake; NPPF has no own Act, board rule unread: question for Shen);
+  SLT's 44.98% holder GTH (Maxis holding co., no government link). Stakes now 366.
+
 ## State (before the follow-up pass)
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.

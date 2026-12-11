@@ -142,7 +142,7 @@ PARENT_GROUPS = {
     'Algeria|Ooredoo Algeria': ('Ooredoo', 'Ooredoo Q.P.S.C. group (QIA/pension are state holders above it) [coded_batch_census05]'),
     'Tunisia|Ooredoo Tunisie': ('Ooredoo', 'Ooredoo Q.P.S.C. group (QIA/pension are state holders above it) [coded_batch_census05]'),
     'Bahrain|Zain': ('Zain', 'Zain Group (MTC Kuwait) majority subsidiary; Omantel 21.9% is a minority holder [coded_batch_census05]'),
-    'Saudi Arabia|Zain': ('independent', 'Zain Group 37.045% is the only 5% holder, a minority; no cited source states majority or consolidation (resolved 2026-12-10 from cited ownership; follow-up: Zain Group accounts) [coded_batch_census05]'),
+    'Saudi Arabia|Zain': ('Zain', "Zain KSA's audited FS (Zain KSA AR25 p.79): 'The Company is a subsidiary of Mobile Telecommunications Company K.S.C.P. Kuwait (\"Zain Group\")'; Zain Group holds 37.045% (de facto control); Omantel is Zain Group's ultimate parent per the same note [parentA 2026-12-11]"),
     'Jordan|Zain Jordan': ('Zain', 'Zain Group (MTC Kuwait) majority subsidiary; Omantel 21.9% is a minority holder [coded_batch_census05]'),
     'Saudi Arabia|stc': ('stc', 'Saudi Telecom Company (stc), PIF 62% above it [coded_batch_census06]'),
     'Kuwait|stc': ('stc', 'Saudi Telecom Company (stc), PIF 62% above it [coded_batch_census06]'),

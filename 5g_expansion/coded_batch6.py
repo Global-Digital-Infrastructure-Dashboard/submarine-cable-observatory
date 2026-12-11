@@ -23,7 +23,27 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
+# ---- 2026-12-11 govB: Temasek -> Singtel -> Bharti -> Airtel Africa plc -> opco (shared by the Airtel Africa rows)
+_TEM_LETTER = 'https://cdn1.singteldigital.com/content/dam/singtel/investorRelations/annualReports/2026/Letter-to-Shareholders.pdf'
+_AA_TR1 = 'https://www.investegate.co.uk/announcement/rns/airtel-africa--aaf/holding-s-in-company/9637696'
+_AA_FS26 = 'https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2025_26/Airtel-Africa-Plc.pdf'
+_TEM_NOTE = ('same figure, date and source as batch 1 Singtel row; holder_type is a researcher classification (state link from '
+             'data/state_holders.csv: wholly owned by the Minister for Finance). Bharti Airtel -> Airtel Africa plc: TR-1 notification '
+             "(22 Jun 2026): 'Ordinary Shares GB00BKDRYJ47 595204251 2288691385 16.350000 62.870000 Sub Total 8.A 2883895636 79.220000%' "
+             "(verified), after the 22 Jun 2026 share-for-share transfer of ICIL's 16.35%; the 62.32% in earlier notes is superseded")
+def _temasek_airtel(opco, pct, note36):
+    return G('Singapore', 'Temasek Holdings', 'state_holding_company', 50.55, 'Singtel', 'via_parent', '2026-06-30', _TEM_LETTER,
+             _TEM_NOTE + '. Opco link: ' + note36, link='reference_list',
+             chain=("Singtel 49.4% of Bharti Telecom Ltd (Singtel FY2026 MD&A note 4, 31 Mar 2026) -> Bharti Telecom 39.51% of Bharti Airtel "
+                    "Ltd (shareholding pattern 30 Jun 2026); Singtel also holds 7.31% of Bharti Airtel directly through Pastel Ltd, its indirect "
+                    "wholly-owned subsidiary (SGX announcement 16 May 2025; shareholding pattern 30 Jun 2026) -> Bharti Airtel Ltd 79.22% of "
+                    "Airtel Africa plc (16.35% direct + 62.87% via Network i2i Ltd -> Airtel Africa Mauritius Ltd; TR-1, 22 Jun 2026) -> "
+                    "Airtel Africa plc group " + pct + "% of " + opco + " (FY2026 note 36)"))
+_AIRTEL_EXTRA_DROPPED = ['Life Insurance Corporation of India 4.14% of Bharti Airtel Ltd (2026-06-30, LICI New Pension Plus Secured Fund 258,208,931 shares; the only LIC scheme named; LIC total 25.82 crore shares per ET, Q1 FY27; below 5%)',
+                         'Government of Singapore 1.03% of Bharti Airtel Ltd (2026-06-30 shareholding pattern, FPI category; board seat not checked)']
+
 CODED_AT = '2026-11-26'
+RETROFIT_AT = '2026-12-11'   # 2026-12-11 govB: Temasek chain + LIC dropped on Airtel Zambia
 
 register(
     domains={
@@ -135,12 +155,12 @@ OPERATORS = [
                              "2016 announcement"),
          ran4=[], ran4_note=("Nokia and ZTE LTE work appears only in personal LinkedIn/Scribd profiles (not cited); ZTE's 2016-17 "
                              "virtualised gateways for Airtel Zambia are core/voice equipment, not RAN"),
-         gov=[],
-         gov_note=("no state holder at 5% or more found. Bharti Airtel Zambia Holdings B.V. 93.90% and Zambian public 6.10% at 31 Dec "
-                   "2024 (Airtel Networks Zambia annual report 2024); ultimate controlling entity Bharti Enterprises (private family "
-                   "trusts). Airtel Africa plc: Airtel Africa Mauritius 62.35%, Indian Continent Investment 16.22% (31 Mar 2025). "
-                   + BHARTI_OPEN),
-         gov_dropped=AIRTEL_DROPPED,
+         gov=[_temasek_airtel('Airtel Networks Zambia plc', '90.00', "FY2026 note 36 (PDF p.67): '112 Airtel Networks Zambia plc ... Zambia 90.00 90.00'")],
+         gov_note=("Bharti Airtel Zambia Holdings B.V. 93.90% and Zambian public 6.10% at 31 Dec 2024 (Airtel Networks Zambia annual report 2024; "
+                   "group effective 90.00% at 31 Mar 2026 per Airtel Africa note 36, the later filing); ultimate controlling entity Bharti "
+                   "Enterprises (private family trusts). Airtel Africa plc: Bharti Airtel 79.22% (Airtel Africa Mauritius 62.87% + 16.35% direct, TR-1 22 Jun 2026; "
+                   "the 62.35%/16.22% of Mar 2025 is superseded). " + "Temasek chain added 2026-12-11 (govB): Temasek -> Singtel -> Bharti Telecom / Pastel -> Bharti Airtel -> Airtel Africa plc 79.22% -> Airtel Zambia. The earlier OPEN note is resolved: Pastel Ltd is Singtel's indirect wholly-owned subsidiary (SGX, 16 May 2025). LIC holds 4.14% of Bharti Airtel (below 5%, see gov_dropped)"),
+         gov_dropped=AIRTEL_DROPPED + _AIRTEL_EXTRA_DROPPED,
          core=ND('ZTE core-network work for Airtel Africa incl. Zambia appears only in a personal LinkedIn profile (not cited)'),
          first_contract=ND('no dated 5G vendor contract found'),
          vendor_operates=ND("Nokia Siemens Networks' managed-services deal for Airtel's network in Zambia and six other African "

@@ -12,6 +12,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
 AFR = 'Africa'
 ND_OP = ND('no source read states that an equipment vendor operates or manages the mobile network')
 RI_MADAR = 'https://eng.madar.mr/maghreb/mauritania/mauritania-rimatel-launches-5g-nouakchott-nouadhibou-rosso-prefix-7-orange-deal-20261027'
@@ -40,7 +41,7 @@ OPERATORS = [
     dict(region=AFR, country='Mauritania', operator_name='Rimatel',
          name_note='Rimatel SA',
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network',
-         parent_group=('not_yet_collected', 'no page read names Rimatel\'s owners (own About page and Madar article silent)'),
+         parent_group=('not_yet_collected', 'parentA 2026-12-11: no page read names Rimatel\'s owners (own About page, Madar article, btw.media silent)'),
          share=ND('no regulator or company-stated share read; 8.4% on africa-internet.com is a directory (brief: never cited), no subscriber count found'),
          launch=V(2026, RI_MADAR, "Madar (27 Oct 2026): Rimatel 'launched its 5G network on Tuesday, October 27, 2026' in Nouakchott, Nouadhibou and Rosso (verified via WebFetch)"),
          ran5=[], ran5_note='no 5G RAN vendor named (Madar article names none; Rimatel did not announce prices or coverage)',

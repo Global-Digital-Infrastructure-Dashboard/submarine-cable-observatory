@@ -36,6 +36,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-10'
+RETROFIT_AT = '2026-12-11'   # govC: SaskTel CIC 100% from CIC AR 2025-26
 
 register(domains={
     'company': ['sec.gov', 'bce.ca', 'samsung.com', 'about.rogers.com', 'ericsson.com'],
@@ -60,6 +61,8 @@ TEL_SAM = 'https://news.samsung.com/ca/samsung-electronics-selected-as-5g-provid
 TEL_RCR = 'https://rcrwireless.com/20200603/5g/telus-selects-ericsson-nokia-deploy-5g'
 SASK_PR = 'https://www.samsung.com/global/business/networks/insights/press-release/0315-sasktel-selects-samsung-for-5g-network-deployment/'
 SASK_AR = 'https://www.saskatchewan.ca/-/media/news-release-backgrounders/2022/jul/sasktel-annual-report-2021-22.pdf'
+CIC_AR = 'https://www.saskatchewan.ca/-/media/news-release-backgrounders/2026/jun/2025-26-cic---annual-report.pdf'
+SASK_AR26 = 'https://www.sasktel.com/wps/wcm/connect/f2fba447-b33e-4302-bdb3-25b401b087d6/2025-2026-Annual-Report.pdf'
 SASK_ISED = 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/sites/default/files/attachments/2023/3800mhz-saskatchewantelecommunications.pdf'
 EAST_MS = 'https://mobilesyrup.com/2022/03/16/eastlink-launches-its-5g-network-in-nova-scotia/'
 EAST_IT = 'https://insidetowers.com/eastlink-selects-nokia-in-multi-year-5g-network-deal-in-canada/'
@@ -164,10 +167,10 @@ OPERATORS = [
          ran4=[R('Samsung', 'not_disclosed', SASK_PR, "same release: 'sole vendor ... 4G/5G RAN' (verified), but it does not say legacy LTE sites were "
                                                       "or will be replaced; Huawei's earlier LTE role is in a cached answer only")],
          gov=[G('Canada', 'Crown Investments Corporation of Saskatchewan (CIC)', 'state_holding_company', 100.0,
-                'Saskatchewan Telecommunications Holding Corporation', 'direct', '2022-03-31', SASK_AR,
-                "SaskTel AR 2021-22, note 30: 'The Corporation is indirectly controlled by the Government of Saskatchewan through its ownership of "
+                'Saskatchewan Telecommunications Holding Corporation', 'direct', '2026-03-31', CIC_AR,
+                "CIC Annual Report 2025-26, consolidated statements note (p.63, repeated p.124): 'Wholly-owned subsidiaries domiciled in Canada ... Saskatchewan Telecommunications Holding Corporation and Saskatchewan Telecommunications (collectively SaskTel)' (verified): pct 100. SaskTel AR 2025-26 (p.57): 'By virtue of The Crown Corporations Act, 1993, the Corporation has been designated as a subsidiary of Crown Investments Corporation of Saskatchewan (CIC)'. Earlier source, SaskTel AR 2021-22, note 30: 'The Corporation is indirectly controlled by the Government of Saskatchewan through its ownership of "
                 "the Corporation's parent, CIC' (verified). ISED chart: SaskTel 100% and the Holding Corporation 100% owned and controlled by the "
-                "Province, CIC shown in the chain (CIC's own percentage is not stated on the AR page)", level='local', board_seat='not_checked'),
+                "Province, CIC shown in the chain (CIC's percentage was not on that AR page, now stated in CIC's 2025-26 report)", level='local', board_seat='not_checked'),
             G('Canada', 'Province of Saskatchewan (His Majesty the King in right of the Province of Saskatchewan)', 'government_ministry', 100.0,
               'Saskatchewan Telecommunications', 'direct', '2023-01-01', SASK_ISED,
               "ISED beneficial ownership chart (3800 MHz application, 2023): 'Saskatchewan Telecommunications, also legally called SaskTel, and "

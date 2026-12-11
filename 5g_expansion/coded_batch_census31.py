@@ -23,6 +23,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
 
 LA = 'Latin America & Caribbean'
 ND_OP = ND('no source read states that an equipment vendor operates or manages the mobile network')
@@ -111,7 +112,7 @@ OPERATORS = [
     dict(region=LA, country='Venezuela', operator_name='Digitel', sample_status='main', sample_status_note='fixed-wireless only',
          name_note='Corporacion Digitel, C.A.',
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network (5G FWA)',
-         parent_group=('not_yet_collected', "ownership (Telvenco, Cisneros) is only in cached answers, not read from a citable page (coordinator 2026-12-11: brief's not_yet_collected)"),
+         parent_group=('not_yet_collected', "parentA 2026-12-11: Convergencia Latina (19 May 2006) Telvenco 'property of Cisneros' bought Digitel; Telecompaper (31 Aug 2009) Ricardo Fernandez acquired it from Cisneros; no current page read, so unsettled; ownership (Telvenco, Cisneros) is only in cached answers, not read from a citable page (coordinator 2026-12-11: brief's not_yet_collected)"),
          share=V(37.76, DIG_MKT,
                  "Digitel press release (18 Dec 2025): 'segun cifras oficiales de Conatel, capturamos el 85% del crecimiento neto' and 'alcanzando "
                  "el 37,76% del mercado' (verified via WebFetch). Company-stated, citing CONATEL; CONATEL's IV-2025 report shows only a chart "

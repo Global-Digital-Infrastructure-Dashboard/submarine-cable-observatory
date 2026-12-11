@@ -14,6 +14,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
 
 register(
     domains={
@@ -35,8 +36,7 @@ OPERATORS = [
          network_model='retail_on_wholesale', wholesale_network='beCloud',
          network_model_note=("census row: retail_on_wholesale on beCloud (wholesale rule, Prof. Shen 2026-12-09). Onliner (3 Apr 2026): 'активное тестирование "
                              "совместно с инфраструктурным оператором beCloud стартовало в декабре 2025 года' (verified)"),
-         parent_group=('not_yet_collected', "ComNews 2012: Beltelecom (state) 51% and MTS PJSC 49%, 'контрольный пакет - за ... \"Белтелеком\"'; no current source "
-                       "says whether MTS PJSC consolidates it, so the group is not settled (question for researcher)"),
+         parent_group=('independent', "Beltelecom (state) 51% controls; MTS PJSC 49% is not consolidated: MTS AR2019 financial overview 'MTS owns a 49% stake in MTS JLLC in Belarus, which is not consolidated' (parentA 2026-12-11)"),
          share=ND('no regulator or operator-stated share found: the Ministry (MPT) gives market totals only (census33 finding)'),
          launch=V(2026, ONL_MTS,
                   "Onliner (3 Apr 2026): 'Оператор МТС сообщил о запуске мобильной связи пятого поколения. Сообщается, что высокоскоростной интернет 5G доступен в "
@@ -63,8 +63,7 @@ OPERATORS = [
          network_model_note=("census row: retail_on_wholesale on Comsol (wholesale rule, Prof. Shen 2026-12-09). billionaires.africa (20 Aug 2026): 'Afrihost has "
                              "listed three Comsol products, starting with an uncapped 25Mbps service at R275 a month, rising to R549 for 75Mbps and R875 for a "
                              "package including a router' (verified); TechCentral (10 Nov 2026): Afrihost 'already sells packages on the network' (verified)"),
-         parent_group=('not_yet_collected', "MTN took 50.02% in 2014; ITWeb (24 Jun 2016) says only that MTN 'plans to dispose' of it, buyer not "
-                                      "named; no page read states the current shareholders (coordinator 2026-12-11: a planned sale is not a sale)"),
+         parent_group=('independent', "MTN took 50.02% in 2014 and sold it to the ISP's management team (TechCentral 23 Jun 2016: 'dispose of its 50,02% stake in Afrihost' 'to the Internet service provider's management team'); no telecom group owns it; later ownership changes not checked (parentA 2026-12-11)"),
          share=ND('not applicable: Afrihost is an ISP with no mobile subscriber share; no regulator share'),
          launch=V(2026, TC_AFH,
                   "billionaires.africa (20 Aug 2026): 'Afrihost has listed three Comsol products'; TechCentral (10 Nov 2026): Afrihost 'already sells packages on "

@@ -35,6 +35,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
 
 register(
     domains={
@@ -109,7 +110,7 @@ OPERATORS = [
     dict(region='North America (outside six regions)', country='United States', operator_name='C Spire',
          name_note='Cellular South Inc. (C Spire), Mississippi',
          **own_network('census row: own_network'),
-         parent_group=('not_yet_collected', 'no page read states who controls C Spire (private company)'),
+         parent_group=('independent', "C Spire press release (Suzy Hays appointment): 'C Spire is a privately held national advanced technology company'; Telapex, Inc. is the holding company; no telecom group owns it (parentA 2026-12-11)"),
          share=ND(ND_SHARE_US), subs=ND('no C Spire subscriber count read'),
          launch=V(2020, CS_PR, "C Spire release (23 Oct 2020, Ridgeland): 'today began rolling out' 5G service in the first Mississippi markets, "
                                "Brookhaven and Columbus; 'requires a compatible smartphone'. Mobile 5G; the 2018 proprietary FWA claim is not coded"),

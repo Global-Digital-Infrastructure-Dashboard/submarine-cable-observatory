@@ -54,7 +54,7 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
-RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (launch rule, multi-vendor cores)
+RETROFIT_AT = '2026-12-11'   # 2026-12-11 govC: SKT NPS 8.70% (6-K Sep 2026), SK Inc. NPS 7.75% (press Feb 2026), operators' own launch releases; earlier: Prof. Shen's answers of 2026-12-09
 CODED_AT = '2026-12-09'
 
 GLOBE_17A = 'https://edge.pse.com.ph/downloadFile.do?file_id=1898749'
@@ -64,8 +64,8 @@ register(
     domains={
         'government': ['msit.go.kr', 'elaw.klri.re.kr', 'data.go.kr'],
         'company': ['sec.gov', 'samsung.com', 'lgcorp.com', 'gta.net', 'stonepeak.com', 'singteldigital.com', 'nokia.com',
-                    'ericsson.com', 'prnewswire.com'],
-        'news': ['rcrwireless.com', 'businesskorea.co.kr', 'philstar.com'],
+                    'ericsson.com', 'prnewswire.com', 'sktelecom.com', 'lguplus.com', 'kt.com'],
+        'news': ['rcrwireless.com', 'businesskorea.co.kr', 'philstar.com', 'ekn.kr'],
     },
     overrides={
         # Globe Telecom's SEC Form 17-A (FY2025) and its PSE public ownership report, served from the Philippine Stock Exchange's EDGE host
@@ -105,6 +105,11 @@ SAMSUNG_SKT = 'https://news.samsung.com/us/samsung-5g-nr-solution-sk-telecom/'
 RCR_SKT = 'https://www.rcrwireless.com/20180914/5g/korea-sk-telecom-selects-potential-vendors-5g-networks'
 BK_2018 = 'https://www.businesskorea.co.kr/news/articleView.html?idxno=26433'
 ERIC_SKT_CORE = 'https://www.ericsson.com/en/press-releases/2019/11/ericssons-cloud-packet-core-to-strengthen-sk-telecoms-5g-network'
+SKT_6K = 'https://www.sec.gov/Archives/edgar/data/1015650/000119312526493787/d173242d6k.htm'
+SKT_PR_5G = 'https://www.sktelecom.com/en/press/press_detail.do?idx=1366&currentPage=1'
+SKTINC_NPS_PRESS = 'https://www.ekn.kr/web/view.php?key=20260227022312094'
+KT_IR2019 = 'https://corp.kt.com/archive/ipgrpt/attach/now/IR2019_KOR.pdf'
+LGU_PR_5G = 'https://news.lguplus.com/8908'
 # KT
 KT_20F = 'https://www.sec.gov/Archives/edgar/data/892450/000162828026028096/kt-20251231.htm'
 ERIC_KT = 'https://www.ericsson.com/en/press-releases/2019/3/ericsson-wins-5g-commercial-deal-with-kt'
@@ -138,7 +143,9 @@ OPERATORS = [
     dict(region='Asia-Pacific', country='South Korea', operator_name='LG U+', name_note='LG Uplus Corp. (LG Corp. 38.62%)',
          share=V(19.48, MSIT_SEP26, "LGU+ 11,048,165 / 56,701,457 customer-use handset lines. " + MSIT_TABLE, 2026),
          subs=V(11048165, MSIT_SEP26, 'MSIT customer-use handset lines (고객용), excl. tablets/wearables, IoT and other lines', '2026-09'),
-         launch=V(2018, MSIT_5GPLUS, KR_LAUNCH_NOTE + "; LG U+'s demonstration in MSIT's list: 'LS Mtron (remote-controlled tractor)'"),
+         launch=V(2018, LGU_PR_5G, "LG U+ own press release (news.lguplus.com, 3 Dec 2018): 'LG유플러스(부회장 하현회/www.uplus.co.kr)는 1일(토) 세계 최초 5G 상용화 서비스를 개시했다고 밝혔습니다' "
+                  "(launched the world's first commercial 5G service on Saturday 1 Dec 2018); '5G 상용 서비스는 제조업 분야의 기업 고객에게 먼저 제공됩니다. ... 국내 1호 고객은 ... LS엠트론' "
+                  "(business customers first; first customer LS Mtron) (verified). Operator's own release replaces MSIT as the source (Shen rule, 2026-12-11); " + KR_LAUNCH_NOTE),
          ran5=[R('Huawei', 'not_disclosed', BK_2018,
                  "BusinessKorea (9 Nov 2018): 'LG U+ included Huawei among its equipment vendors to ensure compatibility between its 5G "
                  "network and 4G LTE network' (verified); RCR (19 Apr 2021): 'LG Uplus also uses 5G equipment from Huawei, Samsung and "
@@ -182,9 +189,11 @@ OPERATORS = [
     dict(region='Asia-Pacific', country='South Korea', operator_name='KT', name_note='KT Corporation (no controlling shareholder)',
          share=V(23.29, MSIT_SEP26, "KT 13,204,058 / 56,701,457 customer-use handset lines. " + MSIT_TABLE, 2026),
          subs=V(13204058, MSIT_SEP26, 'MSIT customer-use handset lines (고객용), excl. tablets/wearables, IoT and other lines', '2026-09'),
-         launch=V(2018, MSIT_5GPLUS,
-                  KR_LAUNCH_NOTE + ". Samsung (26 Mar 2019) says KT's network 'has been providing 5G mobility commercial service from "
-                  "December 1, 2018'"),
+         launch=V(2018, KT_IR2019,
+                  "KT Integrated Report 2019 (KT's own, p.8): '2018년 12월 1일 5G 주파수 송출, 세계 최초 5G B2B 상용화, 2019년 4월 5G 스마트폰 상용화에 성공하였습니다' "
+                  "(5G frequency broadcast on 1 Dec 2018, world's first 5G B2B commercialisation, April 2019 smartphone) (verified). No KT newsroom release of "
+                  "1 Dec 2018 was found (press: KT made no formal announcement that day), so the operator's own report is the source; "
+                  "Samsung (26 Mar 2019) says KT's network 'has been providing 5G mobility commercial service from December 1, 2018'. " + KR_LAUNCH_NOTE),
          ran5=[R('Samsung', 'not_disclosed', SAMSUNG_KT_2019,
                  "Samsung (26 Mar 2019): 'After KT selected Samsung as the key 5G network solution provider in November 2018, the companies "
                  "have jointly built the 5G commercial network'; Gwanghwamun network 'comprised of Samsung's 5G NR end-to-end network "
@@ -220,7 +229,10 @@ OPERATORS = [
     dict(region='Asia-Pacific', country='South Korea', operator_name='SK Telecom', name_note='SK Telecom Co., Ltd. (SK Inc. 30.57%)',
          share=V(38.65, MSIT_SEP26, "SKT 21,916,302 / 56,701,457 customer-use handset lines. " + MSIT_TABLE, 2026),
          subs=V(21916302, MSIT_SEP26, 'MSIT customer-use handset lines (고객용), excl. tablets/wearables, IoT and other lines', '2026-09'),
-         launch=V(2018, MSIT_5GPLUS, KR_LAUNCH_NOTE + "; SKT's B2B demonstration in MSIT's list: 'Myunghwa (smart factory)'"),
+         launch=V(2018, SKT_PR_5G, "SK Telecom own press release (29 Nov 2018): 'SK Telecom will launch 5G service at midnight, December 1, 2018 in central areas of Seoul, "
+                  "Seoul Metropolitan Area and six metropolitan cities'; 'The commercial 5G service will first be provided to an enterprise customer in the manufacturing "
+                  "sector. Its first customer will be Myunghwa Industry' (verified; the release headline misprints 'December 1, 2019'). The 1 Dec 2018 start is "
+                  "confirmed by MSIT. Operator's own release replaces MSIT as the source (Shen rule, 2026-12-11); " + KR_LAUNCH_NOTE),
          ran5=[R('Samsung', 'not_disclosed', SAMSUNG_SKT,
                  "Samsung (17 Sep 2018): 'selected by SK Telecom to supply the company with 5G solutions, including core and RAN'; "
                  "commercial deployments from Oct 2018 using NSA (verified)"),
@@ -234,13 +246,14 @@ OPERATORS = [
                  "Nokia' (verified). 'substantially all' is joint, not per vendor; whole network with no generation -> 4G only (brief)"),
                R('Ericsson', 'not_disclosed', SKT_20F, "same sentence; named 'Ericsson-LG' (verified)"),
                R('Nokia', 'not_disclosed', SKT_20F, 'same sentence (verified)')],
-         gov=[nps(6.67, 'SK Telecom Co., Ltd.', 'direct', '2025-12-31', SKT_20F,
-                  "SKT 2025 Form 20-F (31 Dec 2025): 'National Pension Service 14,332,207 ... 6.67' of total issued shares (8.79% a year "
-                  "earlier; verified)"),
-              nps(7.45, 'SK Inc.', 'via_parent', '2023-03-13', NPS_FILES,
-                  NPS_FILES_NOTE + ": file 20230331, 'SK(주), 2023-03-13, 7.45' (verified); no later SK Inc. report in the files to Jun "
-                  "2026 (a change of 1% or more would be reported). Old figure, flagged",
-                  chain="SK Inc. 30.57% of SK Telecom (20-F 2025: 'SK Inc. 65,668,397 ... 30.57'; verified)", parent_pct=30.57)],
+         gov=[nps(8.70, 'SK Telecom Co., Ltd.', 'direct', '2026-09-30', SKT_6K,
+                  "SKT Form 6-K (interim financial statements, 30 Sep 2026), note 1: 'National Pension Service 18,694,188 8.70' % of total shares issued "
+                  "(214,790,053); 'SK Inc. 65,668,397 30.57' (verified). Newer than the 20-F (31 Dec 2025: 6.67%, 14,332,207 shares)"),
+              nps(7.75, 'SK Inc.', 'via_parent', '2026-02-27', SKTINC_NPS_PRESS,
+                  "Energy Economics (ekn.kr, Korean trade press, 27 Feb 2026): '국민연금공단이 SK㈜ 주식 7.75%를 들고 있다' (NPS holds 7.75% of SK Inc.) "
+                  "(verified; the article gives no filing date, so as_of is the publication date; a press figure, newer than NPS's own last report in the "
+                  "data.go.kr files, 7.45% on 2023-03-13, which lists only changes of 1% or more). SK Inc.'s own 2025 business report on DART was unreachable",
+                  chain="SK Inc. 30.57% of SK Telecom (6-K 30 Sep 2026: 'SK Inc. 65,668,397 30.57'; verified)", parent_pct=30.57)],
          gov_note=("20-F: 'other than companies in the SK Group, no other persons or entities ... own in excess of 5.0%' besides NPS. SK Inc.'s "
                    "other holders were not checked (family holdings; no state holder named in a source read). NPS board seats not checked"),
          gov_dropped=[],

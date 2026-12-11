@@ -10,6 +10,23 @@ gov_dropped. Not cited at all: Wikipedia, personal LinkedIn profiles, eSIM/aggre
 """
 from schema import G, ND, R, S, V, register
 
+# ---- 2026-12-11 govB: Temasek -> Singtel -> Bharti -> Airtel Africa plc -> opco (shared by the Airtel Africa rows)
+_TEM_LETTER = 'https://cdn1.singteldigital.com/content/dam/singtel/investorRelations/annualReports/2026/Letter-to-Shareholders.pdf'
+_AA_TR1 = 'https://www.investegate.co.uk/announcement/rns/airtel-africa--aaf/holding-s-in-company/9637696'
+_AA_FS26 = 'https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2025_26/Airtel-Africa-Plc.pdf'
+_TEM_NOTE = ('same figure, date and source as batch 1 Singtel row; holder_type is a researcher classification (state link from '
+             'data/state_holders.csv: wholly owned by the Minister for Finance). Bharti Airtel -> Airtel Africa plc: TR-1 notification '
+             "(22 Jun 2026): 'Ordinary Shares GB00BKDRYJ47 595204251 2288691385 16.350000 62.870000 Sub Total 8.A 2883895636 79.220000%' "
+             "(verified), after the 22 Jun 2026 share-for-share transfer of ICIL's 16.35%; the 62.32% in earlier notes is superseded")
+def _temasek_airtel(opco, pct, note36):
+    return G('Singapore', 'Temasek Holdings', 'state_holding_company', 50.55, 'Singtel', 'via_parent', '2026-06-30', _TEM_LETTER,
+             _TEM_NOTE + '. Opco link: ' + note36, link='reference_list',
+             chain=("Singtel 49.4% of Bharti Telecom Ltd (Singtel FY2026 MD&A note 4, 31 Mar 2026) -> Bharti Telecom 39.51% of Bharti Airtel "
+                    "Ltd (shareholding pattern 30 Jun 2026); Singtel also holds 7.31% of Bharti Airtel directly through Pastel Ltd, its indirect "
+                    "wholly-owned subsidiary (SGX announcement 16 May 2025; shareholding pattern 30 Jun 2026) -> Bharti Airtel Ltd 79.22% of "
+                    "Airtel Africa plc (16.35% direct + 62.87% via Network i2i Ltd -> Airtel Africa Mauritius Ltd; TR-1, 22 Jun 2026) -> "
+                    "Airtel Africa plc group " + pct + "% of " + opco + " (FY2026 note 36)"))
+
 
 CODED_AT = '2026-11-15'
 RETROFIT_AT = '2026-12-11'   # 2026-12-11 banned-source sweep A (Uruguay URSEC share/launch, TAdviser constant removed); 2026-12-11 shares A (third_party shares replaced); 2026-12-08: GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026); earlier retrofit 2026-11-23
@@ -109,13 +126,16 @@ OPERATORS = [
                  'Dec 2020 three-year deal for 5G-ready AirScale Single RAN; no source confirms the vendor of the 5G network launched in 2023')],
          ran4=[R('Ericsson', 'not_disclosed', 'https://www.airtelkenya.com/Airtel-selects-Ericsson-to-modernize-its-4G-network-in-Kenya', '4G RAN modernisation, signed Aug 2020'),
                R('Nokia', 'not_disclosed', 'https://techtrendske.co.ke/2020/12/01/nokia-and-airtel-kenya-lay-5g-foundations-in-kenya/', '2G/3G/4G modernisation in Nairobi and other areas (Dec 2020)')],
-         gov=[],
-         gov_note=("no state holder at 5% or more found. Airtel Africa owns Airtel Kenya via Bharti Airtel Kenya B.V. (99.99975%). OPEN: "
-                   "Bharti Airtel's 30 Jun 2025 BSE pattern shows a 10.79% foreign promoter group without naming its members "
-                   "(Singtel/Pastel not identified; the filing link returned 404), so a Singtel stake in Bharti could not be coded"),
+         gov=[_temasek_airtel('Airtel Networks Kenya Limited', '100', "FY2026 note 36 (PDF p.64): '17 Airtel Networks Kenya Limited ... Kenya 100 100'")],
+         gov_note=("Temasek chain added 2026-12-11 (govB): Temasek -> Singtel -> Bharti Telecom / Pastel -> Bharti Airtel -> Airtel Africa plc "
+                   "79.22% -> Airtel Kenya. Airtel Africa owns Airtel Kenya via Bharti Airtel Kenya B.V. (99.99975%; note 36 shows 100). The earlier OPEN "
+                   "note (Singtel/Pastel not identified) is resolved: Pastel Ltd is Singtel's indirect wholly-owned subsidiary (SGX, 16 May 2025). "
+                   "LIC holds 4.14% of Bharti Airtel (below 5%, see gov_dropped); no other state holder at 5% in the chain"),
          gov_dropped=["Qatar Holding LLC 3.67% of Airtel Africa plc (2025-03-31; no Qatar nominee on the Airtel Africa board per the 2025 annual report and leadership page)",
                       'Norges Bank Investment Management 0.39% of Airtel Africa plc (2025-12-31; board seat not checked)',
-                      'Norges Bank Investment Management 1.06% of Bharti Airtel Ltd (2025-12-31; board seat not checked)'],
+                      'Norges Bank Investment Management 1.06% of Bharti Airtel Ltd (2025-12-31; board seat not checked)',
+                      'Life Insurance Corporation of India 4.14% of Bharti Airtel Ltd (2026-06-30, LICI New Pension Plus Secured Fund 258,208,931 shares; the only LIC scheme named; LIC total 25.82 crore shares per ET, Q1 FY27; below 5%)',
+                      'Government of Singapore 1.03% of Bharti Airtel Ltd (2026-06-30 shareholding pattern, FPI category; board seat not checked)'],
          core=ND('Nokia deal laid groundwork for 5G; no core/EPC vendor named'),
          first_contract=ND('Ericsson (Aug 2020) and Nokia (Dec 2020) deals were for "5G-ready" 4G equipment, not explicitly 5G contracts'),
          vendor_operates=ND()),

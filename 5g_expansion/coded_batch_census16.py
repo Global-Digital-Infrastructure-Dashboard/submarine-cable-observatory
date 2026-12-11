@@ -70,6 +70,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-10'
+RETROFIT_AT = '2026-12-11'   # govC: Tashicell NPPF and SLT GTH notes
 
 register(
     domains={
@@ -276,7 +277,7 @@ OPERATORS = [
          ran4=[], ran4_note='no 4G RAN vendor named in any page read',
          gov=[], gov_note=("No state holder found: Tashicell's own page names no shareholders. Its board includes 'the Director of National "
                            "Pension and Provident Fund of Bhutan' as a non-executive director (tashicell.com/about-us, verified); NPPF is not in "
-                           "schema.PENSION_FUNDS and no NPPF shareholding is stated, so not coded (question for the researcher)"),
+                           "schema.PENSION_FUNDS and no NPPF shareholding is stated. govC 2026-12-11: no shareholding source found (Tashicell's page names no shareholders; searches of BICMA/MoF/NPPF material found none). NPPF was not set up by its own Act: secondary sources say a Royal Charter (30 Mar 2000) / Executive Order 2002, operating under the NPPF Rules and Regulations 2002; a dedicated Act is still a bill (Bhutan press, 2025-26). The first pension criterion (own law) is therefore not met and the board-composition criterion is unread (nppf.org.bt board pages unreadable), so the board seat alone is not coded: decision for the researcher"),
          gov_dropped=[],
          core=ND('no 5G core or NSA EPC vendor named in any page read'),
          first_contract=ND('no vendor contract date found'),
@@ -305,7 +306,7 @@ OPERATORS = [
                 chain='Secretary to the Treasury 50.23% of Sri Lanka Telecom PLC (31 Dec 2025) -> SLT holds Mobitel (Pvt) Ltd (subsidiary; % not stated)',
                 link='stated_in_source', link_url=SLT_DIR, board_seat='yes')],
          gov_note=("SLT major shareholders (31 Dec 2025): Secretary to the Treasury 50.23%, Global Telecommunications Holdings N.V. 44.98% "
-                   "(ownership not read), Employee's Provident Fund 1.40%, Sri Lanka Insurance Corporation Life Fund 0.98%"),
+                   "(SLT Annual Report 2019 p.48: 'Global Telecommunications Holdings N.V. is the holding company of Maxis, the Malaysia-based telecommunication company'; a non-controlling shareholder, not a parent of SLT; no source read ties GTH or Maxis to a government, so no row; SLT AR 2025 names no owner of GTH), Employee's Provident Fund 1.40%, Sri Lanka Insurance Corporation Life Fund 0.98%"),
          gov_dropped=["Employees' Provident Fund 1.40% of Sri Lanka Telecom PLC (31 Dec 2025, SLT investor information; pension fund below "
                       "5%; board seat not checked)"],
          core=ND('no 5G core or NSA EPC vendor named in any page read (ZTE appears only for a 5G-Advanced radio trial)'),

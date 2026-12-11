@@ -42,7 +42,26 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
-RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (notes only)
+# ---- 2026-12-11 govB: Temasek -> Singtel -> Bharti -> Airtel Africa plc -> opco (shared by the Airtel Africa rows)
+_TEM_LETTER = 'https://cdn1.singteldigital.com/content/dam/singtel/investorRelations/annualReports/2026/Letter-to-Shareholders.pdf'
+_AA_TR1 = 'https://www.investegate.co.uk/announcement/rns/airtel-africa--aaf/holding-s-in-company/9637696'
+_AA_FS26 = 'https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2025_26/Airtel-Africa-Plc.pdf'
+_TEM_NOTE = ('same figure, date and source as batch 1 Singtel row; holder_type is a researcher classification (state link from '
+             'data/state_holders.csv: wholly owned by the Minister for Finance). Bharti Airtel -> Airtel Africa plc: TR-1 notification '
+             "(22 Jun 2026): 'Ordinary Shares GB00BKDRYJ47 595204251 2288691385 16.350000 62.870000 Sub Total 8.A 2883895636 79.220000%' "
+             "(verified), after the 22 Jun 2026 share-for-share transfer of ICIL's 16.35%; the 62.32% in earlier notes is superseded")
+def _temasek_airtel(opco, pct, note36):
+    return G('Singapore', 'Temasek Holdings', 'state_holding_company', 50.55, 'Singtel', 'via_parent', '2026-06-30', _TEM_LETTER,
+             _TEM_NOTE + '. Opco link: ' + note36, link='reference_list',
+             chain=("Singtel 49.4% of Bharti Telecom Ltd (Singtel FY2026 MD&A note 4, 31 Mar 2026) -> Bharti Telecom 39.51% of Bharti Airtel "
+                    "Ltd (shareholding pattern 30 Jun 2026); Singtel also holds 7.31% of Bharti Airtel directly through Pastel Ltd, its indirect "
+                    "wholly-owned subsidiary (SGX announcement 16 May 2025; shareholding pattern 30 Jun 2026) -> Bharti Airtel Ltd 79.22% of "
+                    "Airtel Africa plc (16.35% direct + 62.87% via Network i2i Ltd -> Airtel Africa Mauritius Ltd; TR-1, 22 Jun 2026) -> "
+                    "Airtel Africa plc group " + pct + "% of " + opco + " (FY2026 note 36)"))
+_AIRTEL_EXTRA_DROPPED = ['Life Insurance Corporation of India 4.14% of Bharti Airtel Ltd (2026-06-30, LICI New Pension Plus Secured Fund 258,208,931 shares; the only LIC scheme named; LIC total 25.82 crore shares per ET, Q1 FY27; below 5%)',
+                         'Government of Singapore 1.03% of Bharti Airtel Ltd (2026-06-30 shareholding pattern, FPI category; board seat not checked)']
+
+RETROFIT_AT = '2026-12-11'   # 2026-12-11 govB: Temasek chain on Airtel Tanzania/Gabon/Seychelles, Pastel in India chain, LIC 4.14% dropped; 2026-12-09: Prof. Shen's answers of 2026-12-09 (notes only)
 CODED_AT = '2026-12-09'
 
 register(
@@ -358,9 +377,10 @@ OPERATORS = [
                 "naming the NCI. The holder is named in Bharti Airtel Tanzania B.V.'s FY2020 accounts (2019 settlement): 'New shares "
                 "to be issued by AT to the GoT at no cost such that the GoT will own 49% of the entire share capital of AT and the "
                 "Company will own 51%' (verified). The holding vehicle (e.g. Treasury Registrar) is not named",
-                link_url=BHARTI_TZ_BV20)],
-         gov_note="Bharti Airtel Tanzania B.V. 51% (100% Airtel Africa group). " + BHARTI_OPEN,
-         gov_dropped=AIRTEL_DROPPED,
+                link_url=BHARTI_TZ_BV20),
+              _temasek_airtel('Airtel Tanzania Public Limited Company', '51.00', "FY2026 note 36 (PDF p.66): '80 Airtel Tanzania Public Limited ... Tanzania 51.00 51.00'")],
+         gov_note="Bharti Airtel Tanzania B.V. 51% (100% Airtel Africa group). "+"Temasek chain added 2026-12-11 (govB): Temasek -> Singtel -> Bharti Telecom / Pastel -> Bharti Airtel -> Airtel Africa plc 79.22% -> Airtel Tanzania (51%; Government of Tanzania 49%). The earlier OPEN note is resolved: Pastel Ltd is Singtel's indirect wholly-owned subsidiary (SGX, 16 May 2025). LIC holds 4.14% of Bharti Airtel (below 5%, see gov_dropped)",
+         gov_dropped=AIRTEL_DROPPED + _AIRTEL_EXTRA_DROPPED,
          core=ND('no source names the 5G core or NSA EPC vendor'),
          first_contract=ND('no dated 5G vendor contract found'),
          vendor_operates=ND("Nokia Siemens Networks' managed-services deal for Airtel in Tanzania and six other African countries "
@@ -382,9 +402,9 @@ OPERATORS = [
                  "TelecomLead (27 Jul 2015): 'Airtel Gabon has selected Ericsson for deploying a new LTE network', RBS 6000 base "
                  "stations; 'Ericsson is the existing supplier of Airtel Gabon's circuit switched and packet core networks, along with "
                  "existing 2G and 3G radio networks' (verified). 'Sole supplier' appears only on an aggregator (not cited)")],
-         gov=[], gov_note=("no state holder at 5% or more: Airtel Gabon S.A. 100% in Airtel Africa's FY2026 note 36 (PDF p.64, "
-                           "verified). " + BHARTI_OPEN),
-         gov_dropped=AIRTEL_DROPPED,
+         gov=[_temasek_airtel('Airtel Gabon S.A.', '100', "FY2026 note 36 (PDF p.64): '12 Airtel Gabon S.A. ... Gabon 100 100'")],
+         gov_note=("Airtel Gabon S.A. 100% in Airtel Africa's FY2026 note 36 (PDF p.64, verified). No Gabonese state holder. "+"Temasek chain added 2026-12-11 (govB): Temasek -> Singtel -> Bharti Telecom / Pastel -> Bharti Airtel -> Airtel Africa plc 79.22% -> Airtel Gabon. The earlier OPEN note is resolved: Pastel Ltd is Singtel's indirect wholly-owned subsidiary (SGX, 16 May 2025). LIC holds 4.14% of Bharti Airtel (below 5%, see gov_dropped)"),
+         gov_dropped=AIRTEL_DROPPED + _AIRTEL_EXTRA_DROPPED,
          core=ND("Ericsson supplied the packet core as of 2015 (TelecomLead, verified); no source names the core used for 5G"),
          first_contract=ND('no dated 5G vendor contract found (the ZTE Massive MIMO deployment of Oct 2026 was not read)'),
          vendor_operates=ND('no managed-services arrangement found')),
@@ -402,9 +422,9 @@ OPERATORS = [
                  "Ericsson (26 Nov 2014): Airtel partnered with Ericsson 'to deliver a new, nationwide LTE (Long Term Evolution) 800 MHz "
                  "network', using 'Ericsson LTE core and access equipment' incl. RBS 6000 and LTE RAN software (verified). 'Nationwide' "
                  "but no sole-supplier wording")],
-         gov=[], gov_note=("no state holder at 5% or more: Airtel (Seychelles) Limited 100% in Airtel Africa's FY2026 note 36 (PDF p.66, "
-                           "verified). " + BHARTI_OPEN),
-         gov_dropped=AIRTEL_DROPPED,
+         gov=[_temasek_airtel('Airtel (Seychelles) Limited', '100', "FY2026 note 36 (PDF p.66): '77 Airtel (Seychelles) Limited ... Seychelles 100 100'")],
+         gov_note=("Airtel (Seychelles) Limited 100% in Airtel Africa's FY2026 note 36 (PDF p.66, verified). No Seychelles state holder. "+"Temasek chain added 2026-12-11 (govB): Temasek -> Singtel -> Bharti Telecom / Pastel -> Bharti Airtel -> Airtel Africa plc 79.22% -> Airtel Seychelles. The earlier OPEN note is resolved: Pastel Ltd is Singtel's indirect wholly-owned subsidiary (SGX, 16 May 2025). LIC holds 4.14% of Bharti Airtel (below 5%, see gov_dropped)"),
+         gov_dropped=AIRTEL_DROPPED + _AIRTEL_EXTRA_DROPPED,
          core=ND("Ericsson supplied the LTE core (2014) and in Dec 2021 a turnkey project 'to relocate and modernise their existing "
                  "network and core services' to 'prepare ... for VoLTE and 5G' (ITWeb, verified); no source names the core used for "
                  "the 2026 5G launch"),
@@ -449,14 +469,15 @@ OPERATORS = [
                 chain=("Singtel 49.4% of Bharti Telecom Ltd (Singtel FY2026 MD&A, SGX, note 4: 'As at 31 March 2026, Singtel holds an "
                        "equity interest of 49.4% ... in BTL and an effective equity interest of 27.5% ... in Airtel'; verified) -> "
                        "Bharti Telecom Ltd 39.51% of Bharti Airtel (shareholding pattern 30 Jun 2026; 40.5% at 31 Mar 2026 per the "
-                       "MD&A; verified). Singtel's 27.5% effective interest also includes a direct stake (MD&A); Pastel Ltd 7.31% "
-                       "(foreign promoter group) is not named as Singtel's in the pages read"))],
-         gov_note=("NEW relative to the Airtel Africa rows (OPEN note): coded from Singtel's FY2026 MD&A, as batch 6's AIS Temasek row; "
-                   "researcher to confirm. Bharti Telecom (promoter, 39.51%) is controlled by Bharti Enterprises (private). The June "
+                       "MD&A; verified). Singtel also holds 7.31% of Bharti Airtel directly through Pastel Ltd (shareholding pattern 30 Jun 2026; "
+                       "'indirect wholly-owned subsidiary, Pastel Limited', Singtel SGX announcement 16 May 2025; verified), which with the "
+                       "BTL route gives the 27.5% effective interest"))],
+         gov_note=("Coded from Singtel's FY2026 MD&A, as batch 6's AIS Temasek row; the Airtel Africa rows now carry the same Temasek row "
+                   "(2026-12-11 govB; Bharti Airtel holds 79.22% of Airtel Africa plc). Researcher to confirm. Bharti Telecom (promoter, 39.51%) is controlled by Bharti Enterprises (private). The June "
                    "2026 shareholding pattern shows nil Central/State Government holdings and 'Whether the listed entity is Public "
                    "Sector Undertaking (PSU)? No' (verified)"),
          gov_dropped=['Government of Singapore 1.03% of Bharti Airtel Ltd (2026-06-30 shareholding pattern, FPI category; board seat not checked)',
-                      'LICI New Pension Plus Secured Fund (Life Insurance Corporation of India) 4.14% of Bharti Airtel Ltd (2026-06-30; LIC state status not verified here; total LIC holding across schemes not disclosed; board seat not checked)',
+                      'Life Insurance Corporation of India 4.14% of Bharti Airtel Ltd (2026-06-30, LICI New Pension Plus Secured Fund 258,208,931 shares, the only LIC scheme above 1% in the pattern; LIC total 25.82 crore shares after Q1 FY27 per Economic Times, i.e. the same 4.14%, so below 5% and not coded; insurers other than LIC hold under 2.22% in total; board seat not checked)',
                       'Norges Bank Investment Management 1.06% of Bharti Airtel Ltd (2025-12-31; board seat not checked)'],
          core=V('Ericsson', 'https://www.airtel.in/press-release/02-2025/bharti-airtel-partners-ericsson-5g-core-technology-to-drive-5g-evolution/',
                 "Airtel (25 Feb 2025): Airtel will 'deploy Ericsson's secure, high-performing 5G Core network offerings'; 'New agreement "

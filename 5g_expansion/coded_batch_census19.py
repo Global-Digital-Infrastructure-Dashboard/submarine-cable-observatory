@@ -20,6 +20,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
 
 register(domains={
     'government': ['ift.org.mx'],
@@ -127,7 +128,7 @@ OPERATORS = [
          sample_status_note='fixed-wireless only',
          name_note='AeroNet Wireless Broadband LLC (AeroNet PR), Puerto Rican fixed wireless / fibre ISP',
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network; FWA',
-         parent_group=('not_yet_collected', "no page read states AeroNet's owner (News is my Business and Light Reading name only 'AeroNet President Gino Villarini' and 'the local Puerto Rican company')"),
+         parent_group=('not_yet_collected', "parentA 2026-12-11 recheck (aeronetpr.com/about, press releases): Villarini is founder/CEO but no page states ownership; no page read states AeroNet's owner (News is my Business and Light Reading name only 'AeroNet President Gino Villarini' and 'the local Puerto Rican company')"),
          share=ND("fixed-wireless/fibre ISP with no mobile service; no regulator or company mobile share exists (the Negociado de Telecomunicaciones publishes no operator split, as census08 Liberty)"),
          launch=ND("no page read shows 5G service sold to customers: AeroNet's 4 Oct 2022 release says the 2.5 GHz licences from FCC Auction 108 are 'allowing AeroNet to expand into 5G' as 'part of a multi-year, multi-million-dollar project to deploy 5G technologies' (future work); Light Reading (22 Aug 2025) describes the Tarana upgrade as 'next-generation Fixed Wireless Access (ngFWA)' and never uses '5G'. The census row's Sep 2021 date comes from Wikipedia only (not citable). Launch year left ND (search for the Sep 2021 source suggested)"),
          ran5=[], ran5_note="no 5G RAN vendor named: Tarana Wireless ngFWA (G1 platform, Light Reading 22 Aug 2025, verified) is not called 5G by the source, so not coded; Siklu 60 GHz 'gigabit 5G fixed wireless' (2018 vendor label, search answer, not read) is a vendor's marketing term",
