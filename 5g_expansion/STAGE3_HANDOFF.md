@@ -1,8 +1,23 @@
 # Stage 3 handoff (census coding): read this first in a fresh session
 
-Updated 2026-12-11 (rounds 7-14 in progress; rounds from 4 onward logged at the end).
+Updated 2026-12-11 (follow-up pass in progress; see the next section first).
 
-## State
+## Follow-up pass (started 2026-12-11; user's order, commit after each step)
+Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator
+backfill); 3 shares; 4 banned-source citations; 5 parent_group nyc + gov-stake follow-ups; 6 remaining per-round
+follow-ups. Then stop and report; Excel workbook after.
+- **Step 1 done** (census35, Sonnet): Belarus|MTS moved to main (census_list.FOLLOWUP_MAIN), retail_on_wholesale on
+  beCloud, launch 2026 (3 Apr), Beltelecom 51% state_owned_company (ComNews 2012, the only figure found), parent_group
+  not_yet_collected. South Africa|Afrihost added (WHOLESALE_ADD), retail_on_wholesale on Comsol, FWA only, launch 2026,
+  ZTE via Comsol; parent_group not_yet_collected (coordinator fix: MTN's 50.02% was only 'planned' for sale in 2016).
+  Next-Gen Infraco: sample_status_note 'no retailer connected yet', left out of the GSA-comparable count, which
+  build_panel --check now prints (380 operators in 154 countries; retail_on_wholesale 10 beside it).
+  Check: 397 operators, 358 stakes, 654 RAN rows.
+  Questions (Shen): (a) Afrihost conflicts with her earlier 'no retail ISPs reselling a fixed-wireless network' (added on
+  the Part A rule that a named retailer gets a row; NBN Co retailers still not added): keep Afrihost? (b) MTS Belarus
+  parent_group (MTS PJSC 49% / Beltelecom 51%): no consolidation source; and the 2012-vintage 51%.
+
+## State (before the follow-up pass)
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.
 - Census list: 255 rows, **216 main** (204 + 12 wholesale-rule rows). Coded 113, **103 main operators left to code**

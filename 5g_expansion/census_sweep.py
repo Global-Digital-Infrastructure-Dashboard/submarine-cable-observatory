@@ -64,7 +64,7 @@ SWEEP_CHECK = {
 SWEEP_RENAME = {'Eswatini|Swazi Mobile': 'Eswatini Mobile'}   # GSA's name -> the operator's own name
 
 R = dict(AF='Africa', LA='Latin America & Caribbean', AP='Asia-Pacific', ME='Middle East',
-         EE='Central Asia & Eastern Europe', WE='Western Europe')
+         EE='Central Asia & Eastern Europe', WE='Western Europe', NA='North America')
 
 # (region, country, operator, status, launch as stated, source, territory, note)
 SWEEP_ADD = [
@@ -243,3 +243,29 @@ SWEEP_FLAGS = {
     'Ivory Coast|Orange': 'list-gap sweep: only a passing undated mention of commercial 5G (technext24 Starlink article); stays pilot_only',
     'Turkmenistan|Türkmenaragatnaşyk': 'list-gap sweep: Altyn Asyr 5G (Oct 2026) only in the Awaza tourist zone for events; not commercial',
 }
+
+
+# Four-operator-limit backfill (Prof. Shen's deferred item 3; follow-up pass 2026-12-11). Operators in first-half
+# countries that the first half left out (cap of 4 per country, or not drawn), from the same Wikipedia revision, plus
+# DIGI Belgium (census_list.NOT_ADDED). Listed as 'check'; each moves to main only once a coder finds a source that it
+# sells 5G on its own network by 31 Dec 2026 (inclusion rule). Airtel Sri Lanka is not listed: merged into Dialog (2021).
+# (region, country, operator, why listed)
+BACKFILL = [
+    ('LA', 'Brazil', 'Brisanet', 'Wikipedia: commercial'),
+    ('LA', 'Brazil', 'Unifique', 'Wikipedia: commercial'),
+    ('LA', 'Brazil', 'Veloso NET', 'Wikipedia: commercial'),
+    ('LA', 'Brazil', 'iez!', 'Wikipedia: pre-commercial (Cloud2U)'),
+    ('EE', 'Czechia', 'Nordic Telecom', 'Wikipedia: commercial'),
+    ('WE', 'Italy', 'Eolo', 'Wikipedia: commercial'),
+    ('WE', 'Italy', 'OpNet', 'Wikipedia: commercial'),
+    ('EE', 'Romania', 'Telekom Romania Mobile', "Wikipedia: commercial ('Telekom')"),
+    ('NA', 'United States', 'C Spire', 'Wikipedia: commercial'),
+    ('NA', 'United States', 'Cellcom', 'Wikipedia: commercial'),
+    ('NA', 'United States', 'GCI', 'Wikipedia: commercial'),
+    ('NA', 'United States', 'Nex-Tech', 'Wikipedia: commercial'),
+    ('WE', 'Belgium', 'DIGI', 'census_list.NOT_ADDED: own network being built, wholesale access on Proximus'),
+    ('AP', 'Bangladesh', 'Teletalk', 'Wikipedia: pre-commercial'),
+    ('AP', 'Sri Lanka', 'Hutch', 'Wikipedia: pre-commercial'),
+]
+# Backfill rows confirmed at coding (key -> coder's basis); everything else in BACKFILL stays 'check'.
+BACKFILL_MAIN = {}

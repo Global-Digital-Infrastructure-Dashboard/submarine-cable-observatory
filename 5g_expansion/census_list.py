@@ -20,7 +20,8 @@ WIKI_JSON: the MediaWiki parse API output (formatversion=2) for List_of_5G_NR_ne
 import csv, json, os, re, sys
 import bs4
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from census_sweep import (SWEEP, SWEEP_MAIN, SWEEP_CHECK, SWEEP_RENAME, SWEEP_ADD, SWEEP_IN_COVERED, SWEEP_FWA_ONLY, SWEEP_HELD, SWEEP_FLAGS, R as SWEEP_REGION)
+from census_sweep import (SWEEP, SWEEP_MAIN, SWEEP_CHECK, SWEEP_RENAME, SWEEP_ADD, SWEEP_IN_COVERED, SWEEP_FWA_ONLY, SWEEP_HELD, SWEEP_FLAGS, R as SWEEP_REGION,
+                          BACKFILL, BACKFILL_MAIN)
 
 COM = ('#9eff9e', '#bfd')
 PRE = ('#ffb', '#fdf2d5')
@@ -169,17 +170,26 @@ WHOLESALE_ADD = [
     ('Central Asia & Eastern Europe', 'Belarus', 'life:)', 'retail_on_wholesale', 'beCloud', '', 'retails 5G on beCloud',
      'list-gap sweep pointer: reform.news/en/life-launches-5g-network/ (not read)',
      'CHECK: a paid 5G offer is not yet confirmed from a source read'),
-    ('Africa', 'Ghana', 'Next-Gen Infraco', 'wholesale', 'not_applicable', '', 'shared wholesale 5G network', GSA_APR,
+    ('Africa', 'Ghana', 'Next-Gen Infraco', 'wholesale', 'not_applicable', 'no retailer connected yet', 'shared wholesale 5G network', GSA_APR,
      "CHECK: Graphic.com.gh reports that operators 'have yet to lease capacity'; Developing Telecoms (2026) reports MTN Ghana and "
      "Telecel got their own 5G licences when 'the existing wholesale exclusivity deal' was scrapped; no retailer on NGIC found"),
     ('Africa', 'South Africa', 'Comsol', 'wholesale', 'not_applicable', 'fixed-wireless only', 'wholesale 5G FWA network',
      "https://www.zawya.com/en/press-release/africa-press-releases/comsol-enters-wholesale-5g-home-broadband-market-with-backing-from-"
      "new-shareholders-462340: 'purpose-built 5G-Advanced fixed wireless access (FWA) network. Wholesale model enables established ISPs, "
      "MVNOs, WISPs and new market entrants'", 'CHECK: commercial (paid) service date; the release describes a buildout'),
+    # Follow-up pass 2026-12-11 (user instruction): census34 found a named Comsol retailer.
+    ('Africa', 'South Africa', 'Afrihost', 'retail_on_wholesale', 'Comsol', 'fixed-wireless only', 'retails 5G FWA on Comsol',
+     "https://www.billionaires.africa/2026/08/20/two-south-african-billionaires-are-backing-a-new-5g-network/: 'Afrihost has listed "
+     "three Comsol products' (read by census34, verify_2026-12-11_census34.csv)", ''),
     ('Asia-Pacific', 'Australia', 'NBN Co', 'wholesale', 'not_applicable', 'fixed-wireless only', 'wholesale fixed-wireless network using 5G',
      "nbnco.com.au media statement (nbn and Ericsson long-range fixed wireless): 'nbn and Ericsson have deployed 5G mmWave equipment to "
      "approximately 850 of the 2,300 network sites within the nbn Fixed Wireless network'", 'Kept as wholesale (Shen 2026-12-10: the FWA rule and the wholesale rule both apply). CHECK: date paying end users could first use 5G'),
 ]
+# Census rows moved to main in the follow-up pass (2026-12-11): key -> (launch, source).
+FOLLOWUP_MAIN = {
+    'Belarus|MTS': ('3 Apr 2026 (5G opened to its subscribers on beCloud, ~1,100 base stations in five cities; life:) precedent, '
+                    'census33)', 'https://tech.onliner.by/2026/04/03/mts-zapuskaet-5g-set-dlya-svoix-abonentov'),
+}
 WHOLESALE_IN_COVERED = {'Brunei|DST', 'Brunei|imagine', 'Brunei|Progresif'}
 # Held cases where the wholesale rule does not clearly fit (Prof. Shen: apply it only where it clearly fits). Not census rows.
 NOT_ADDED = {
@@ -190,7 +200,9 @@ NOT_ADDED = {
                      "while InSky builds DIGI's and Citymesh's own infrastructure; Belgium is a first-half country, so DIGI is for the "
                      "four-operator-limit backfill"),
     'Ghana|MTN, Telecel': "own 5G licences (Developing Telecoms, 2026), launches not yet read: inclusion rule (Shen 2026-12-10): add in the list-gap follow-up if a source shows 5G sold on their own network by 31 Dec 2026, else the check list; not NGIC retailers",
-    'Retail ISPs on Comsol and NBN Co': 'not added (Prof. Shen: no retail ISPs that resell a fixed-wireless network)',
+    'Retail ISPs on NBN Co': ('not added (Prof. Shen: no retail ISPs that resell a fixed-wireless network). Comsol: Afrihost added '
+                              '2026-12-11 on the user\'s instruction (Part A: add a retail row once a source names one); the '
+                              'conflict with this rule is a question for Shen in STAGE3_HANDOFF.md'),
 }
 # Notes that start with 'FWA' plus a band footnote, or put FWA after a footnote mark, are ambiguous on Wikipedia
 # (the footnote may refer to one band); only a bare 'FWA' note is read as fixed-wireless only.
@@ -265,6 +277,10 @@ def main():
             basis += f'; moved to main by the {SWEEP}: commercial launch {launch} per {lsrc}'
         if key in SWEEP_FLAGS:
             flag = '; '.join(x for x in (flag, SWEEP_FLAGS[key]) if x)
+        if key in FOLLOWUP_MAIN:
+            launch, lsrc = FOLLOWUP_MAIN[key]
+            status, flag = 'main', ''
+            basis += f'; moved to main in the follow-up pass (2026-12-11): launch {launch} per {lsrc}'
         out.append(dict(region=region, country=r['country'], operator=r['operator'], wiki_section=r['wiki_section'],
                         territory=territory, provisional_sample_status=status,
                         sample_status_note='fixed-wireless only' if fwa_only else '',
@@ -321,11 +337,24 @@ def main():
                         wiki_launch_dates='', wiki_notes='', list_flag=flag, gsa_note=GSA_APR if 'Infraco' in op else '',
                         list_source=src, network_model=nm, wholesale_network=wn))
         have.add(key)
+    for reg, country, op, why in BACKFILL:
+        key = f'{country}|{op}'
+        assert key not in have and country in covered, key
+        main_basis = BACKFILL_MAIN.get(key)
+        out.append(dict(region=SWEEP_REGION[reg], country=country, operator=op, wiki_section='', territory=country in TERRITORIES,
+                        provisional_sample_status='main' if main_basis else 'check', sample_status_note='',
+                        qualification_basis='four-operator-limit backfill (2026-12-11): ' + (main_basis or 'inclusion to be confirmed at coding'),
+                        wiki_status='not_listed' if 'Wikipedia' not in why else ('pre_commercial' if 'pre-' in why else 'commercial'),
+                        wiki_launch_dates='', wiki_notes='', list_flag='' if main_basis else 'CHECK: inclusion rule not yet confirmed',
+                        gsa_note='', list_source=f'four-operator-limit backfill: {why}' + ('' if 'Wikipedia' not in why else ' (revision 1379748547)')))
+        have.add(key)
+    assert set(BACKFILL_MAIN) <= {f'{b[1]}|{b[2]}' for b in BACKFILL}
     for o in out:
         nm = WHOLESALE_SET.get(f"{o['country']}|{o['operator']}", ('own_network', 'not_applicable'))
         o.setdefault('network_model', nm[0])
         o.setdefault('wholesale_network', nm[1])
     assert set(WHOLESALE_SET) <= have, set(WHOLESALE_SET) - have
+    assert set(FOLLOWUP_MAIN) <= have, set(FOLLOWUP_MAIN) - have
     assert not [o for o in out if o['region'] == 'UNMAPPED'], [o['country'] for o in out if o['region'] == 'UNMAPPED']
     with open(sys.argv[2], 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))

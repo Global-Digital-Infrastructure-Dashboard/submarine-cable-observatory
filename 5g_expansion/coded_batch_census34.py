@@ -42,6 +42,7 @@ TL_NGIC = 'https://techlabari.com/next-gen-infraco-to-provide-5g-broadband-servi
 
 OPERATORS = [
     dict(region='Africa', country='Ghana', operator_name='Next-Gen Infraco',
+         sample_status_note='no retailer connected yet',
          name_note='Next Gen InfraCo (NGIC) Limited, Ghana wholesale 4G/5G shared network (joint venture formed May 2024)',
          network_model='wholesale', wholesale_network='not_applicable',
          network_model_note=("census row: wholesale 5G network (Prof. Shen, 2026-12-09). NGIC press release (3 Mar 2026): 'NGIC builds and operates the shared "
