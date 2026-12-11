@@ -17,7 +17,7 @@ follow-ups. Then stop and report; Excel workbook after.
   the Part A rule that a named retailer gets a row; NBN Co retailers still not added): keep Afrihost? (b) MTS Belarus
   parent_group (MTS PJSC 49% / Beltelecom 51%): no consolidation source; and the 2012-vintage 51%.
 
-- **Step 2 in progress.**
+- **Step 2 done.**
   - Done: China Broadnet ran5 (joint 700 MHz tender with China Mobile, TelecomTV/Rethink: Huawei most ~60%, ZTE some 30%,
     Ericsson small 2%, Nokia small; categories mapped from percentages as on the China Mobile row, coordinator fix).
     Sweden shares from PTS Svensk telekommarknad 2025 table 12 (end-2025, M2M excluded): Telia 30.3, Tele2 25.8, Telenor
@@ -35,7 +35,14 @@ follow-ups. Then stop and report; Excel workbook after.
     `spectrum_brief.md`, `spectrum_batches.py` (13 batches, frozen). Columns: the core panel's spectrum, licence, award
     mechanism and vendor-restriction columns (data_localization and telecom_fdi_screening left out: not spectrum or
     restriction; question for Shen). Batches done: 01-04 (coordinator fixes in 01: Eolo 26 GHz from selectra.net -> ND; Åland 'yes' assumed Finnish
-    law applies -> ND; Malta computed expiries -> stated 15-year term). Also done: 05-08 (06 fix: Kenya Airtel award date was the article date -> 'not stated'). Running: 09, 10; then 11-13.
+    law applies -> ND; Malta computed expiries -> stated 15-year term). All 13 batches done 2026-12-11; `build_spectrum.py --strict` passes: 408 rows (93 core), 156/156 countries.
+    Non-core 315 rows: mid-band label 138, low 54, high 38, licences 83, award mechanism 159; vendor restriction yes 24,
+    no 41, ND 250 (only 21 of 133 non-core countries have a regime value: the biggest gap; most countries have no source
+    on the regime either way). Coordinator fixes: 06 Kenya Airtel award date (article date) -> 'not stated'; 10 U Mobile
+    'to be assigned' blocks -> ND. Thin: Australia, Canada and US-carrier spectrum (ACMA/ISED/FCC refuse fetches).
+    Questions (Shen): Costa Rica Decree 44196 coded 'statute' (an executive decree; no better enum value); Taiwan NCC
+    rule coded licence_condition; Japan 'no' (procurement guidance binds ministries only); Hong Kong mechanism auction
+    though 26/28 GHz was administrative; Chile 'concurso' coded auction.
     Thin results: spectrum02 all 10 operators ND (ISED per-licensee data / FCC pages unreadable); most restriction values ND
     where no regime source was found. spectrum03 verify quotes are paraphrases (brief now requires verbatim).
     Question (Shen): many restriction values cite the CMS law-firm Expert Guide on 5G (cms.law, research_industry_group):

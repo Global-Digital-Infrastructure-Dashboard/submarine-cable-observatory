@@ -57,3 +57,12 @@ operator (GSA itself names Next-Gen Infraco), and `retail_on_wholesale` rows are
 because they run no network of their own (GSA names a retailer only occasionally, e.g. YTL Yes's SA launch). On the
 2026-12-08 list this gave 357 in 147. pilot_only rows are outside both counts, and so are main rows whose sample_status_note starts 'merged into' or 'no retailer connected' (Next-Gen Infraco: wholesale network with no retailer connected yet, 2026-12-11) (Asia Pacific
 Telecom, Taiwan Star: merged Dec 2023, kept because Prof. Shen filters herself). None of this removes a row from any file.
+
+## data/5g_expansion_spectrum_restrictions.csv (fifth file, 2026-12-11)
+One row per panel operator (all countries), built by `build_spectrum.py`. Columns are the core panel's spectrum,
+licence, award-mechanism and vendor-restriction columns (definitions: enrich_5g_operators.py; coder rules:
+spectrum_brief.md). `origin` is `core_panel` (93 rows copied unchanged from data/5g_operator_panel.csv; text sources)
+or the `coded_spectrum_NN` module (URL sources; tier 1 company, 2 government, 3 other). Spectrum MHz is given only for
+a complete holding in the class; otherwise `not_disclosed` with the known bands in the label, marked '(partial)'.
+`vendor_restriction_exists` `no` makes the other restriction fields `not_applicable`. data_localization and
+telecom_fdi_screening are not included.
