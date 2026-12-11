@@ -16,6 +16,16 @@ NPS/SKT checks; 4 Excel workbook (the user's message was cut off at 'a tab for':
   - Still for Shen: the King's U Mobile stake; legal monopolies coded at 100%; the CMS law-firm guide for restriction values.
   Check: 408 operators (403 main, 4 pilot_only, 1 check), 366 stakes, 667 RAN rows; GSA-comparable (old filter) 388 in 154.
   Searches this session: 1.
+- **Step 2 done.** The 2026-12-08 filters (mobile only, launched by 18 Aug 2026, separate operator, full launch; one-off hand
+  lists in that session's script) were never put in build_panel.py: from 2026-12-09 it filtered only main / network model /
+  merged, hence 390 in 154. Restored as `gsa_comparable.py` (rules over coded data; LAUNCH_2026 must date every 2026 row or
+  --check fails). Now: start 393 in 155; -12 FWA-only; -9 launched after 18 Aug (Orange Liberia, Gabon x2, Russia x4,
+  Mattel, Rimatel); -5 merged/transferred/no retailer (TRM, APT, Taiwan Star, NGIC, UScellular); -6 soft/limited (the
+  2026-12-08 five + iez!, one town via one ISP) -> **361 in 147** (31 with launch ND among them). With the five counted
+  (Stage 3 read official launches for Bitel, Yas, Bluesky, Vodafone AL; CCT 'parts of the territory'): 366 in 150.
+  Versus the 357 set: +6 backfill (Brisanet, Unifique, Veloso NET, C Spire, Cellcom, GCI), +1 wholesale rule (beCloud;
+  Belarus new), -3 Russia MTS/MegaFon/T2 (coded launch 11 Sep 2026; Russia gone). The old 390: 361 + 13 FWA (incl. Aeronet,
+  OpNet) + 9 late + UScellular + 6 soft. Question for the user: keep iez! and the original five out as soft/limited?
 
 Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator
 backfill); 3 shares; 4 banned-source citations; 5 parent_group nyc + gov-stake follow-ups; 6 remaining per-round

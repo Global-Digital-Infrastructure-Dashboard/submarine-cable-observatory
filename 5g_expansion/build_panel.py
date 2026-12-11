@@ -30,6 +30,7 @@ from schema import ND, NETWORK_MODELS, SAMPLE_STATUS, SHARE_SOURCES, VENDORS, so
 from subscriber_counts import SUBS
 from shen_2026_12_09 import GSA_LAUNCH, NETWORK_MODEL, SHARE_SOURCE
 from parent_groups import PARENT_GROUPS
+import gsa_comparable
 
 SEED = 20261115
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
@@ -231,6 +232,8 @@ def main():
     print(f'core panel: {len(core)} operators; migrated {len(migrated)} ids into '
           f'{sum(1 for r in panel if r["core_operator_id"])} rows; missing {missing}; extra {extra}')
 
+    gsa_rows, gsa_problems, gsa_lines = gsa_comparable.steps(panel)
+    problems += gsa_problems
     if problems:
         print('\n'.join(problems))
         sys.exit(f'{len(problems)} problem(s); nothing written')
@@ -251,13 +254,8 @@ def main():
           f"{sum(1 for r in panel if r['parent_group'] == 'independent')}; not_yet_collected "
           f"{sum(1 for r in panel if r['parent_group'] == 'not_yet_collected')}; gsa_launch_year filled "
           f"{sum(1 for r in panel if r['gsa_launch_year'] != 'not_disclosed')}")
-    # GSA-comparable count (DATA_DICTIONARY.md): main rows that run a network, minus merged operators and wholesale
-    # networks no retailer has connected to yet.
-    comp = [r for r in panel if r['operator_id'] in main_ids and r['network_model'] in ('own_network', 'wholesale')
-            and not r['sample_status_note'].startswith(('merged into', 'no retailer connected'))
-            and 'network transferred to' not in r['sample_status_note']]
-    print(f"GSA-comparable: {len(comp)} operators in {len({r['country'] for r in comp})} countries "
-          f"(retail_on_wholesale beside it: {sum(1 for r in panel if r['operator_id'] in main_ids and r['network_model'] == 'retail_on_wholesale')})")
+    # GSA-comparable count (DATA_DICTIONARY.md; the four 2026-12-08 filters, gsa_comparable.py)
+    print('\n'.join(gsa_lines))
     if '--check' in sys.argv:
         print(f'check passed: {len(panel)} operators, {sum(1 for r in gov if r["government_linked"] == "yes")} stakes, {len(ran)} RAN rows, {len(switches)} switches; nothing written')
         return

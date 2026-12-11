@@ -51,12 +51,17 @@ One row per operator x generation x vendor (`share_category` all / most / some /
 source's wording), and one row per stated vendor switch (RAN or core).
 
 ## GSA reconciliation (counting only)
-GSA's free reports count operators that have launched a commercial 5G service (~360 in 147 countries). Our comparable
-count is the main-sample rows with `network_model` `own_network` or `wholesale`: a wholesale network counts once, as one
-operator (GSA itself names Next-Gen Infraco), and `retail_on_wholesale` rows are reported beside it, not added to it,
-because they run no network of their own (GSA names a retailer only occasionally, e.g. YTL Yes's SA launch). On the
-2026-12-08 list this gave 357 in 147. pilot_only rows are outside both counts, and so are main rows whose sample_status_note starts 'merged into' or 'no retailer connected' (Next-Gen Infraco: wholesale network with no retailer connected yet, 2026-12-11) (Asia Pacific
-Telecom, Taiwan Star: merged Dec 2023, kept because Prof. Shen filters herself). None of this removes a row from any file.
+GSA's free reports count operators that have launched a commercial 5G service (~360 in 147 countries; Aug 2026 summary,
+data to 18 Aug 2026). Our comparable count (`gsa_comparable.py`, printed by `build_panel.py --check`) starts from the
+main-sample rows with `network_model` `own_network` or `wholesale` (a wholesale network counts once; `retail_on_wholesale`
+rows are reported beside the count) and applies the four filters of the 2026-12-08 reconciliation: (1) mobile only
+(`fixed-wireless only` rows out); (2) launched by 18 Aug 2026 (`gsa_comparable.LAUNCH_2026` dates every 2026 launch;
+launch-not-disclosed rows stay in, as in 2026-12-08); (3) separate operator (`merged into`, `network transferred to`,
+`no retailer connected`, and UScellular); (4) full launch (`SOFT_LAUNCH`). 2026-12-08: 357 in 147. 2026-12-11: 361 in 147
+(+6 four-operator backfill: Brisanet, Unifique, Veloso NET, C Spire, Cellcom, GCI; +1 wholesale rule: beCloud; -3 Russia
+MTS, MegaFon, T2, whose coded launch is 11 Sep 2026). The filters were missing from build_panel.py between 2026-12-09 and
+2026-12-11, which printed 390 in 154. pilot_only and check rows are outside every count. None of this removes a row from
+any file.
 
 ## data/5g_expansion_spectrum_restrictions.csv (fifth file, 2026-12-11)
 One row per panel operator (all countries), built by `build_spectrum.py`. Columns are the core panel's spectrum,
