@@ -1,0 +1,11 @@
+batch,operator_id,field,value,url,result,note
+census15,Peru|Bitel,share,24.01% 2026Q1 regulator,https://www.osiptel.gob.pe/media/ekvp4ujq/np-8-6-2026-mercado-peruano-servicio-m%C3%B3vil.pdf,confirmed,p.1 'Bitel con 24.01 %'
+census15,Philippines|DITO,gov,China Telecommunications Corp 40.00%,https://edge.pse.com.ph/downloadFile.do?file_id=1913102,confirmed,p.7/p.19 'DITO Telecommunity is 40.00% owned by China Telecommunications Corporation'
+census15,Macau|China Telecom,parent_group,China Telecom,https://ar2025.chinatelecom-h.com/English/annual2025.pdf,confirmed,p.184 'China Unicom (Macau) ... currently known as China Telecom (Macau)'
+census15,Laos|Unitel,gov,Lao Asia Telecom (GOL) 51%,https://apt.int/sites/default/files/2022/05/APT_EM_2021_Laos_Report_Final.pdf,confirmed,p.27 'joined venture company between GOL (51%) and ... Viettel Global 49%'
+census15,Cambodia|Metfone,launch,2026,https://www.telecomreviewasia.com/news/service-news/27965-cambodia-launches-nationwide-5g-services-starting-january-2026,confirmed,'from 12:01 a.m. on January 1 2026'
+census16,India|Jio,share,39.34% Oct 2026 regulator,https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf,confirmed,p.20 513713203 / 1305991572 recomputed 39.34 (Vi 15.35)
+census16,India|Vi,gov,Government of India 49.00%,https://www.myvi.in/documents/106724/171100/VIL-Annual-Report-2025-26.pdf,confirmed,p.205 'DIPAM (Government of India) ... 49.00%'
+census16,Bhutan|Bhutan Telecom,gov,DHI 100%,https://www.bt.bt/wp-content/uploads/2026/06/Annual-Report-2025-printing.pdf,confirmed,p.61 'wholly owned subsidiary of Druk Holding & Investments'
+census16,Sri Lanka|SLT-Mobitel,share,24.6% Sep 2025 regulator,https://www.trc.gov.lk/content/files/news/comments_MAR/2.%20Retail%20Cellular%20Mobile%20Voice%20and%20Broadband%20Markets_Public%20V1.pdf,confirmed,p.10 'Mobitel accounted for 24.6% of mobile subscriptions at end-September 2025'
+census16,Bhutan|Tashicell,launch,2021,https://www.tashicell.com/storage/app/media/Press%20Release.pdf,confirmed,p.1 '15-Dec-2021 ... introduced its 5G services'

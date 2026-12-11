@@ -3,7 +3,7 @@
 Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the end).
 
 ## State
-- Coded census01-14 (302 panel operators after round 4). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
+- Coded census01-16 (312 panel operators after round 5). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.
 - Census list: 255 rows, **216 main** (204 + 12 wholesale-rule rows). Coded 113, **103 main operators left to code**
   (91 before, + 12 new). The brief said 87; by `stage3_batches.py` the pre-Part-A figure was 91 (204 - 113).
@@ -231,3 +231,30 @@ Check after round 4: 302 operators, 294 stakes, 540 RAN rows, 55 switches. Spot-
   Follow-ups: NCC 2023 Q3 table for APT/Taiwan Star counts; Chunghwa 'other government-controlled' 5.47% itemised;
   Chunghwa macro 4G RAN; TWM later Nokia releases; Taiwan Star core; CTT Macau per-operator data; bo.io.gov.mo CTM 1%;
   HKT 5G RAN/core; 3HK vendors in CKH/HTHKH AR 2020-21.
+
+## Round 5 reports (census15-16, Sonnet; 2026-12-10)
+Check: 312 operators, 306 stakes, 556 RAN rows, 55 switches. Spot-check (spotcheck_2026-12-10_round5.csv): 10 of 10
+confirmed against fresh downloads, so Sonnet continues without spot-checks from round 6 (as decided).
+- **census15** (Macau CT, DITO, Metfone, Unitel, Bitel): verify 39 / 1 unverifiable / 0 wrong. Shares: Macau CT ND (CTT
+  totals only); DITO ND, subs 16.17M; Metfone 45% company_reported (Viettel Global AR 2025); Unitel 36% regulator (MTC 2020
+  via APT report) DISPUTED (same report's text says 57%, counts imply ~31%; VGI's own 2025 figure 51.7%; regulator kept,
+  share-gap sweep to find a newer MTC figure); Bitel 24.01% (OSIPTEL Q1 2026). Launches: Macau CT 2022, DITO 2021, Metfone
+  2026 (1 Jan), Unitel 2024, Bitel 2024 (wording 'launch/presented'; exact day not found). Cores all ND.
+  Coordinator fixes: Unitel parent_group 'Viettel / Lao Asia Telecom (joint venture)' -> independent (VGI accounts it as an
+  associate, so no joint control; Mascom differs because MTN accounts Mascom as a JV); China|China Telecom parent_group
+  independent -> 'China Telecom' (it consolidates China Telecom (Macau), so the home operator carries the group name).
+  Note: batch1's Viettel state-link page (vpcp.chinhphu.vn) no longer shows Viettel text; census15 cites the MST page of 15
+  Jan 2018 instead: retrofit batch1 in the follow-up pass.
+- **census16** (Jio, Vi, Bhutan Telecom, Tashicell, SLT-Mobitel): verify 34 / 1 / 0. Shares: Jio 39.34%, Vi 15.35% (TRAI
+  PR 166/2026, Oct 2026, computed within one table, M2M included as in census07 Airtel); Bhutan Telecom 60.22%, Tashicell
+  39.78% (National Statistics Bureau table sourced 'MoIT and BICMA', counted as regulator: republished regulator figure);
+  SLT-Mobitel 24.6% (TRCSL, Sep 2025). Launches: Jio 2022, Vi 2025 (Mar), Bhutan Telecom 2021, Tashicell 2021, SLT 2025
+  (Dec). Gov: Jio LIC 6.68% of RIL (state_owned_company); Vi Government of India 49.00% (30 Sep 2026 pattern); Bhutan Telecom
+  DHI 100% + MoF; SLT Treasury 50.23% (board seat yes). All parent_group independent.
+  Coordinator fix: Jio core ND -> 'Jio Platforms' (in-house, registered in census16; Viettel High Tech precedent).
+  Not coded: Tashicell's board has NPPF Bhutan's director, but no NPPF shareholding is stated (follow-up: Tashicell
+  shareholders; NPPF pension rule).
+  Follow-ups (both batches): Cambodia TRC operator table; the other 10% of Viettel (Cambodia); Lao MTC 2023-25; 5G
+  RAN/core for Unitel, Metfone, Bitel, DITO, Macau CT, SLT, Tashicell, Vi; DITO paid-offer date (8 Mar vs May 2021);
+  Bitel exact launch day; BICMA operator split; Bhutan Telecom 5G RAN; SLT's 44.98% holder Global Telecommunications
+  Holdings' owner; Jio Platforms state holders.

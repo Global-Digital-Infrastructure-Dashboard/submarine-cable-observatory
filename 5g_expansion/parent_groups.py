@@ -302,6 +302,6 @@ PARENT_GROUPS = {
     'United States|UScellular': ('Deutsche Telekom', 'T-Mobile acquired UScellular wireless ops on 1 Aug 2025 (core note); T-Mobile US is 52.6% DT [coded_batch_core9]'),
     'China|China Mobile': ('China Mobile', 'CMCC -> China Mobile Limited chain (CMCC is a central SOE above) [coded_batch_core9]'),
     'China|China Unicom': ('independent', 'Unicom Group (state SOE) above China Unicom; no other operator shown [coded_batch_core9]'),
-    'China|China Telecom': ('independent', 'China Telecommunications Corporation (state SOE) above; no other operator shown [coded_batch_core9]'),
+    'China|China Telecom': ('China Telecom', 'Group home operation: China Telecom Corporation Limited also consolidates China Telecom (Macau) (AR 2025 note 7, census15); China Telecommunications Corporation (state SOE) above [coded_batch_core9]'),
     'China|China Broadnet': ('independent', 'China Broadcasting Network Corporation 51% (state broadcaster) [coded_batch_core9]'),
 }
