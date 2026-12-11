@@ -370,3 +370,26 @@ Check: 351 operators, 328 stakes, 603 RAN rows, 55 switches.
   state holding, left uncoded); Monaco government % from a primary source; San Marino paid launch, owner (49% state stake
   only on an aggregator), share; Sýn paid launch, RAN, LSR stake; Nova core and 4G RAN; Faroese Ericsson-replaced-Huawei
   source; Monaco 5G core named separately.
+
+## Round 10 reports (census25-26, Sonnet; 2026-12-11)
+Check: 361 operators, 332 stakes, 619 RAN rows, 55 switches.
+- **census25** (2degrees, One NZ, Spark, Ålcom, JT Guernsey): verify 42 / 10 / 0. Shares (regulator): 2degrees 22%, One 37%,
+  Spark 38% (Commerce Commission 2025 Monitoring Report Fig 5.14, Jun 2025); JT Guernsey 21.5% (16,186 of 75,126, 2023,
+  Statistics Jersey for GCRA/JCRA, computed within one table); Ålcom ND. Launches: 2degrees 2022, One 2019, Spark 2019 (FWA
+  first), Ålcom 2022, JT Guernsey 2026 (17 Jun). Cores: 2degrees Ericsson (packet core, not labelled 5GC), One Ericsson
+  5G Core (2025), Spark Ericsson SA (2023), JT Ericsson (end-to-end, census24 Monaco reading); Ålcom ND. Gov: JT Government
+  of Jersey 100% via JT Group, level territory (new parent; only a Jersey Evening Post CEO quote was readable); NZ ACC
+  3.62% and NZ Super 2.88% of Spark dropped (<5%). RAN: 2degrees 5G Ericsson all ('sole 5G RAN partner'); Spark 5G Nokia
+  most ('majority supplier') + Samsung.
+  Follow-ups: Åland operator shares; Mariehamns Telefon's other 42.4% (Town of Mariehamn?), which would make a local gov
+  row on Ålcom; Ålcom 5G vendors; JT AR 2024 (Ericsson Jun 2023 contract, JT Group % of JT Guernsey); States of Jersey
+  Group AR 2025 for the 100%; GCRA 2024 table; One NZ first contract; Spark Samsung Mar 2020 contract; 2degrees owners' %.
+- **census26** (Djezzy, Telecom Egypt, Inwi, Mattel, Chinguitel): verify 22 / 3 / 0. Shares: Djezzy 31.55% (ARPCE Q4 2025,
+  within one table), Inwi 34.12% (ANRT end-2025 via Finances News, census03 precedent); TE, Mattel, Chinguitel ND.
+  Launches: Djezzy 2026 (GSA 2026 too), TE 2025, Inwi 2025, Mattel 2026, Chinguitel 2026. Cores all ND. Gov: Djezzy FNI
+  96.57% (Developing Telecoms 2022); TE Government of Egypt 70% (census07 source); Chinguitel Government of Sudan 22.6% of
+  Sudatel via_parent; Inwi none coded; Mattel none (Telecel Group bought it from Tunisie Telecom 2022).
+  Coordinator fix: TE core Ericsson -> ND (evidence is a Feb 2024 NSA trial; the commercial core is not named).
+  Follow-ups: Inwi: Zain 15.5% (Zain AR 2025; if confirmed add zain_gov() via_parent) and Al Mada's 69%; TE subs, NTRA
+  split, commercial core, own launch release; Djezzy vendors, FNI 96.57 vs 100, launch day; ARTE shares, Mauritanian
+  vendors, Telecel Group owners, Sudatel % of Chinguitel.
