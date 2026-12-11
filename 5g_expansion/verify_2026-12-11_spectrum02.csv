@@ -1,0 +1,4 @@
+operator_id,field,claim,url,result,quote_or_reason
+Canada,vendor_restriction_exists,2022 policy statement,https://www.canada.ca/en/innovation-science-economic-development/news/2022/05/policy-statement--securing-canadas-telecommunications-system.html,confirmed,intends to prohibit Canadian telecommunications service providers from deploying Huawei and ZTE products
+Canada,spectrum_award_mechanism,3500 MHz clock auction,https://www.canada.ca/en/innovation-science-economic-development/news/2021/07/3500-mhz-auction--process-and-results.html,confirmed,The auction followed a clock auction format
+United States,vendor_restriction_exists,Secure and Trusted Networks Act,https://docs.fcc.gov/public/attachments/DOC-399600A1.pdf,confirmed,Congress directed the FCC to establish the Reimbursement Program ... equipment and services in their networks that pose national security risks (47 U.S.C. 1601-09)

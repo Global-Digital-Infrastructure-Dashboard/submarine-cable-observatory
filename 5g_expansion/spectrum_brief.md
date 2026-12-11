@@ -8,7 +8,7 @@ are copied by `build_spectrum.py`; you code the others for the countries in your
 - `5g_expansion/coded_spectrum_BATCHNUM.py` (e.g. `coded_spectrum_01.py`): `CODED_AT`, a docstring with batch notes,
   `COUNTRIES` and `OPERATORS` (format below). Register new publisher domains with `register(...)` from schema.py.
 - `5g_expansion/verify_2026-12-DD_BATCH.csv`: columns `operator_id,field,claim,url,result,quote_or_reason`
-  (`operator_id` is the country name for a country-level fact). Every cited URL must be logged `confirmed` here.
+  (`operator_id` is the country name for a country-level fact). Every cited URL must be logged `confirmed` here. `quote_or_reason` is the page's VERBATIM text (in the original language), never a paraphrase (coordinator, 2026-12-11).
 - `data/5g_direct/BATCH/`: saved pages (gitignored).
 Touch nothing else. Never run `build_panel.py` or `build_spectrum.py` without `--check`; never commit.
 

@@ -34,7 +34,12 @@ follow-ups. Then stop and report; Excel workbook after.
   - Spectrum file: `build_spectrum.py` (copies the 93 core rows; codes the rest from coded_spectrum_NN.py),
     `spectrum_brief.md`, `spectrum_batches.py` (13 batches, frozen). Columns: the core panel's spectrum, licence, award
     mechanism and vendor-restriction columns (data_localization and telecom_fdi_screening left out: not spectrum or
-    restriction; question for Shen). Batches done: none yet. Run pairs 01+02, 03+04, ... with Sonnet coders.
+    restriction; question for Shen). Batches done: 01-04 (coordinator fixes in 01: Eolo 26 GHz from selectra.net -> ND; Åland 'yes' assumed Finnish
+    law applies -> ND; Malta computed expiries -> stated 15-year term). Running: 05, 06. Then 07-13, two at a time.
+    Thin results: spectrum02 all 10 operators ND (ISED per-licensee data / FCC pages unreadable); most restriction values ND
+    where no regime source was found. spectrum03 verify quotes are paraphrases (brief now requires verbatim).
+    Question (Shen): many restriction values cite the CMS law-firm Expert Guide on 5G (cms.law, research_industry_group):
+    accept law-firm guides, or regulator/government/trade press only?
   - Follow-ups from backfill: ANCOM shares; Brisanet/Unifique registers; Veloso, iez!/Greatek, OpNet, C Spire owners;
     TRM vendors; 4G RAN for the new rows; Nex-Tech dated launch; Hutch recheck before 31 Dec; DIGI mobile launch/vendors.
   - Follow-ups from step 1: Belarus EGR extract (MTS ownership); Afrihost owners and first Comsol sale.
