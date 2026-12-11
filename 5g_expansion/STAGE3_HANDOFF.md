@@ -35,7 +35,7 @@ follow-ups. Then stop and report; Excel workbook after.
     `spectrum_brief.md`, `spectrum_batches.py` (13 batches, frozen). Columns: the core panel's spectrum, licence, award
     mechanism and vendor-restriction columns (data_localization and telecom_fdi_screening left out: not spectrum or
     restriction; question for Shen). Batches done: 01-04 (coordinator fixes in 01: Eolo 26 GHz from selectra.net -> ND; Åland 'yes' assumed Finnish
-    law applies -> ND; Malta computed expiries -> stated 15-year term). Running: 05, 06. Then 07-13, two at a time.
+    law applies -> ND; Malta computed expiries -> stated 15-year term). Also done: 05-08 (06 fix: Kenya Airtel award date was the article date -> 'not stated'). Running: 09, 10; then 11-13.
     Thin results: spectrum02 all 10 operators ND (ISED per-licensee data / FCC pages unreadable); most restriction values ND
     where no regime source was found. spectrum03 verify quotes are paraphrases (brief now requires verbatim).
     Question (Shen): many restriction values cite the CMS law-firm Expert Guide on 5G (cms.law, research_industry_group):
