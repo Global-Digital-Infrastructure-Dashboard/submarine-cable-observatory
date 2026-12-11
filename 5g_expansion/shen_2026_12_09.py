@@ -42,7 +42,7 @@ NETWORK_MODEL = {
 }
 
 _TUN = (f"{GSA_AFR}: {AFR_2025} GSA names no operator; the census has exactly three Tunisian operators (Tunisie Telecom, "
-        "Orange Tunisie, Ooredoo Tunisie), so the year is read as applying to each. FLAG")
+        "Orange Tunisie, Ooredoo Tunisie), so GSA's count of three matches the census exactly and the year is read as applying to each (accepted, Shen 2026-12-10)")
 GSA_LAUNCH = {
     'Libya|Al-Madar': (2026, GSA_APR),
     'Samoa|Digicel': (2026, GSA_APR),

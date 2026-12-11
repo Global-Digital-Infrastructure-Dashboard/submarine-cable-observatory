@@ -1,6 +1,6 @@
 # Stage 3 handoff (census coding): read this first in a fresh session
 
-Updated 2026-12-09 (Part A session: Prof. Shen's answers applied; no round 4 started).
+Updated 2026-12-10 (Part A questions settled; Stage 3 continues from round 4).
 
 ## State
 - Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
@@ -14,7 +14,7 @@ Updated 2026-12-09 (Part A session: Prof. Shen's answers applied; no round 4 sta
 - Every country stays in the dataset, China and the US included: nothing in build_panel.py or census_list.py drops a
   country or row; the GSA-comparable rule only counts (DATA_DICTIONARY.md).
 - Stage 3 Perplexity spend unchanged at $5.46 of $8 (Part A used Haiku/Sonnet helpers with WebSearch only).
-- Coder model from round 4: Sonnet (decided). The 5-fact spot-check of Sonnet batches in rounds 4-5 is still a proposal.
+- Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
 1. Round 4: census13 (HK) + census14 (Taiwan) on Sonnet (or census13 + the FU[2] retrofit). Then spot-check, `--check`,
@@ -28,8 +28,8 @@ Updated 2026-12-09 (Part A session: Prof. Shen's answers applied; no round 4 sta
 1. Finish the remaining operators incl. Canada. [now: done, Canada batched] -> 103 main rows in census13-34.
 2. Keep every country (China, US). [now: confirmed]. [later, follow-up pass] China Broadnet radio vendor; Swedish
    operators' shares, with PTS's own statistics counted as one regulator table.
-3. parent_group column. [now: done, `parent_groups.py`, 292 rows; brief updated] 49 values: independent 90,
-   not_yet_collected 5 (Indosat Ooredoo Hutchison, XLSmart, Zain KSA, NOS, Neotel: no consolidation stated).
+3. parent_group column. [now: done, `parent_groups.py`, 292 rows; brief updated] Revised 2026-12-10 (below):
+   57 values, independent 79, not_yet_collected 0.
 4. Replace eSIM-site / brand-directory / blog sources. [now: kinds added to the brief's banned list; list below]
    [later: replacements in the follow-up pass]
 5. One Excel workbook, one tab per file + README. [later, after all coding; Shen to confirm the layout]
@@ -98,21 +98,27 @@ No eSIM-site or Wikipedia citation is in the data (they were already banned).
   logged, no source says one replaced the other). au first_contract 2015-11-25 -> 2019-09-30 (MoU noted). NPS 7.45% of
   SK Inc. kept (DART unreachable; SK Inc.'s sustainability report doesn't list NPS). Korea share basis kept.
 
-## Genuinely new questions for Prof. Shen
-1. third_party shares (20 first-half rows: Uzbekistan x3, Israel Partner/Pelephone/HOT from Cellcom's estimate,
-   Vietnam x3, Tajikistan x2, Turkey Vodafone, Indonesia x3, Elisa Eesti, China x4): keep until the share-gap sweep, or
-   set ND now (her rule allows only regulator or the operator's own figure)?
-2. parent_group conventions used: the group's home operator gets the group name; a controller that is not a telecom
-   group gives 'independent' (CK Hutchison's Three units, Bouygues, PPF's O2 CZ, Rakuten, SoftBank Group, SK Inc., LG,
-   Keppel/M1, NJJ's Salt/eir/lifecell/Movistar Chile); 50:50 or equity-accounted ventures are 'independent' (VMO2, Telco
-   OI, Mascom, LMT, Orange Tunisie, Irancell, Mobily). OK?
-3. GSA's Africa summary says 'three operators in Tunisia' launched in 2025 without naming them; coded 2025 on all three
-   Tunisian rows (Tunisia has exactly those three). Accept, or not_disclosed?
-4. NBN Co: added as a wholesale row (fixed-wireless only). It is a fixed-broadband wholesaler; keep it in the census?
-5. Ghana: Next-Gen Infraco has no retailer on record and its exclusivity was scrapped; MTN Ghana and Telecel got their
-   own 5G licences in 2026. Add Ghana's own-network launches (if any by 31 Dec 2026) in the list-gap follow-up?
-6. Movistar AR: Telecom and Telefónica Argentina have worked 'como una única organización' since 1 Dec 2025 (press,
-   search only), legal merger pending. Does operational integration count as a merger for the separate-row rule?
+## Part A questions settled by the existing rules (user, 2026-12-10; none go to Shen)
+1. third_party shares: rules allow only regulator, then the operator's own figure. The 20 rows keep the label until the
+   share-gap sweep replaces each with regulator / company_reported, or ND + subs.
+2. parent_group: (a) a conglomerate running operators in more than one country is a telecom group: CK Hutchison (Wind Tre,
+   Tre SE, 3 Denmark, Drei, Three Ireland), NJJ (Salt, eir, lifecell, Movistar Chile). Single-operator conglomerates stay
+   independent (Rakuten, SoftBank Group, SK Inc., LG, Bouygues, PPF's O2 CZ, Keppel). (b) joint ventures with two
+   controlling owners: VMO2 'Telefónica / Liberty Global', IOH 'Ooredoo / CK Hutchison', XLSmart 'Axiata / Sinar Mas',
+   Telco OI 'Axian / Iliad', TT-Network 'Telenor / Norlys', True 'CP Group / Telenor' (28.60% each, concert party),
+   Mascom 'MTN / BPOPF' (MTN's statements call it a joint venture; Deci, BPOPF-controlled, holds 60%), each
+   '(joint venture)'. Not JVs (one controller or minority influence only): Orange Tunisie, Irancell, Mobily, LMT, Ucell,
+   StarHub. The 5 not_yet_collected: IOH and XLSmart -> JV; Zain KSA, NOS, Neotel -> independent (no majority or
+   consolidation in the cited ownership; Zain KSA to the follow-up pass). Now 57 values, independent 79, nyc 0.
+3. Tunisia: gsa_launch_year 2025 kept on all three; note says GSA's count of three equals the census's three operators.
+4. NBN Co: kept as wholesale, sample_status_note 'fixed-wireless only' (FWA and wholesale rules both apply).
+5. Ghana: MTN Ghana and Telecel follow the inclusion rule: added in the list-gap follow-up if a source shows 5G sold on
+   their own network by 31 Dec 2026, else on the check list.
+6. Movistar AR: separate row kept until a source says networks or brands merged; parent_group Telecom Argentina, note
+   records the 1 Dec 2025 integration.
+7. ACCC: data/5g_direct/accc_cmr_2024-25.pdf is NOT on disk (only failed-fetch stubs in census10/ and partA/); a direct
+   curl gets 403. Australian shares unchanged (Optus 31.1% company_reported; Telstra, Vodafone ND + subs). Please save
+   the PDF at that path; the Australian rows then switch to the regulator figure.
 
 Still open from earlier rounds (not answered on 2026-12-09): Orange Tunisie / Investec, Qatar Foundation; round-1
 coder questions for census03-06 are to be re-listed by the FU[2]-style retrofit.
@@ -122,6 +128,12 @@ Temasek chain on Airtel Africa opcos (needs Airtel Africa's major-shareholder no
 FGS against Telecom Argentina's 2025 20-F; SK Inc. NPS on DART; Movistar AR/CO merger or rebrand status; ACCC shares;
 China Broadnet RAN; Swedish shares (PTS); share-gap sweep incl. the third_party rows; the citations listed above;
 Shen's deferred backfills (memory note 5g-after-second-half-followups).
+- Korea: find each operator's own Dec 2018 launch announcement (SKT, KT, LG U+); Shen's rule prefers it over MSIT; keep
+  2018 unless it contradicts.
+- sec.gov works with curl and a User-Agent header (census12 fetched SKT's and KT's 20-Fs that way): use it for Telecom
+  Argentina's 2025 20-F (FGS 11.42%).
+- Zain KSA: does Zain Group consolidate it (Zain Group accounts)? If yes, parent_group -> Zain.
+- ACCC 2024-25 share table for Telstra, Optus, Vodafone AU once the PDF is saved.
 
 ## Coder launch prompt (per batch)
 General-purpose agent (model as decided above). Give it the batch name and today's date for CODED_AT and the verify-file

@@ -53,8 +53,12 @@ parent whose government figure you find has changed: report it, don't edit other
   or its parent's own stated share), whenever `share` is a value. Omit it for a not_disclosed share.
 - `parent_group`: `('Group name', 'basis note')`: the top-level TELECOM group that controls the operator (majority owner,
   or consolidates it in its accounts), e.g. Orange, Vodafone, MTN; the group's own home operator gets the group name.
-  `'independent'` if there is none or the controller is not a telecom group (a state, fund, family holding or
-  conglomerate). Never a financial owner (Temasek, a pension fund). Brand-only partners (Vodafone partner markets) are
+  `'independent'` if there is none or the controller is not a telecom group (a state, fund, family holding, or a
+  conglomerate with operators in only one country: Rakuten, SoftBank Group, SK Inc., Reliance). A conglomerate that runs
+  operators in more than one country is a telecom group (`'CK Hutchison'` for Three/WindTre/Drei, `'NJJ'` for Salt, eir,
+  lifecell, Movistar Chile). A joint venture with two controlling owners gets both names, `'A / B (joint venture)'`
+  (`'Telefónica / Liberty Global (joint venture)'`, `'Ooredoo / CK Hutchison (joint venture)'`). (Shen 2026-12-10.)
+  Never a financial owner alone (Temasek, a pension fund). Brand-only partners (Vodafone partner markets) are
   not members: give the real controller and say 'brand licensed from Vodafone'. `'not_yet_collected'` if the sources read
   don't settle it. Reuse the spelling in `5g_expansion/parent_groups.py`.
 - `gsa_launch_year` is filled centrally (`shen_2026_12_09.GSA_LAUNCH`); report any GSA year you find instead of coding it.
@@ -63,7 +67,8 @@ parent whose government figure you find has changed: report it, don't edit other
 - **share**: the regulator's published statistics first (name the report and the period); only if no regulator
   figure can be found or read, the operator's own stated share (`share_source='company_reported'`; Prof. Shen,
   2026-12-09). A regulator figure always wins. No third-party share (analyst, NGO, academic, another operator's
-  estimate): code ND and record the count in `subs`. A range is ND. `year` = the period the share refers
+  estimate): code ND and record the count in `subs`. (The 20 first-half `third_party` rows keep that label until the
+  share-gap sweep replaces each with a regulator or company_reported figure, or ND + subs; never code a new one.) A range is ND. `year` = the period the share refers
   to. **Never compute a share by combining separate company reports** (Shen, 2026-12-08): if no single source publishes
   the share, code `share=ND(...)` and record the operator's own count in `subs`. A share computed within one regulator
   table (all operators' counts and the total from the same table) is allowed; give the counts, total and date in the note.
@@ -121,6 +126,10 @@ parent whose government figure you find has changed: report it, don't edit other
   docstrings) already settles it; if so, apply it and list it under "precedent applied" with the precedent named.
   Only a case no rule covers goes under "new questions for the researcher": code it conservatively (ND, or the stated
   value with a DISPUTED note).
+- **Inclusion of operators not on the census list** (e.g. Ghana's MTN and Telecel, own 5G licences 2026): report them;
+  the coordinator adds one in the list-gap follow-up only if a source shows 5G sold on its own network by 31 Dec 2026.
+- **Separate rows for merged operators** (Movistar AR / Telecom Argentina): keep the separate row until a source says the
+  networks or brands merged; an operational integration goes in the note.
 - New publisher domains: register them in your own file with `register(...)`. If a domain must also be known to an
   earlier batch (because you retrofit a shared parent there), don't edit that batch: report it and the coordinator adds
   it to schema.py.

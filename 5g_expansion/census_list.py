@@ -178,7 +178,7 @@ WHOLESALE_ADD = [
      "MVNOs, WISPs and new market entrants'", 'CHECK: commercial (paid) service date; the release describes a buildout'),
     ('Asia-Pacific', 'Australia', 'NBN Co', 'wholesale', 'not_applicable', 'fixed-wireless only', 'wholesale fixed-wireless network using 5G',
      "nbnco.com.au media statement (nbn and Ericsson long-range fixed wireless): 'nbn and Ericsson have deployed 5G mmWave equipment to "
-     "approximately 850 of the 2,300 network sites within the nbn Fixed Wireless network'", 'CHECK: date paying end users could first use 5G'),
+     "approximately 850 of the 2,300 network sites within the nbn Fixed Wireless network'", 'Kept as wholesale (Shen 2026-12-10: the FWA rule and the wholesale rule both apply). CHECK: date paying end users could first use 5G'),
 ]
 WHOLESALE_IN_COVERED = {'Brunei|DST', 'Brunei|imagine', 'Brunei|Progresif'}
 # Held cases where the wholesale rule does not clearly fit (Prof. Shen: apply it only where it clearly fits). Not census rows.
@@ -189,7 +189,7 @@ NOT_ADDED = {
     'Belgium|DIGI': ("not a wholesale network case: Proximus (28 Aug 2023) sells DIGI and Citymesh 'wholesale access on its mobile network' "
                      "while InSky builds DIGI's and Citymesh's own infrastructure; Belgium is a first-half country, so DIGI is for the "
                      "four-operator-limit backfill"),
-    'Ghana|MTN, Telecel': "own 5G licences (Developing Telecoms, 2026), launches not yet read: for the list-gap follow-up, not NGIC retailers",
+    'Ghana|MTN, Telecel': "own 5G licences (Developing Telecoms, 2026), launches not yet read: inclusion rule (Shen 2026-12-10): add in the list-gap follow-up if a source shows 5G sold on their own network by 31 Dec 2026, else the check list; not NGIC retailers",
     'Retail ISPs on Comsol and NBN Co': 'not added (Prof. Shen: no retail ISPs that resell a fixed-wireless network)',
 }
 # Notes that start with 'FWA' plus a band footnote, or put FWA after a footnote mark, are ambiguous on Wikipedia
