@@ -248,7 +248,7 @@ OPERATORS = [
                R('Nokia', 'not_disclosed', SKT_20F, 'same sentence (verified)')],
          gov=[nps(8.70, 'SK Telecom Co., Ltd.', 'direct', '2026-09-30', SKT_6K,
                   "SKT Form 6-K (interim financial statements, 30 Sep 2026), note 1: 'National Pension Service 18,694,188 8.70' % of total shares issued "
-                  "(214,790,053); 'SK Inc. 65,668,397 30.57' (verified). Newer than the 20-F (31 Dec 2025: 6.67%, 14,332,207 shares)"),
+                  "(214,790,053); 'SK Inc. 65,668,397 30.57' (verified). Newer than the 2025 20-F, whose note 1 table has two columns: 31 Dec 2025 6.67% (14,332,207 shares) and 31 Dec 2024 8.79% (18,878,265); Item 7.A gives 6.7 / 8.8 / 7.5 for 2025 / 2024 / 2023. All on the same 214,790,053 issued shares, so 8.70% at 30 Sep 2026 is NPS's latest official figure (fu2 2026-12-11 check)"),
               nps(7.75, 'SK Inc.', 'via_parent', '2026-02-27', SKTINC_NPS_PRESS,
                   "Energy Economics (ekn.kr, Korean trade press, 27 Feb 2026): '국민연금공단이 SK㈜ 주식 7.75%를 들고 있다' (NPS holds 7.75% of SK Inc.) "
                   "(verified; the article gives no filing date, so as_of is the publication date; a press figure, newer than NPS's own last report in the "

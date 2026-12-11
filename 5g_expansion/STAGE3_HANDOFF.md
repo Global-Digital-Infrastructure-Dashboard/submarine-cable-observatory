@@ -26,6 +26,18 @@ NPS/SKT checks; 4 Excel workbook (the user's message was cut off at 'a tab for':
   Versus the 357 set: +6 backfill (Brisanet, Unifique, Veloso NET, C Spire, Cellcom, GCI), +1 wholesale rule (beCloud;
   Belarus new), -3 Russia MTS/MegaFon/T2 (coded launch 11 Sep 2026; Russia gone). The old 390: 361 + 13 FWA (incl. Aeronet,
   OpNet) + 9 late + UScellular + 6 soft. Question for the user: keep iez! and the original five out as soft/limited?
+- **Step 3 done.** Broadnet RAN: TelecomTV (19 Jul 2021) ties Ericsson's 2% to the joint 700 MHz tender ('China Mobile is
+  building a nationwide 700 MHz 5G network in partnership with ... CBN'; 'Ericsson has been awarded 2% market share' of
+  the 700 MHz RAN contracts); Yicai (19 Jul 2021): Huawei 60%, ZTE 30%, 'the trio of Nokia Shanghai Bell, Datang Mobile
+  Communications Equipment, and Ericsson China have about 10 percent'; RCR (20 Jul 2021): network 'shared between China
+  Mobile and China Broadcasting Network', Nokia 10.1% of one of three contracts, Ericsson 9.6% of another. So Ericsson
+  and Nokia are from the same tender and stay; Datang added (small; new canonical vendor 'Datang'). 2 searches.
+  NPS/SKT: 20-F 2025 note 1 columns are 31 Dec 2025 6.67% and 31 Dec 2024 8.79%; the row keeps the 6-K's 8.70% at
+  30 Sep 2026 (same issued-share base), note updated. Verify log: verify_2026-12-11_fu2.csv.
+  Check: 408 operators, 366 stakes, 668 RAN rows, 54 switches; GSA-comparable 361 in 147. Searches this session: 2.
+- **Step 4 (Excel workbook): not started.** The instruction was cut off at 'one .xlsx in data/ with a tab for'; steps 5-6
+  were not received. Earlier plan (Shen item 5): one tab per file (panel, RAN vendors, gov stakes, vendor switches,
+  spectrum/restrictions) + README. Wait for the user's full spec.
 
 Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator
 backfill); 3 shares; 4 banned-source citations; 5 parent_group nyc + gov-stake follow-ups; 6 remaining per-round

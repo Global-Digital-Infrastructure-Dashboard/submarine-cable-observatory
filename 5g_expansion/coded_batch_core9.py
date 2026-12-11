@@ -17,6 +17,7 @@ CODED_AT = '2026-11-24'
 RETROFIT_AT = '2026-12-11'   # shares A (third_party shares replaced); China Broadnet 700 MHz RAN vendors from the joint tender (Prof. Shen)
 register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
                   'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
+register(domains={'news': ['yicaiglobal.com']}, vendors=['Datang'])   # fu2 2026-12-11: Broadnet 700 MHz tender
 
 register(domains={
     'company': ['verizon.com', 'att.com', 't-mobile.com', 'news.samsung.com', 'hkexnews.hk', 'chinaunicom.com.hk',
@@ -49,6 +50,7 @@ SDX_ATT = 'https://www.sdxcentral.com/news/att-claims-50-of-nokia-gear-has-been-
 SDX_TMO = 'https://www.sdxcentral.com/news/t-mobile-inks-5-year-multi-billion-dollar-5g-ran-deals-with-ericsson-nokia/'
 DT_AR = 'https://report.telekom.com/annual-report-2025/_assets/downloads/sha-to-our-shareholders-dtag-ar25.pdf'
 CM_TENDER = 'https://www.telecompaper.com/news/china-mobile-picks-huawei-zte-to-deploy-200-000-5g-base-stations--1333069'
+YICAI_700 = 'https://www.yicaiglobal.com/news/huawei-gains-biggest-part-of-desirable-low-band-5g-bid-in-china'
 CM_700 = 'https://www.telecomtv.com/content/5g/ericsson-takes-a-hit-in-china-mobile-s-latest-5g-contract-awards-and-nokia-gets-a-slice-of-the-pie-41994/'
 CM_4G = 'https://www.lightreading.com/2g-3g-4g/report-huawei-zte-win-big-at-china-mobile'
 CT_4G = 'https://www.lightreading.com/2g-3g-4g/alcatel-lucent-makes-4g-gains-in-china'
@@ -247,11 +249,14 @@ OPERATORS = [
                R('ZTE', 'some', CM_700, "'appears to have won a hefty 30% of the contracts' of the same joint tender (TelecomTV); 'some' from the percentage, as China Mobile's 28.7% (coordinator 2026-12-11). Verified 2026-12-11"),
                R('Ericsson', 'small', CM_700, "'small' from the percentage (coordinator 2026-12-11): 'awarded 2% market share' of the same joint tender, 'materially lower' than its 11% in China Mobile's 2.6 GHz round (TelecomTV); "
                  "category not stated. Verified 2026-12-11"),
-               R('Nokia', 'small', CM_700, "Nokia Shanghai Bell 'picked up an unspecified \'small sliver\' of business' in the same joint tender (TelecomTV). Verified 2026-12-11")],
+               R('Nokia', 'small', CM_700, "Nokia Shanghai Bell 'picked up an unspecified \'small sliver\' of business' in the same joint tender (TelecomTV). Verified 2026-12-11"),
+               R('Datang', 'small', YICAI_700, "Yicai Global (19 Jul 2021), same 700 MHz centralized procurement (~480,400 base stations): 'the trio of Nokia Shanghai Bell, "
+                 "Datang Mobile Communications Equipment, and Ericsson China have about 10 percent'; RCR Wireless (20 Jul 2021): 'Huawei secured a majority share in all "
+                 "three contracts, followed by ZTE and Datang'. No separate Datang share; 'small' because the trio shares about 10% (fu2 2026-12-11, verified)")],
          ran5_note=("Broadnet has no separate RAN procurement: China Mobile and Broadnet (CBN) tendered the 700 MHz 5G RAN jointly under their network-sharing "
                     "agreement, 'agreeing to invest equally in the 700 MHz roll-out'; China Mobile also supports backhaul and O&M and gives Broadnet access to its 2.6 GHz "
                     "network where Broadnet lacks coverage (Rethink Research: " + RETHINK_CBN + "; ownership of the assets not stated). Vendor shares are shares of the joint "
-                    "tender and are the same vendor rows as on the China Mobile row. Datang/CICT is not named by the sources read. Broadnet's 2.6 GHz access is on China Mobile's network"),
+                    "tender and are the same vendor rows as on the China Mobile row. Datang (Datang Mobile, CICT group) is named by Yicai and RCR as a winner in the same tender (added fu2 2026-12-11); Ericsson's and Nokia's awards are in the same 700 MHz tender, not another China Mobile round (TelecomTV: 'Ericsson has been awarded 2% market share' of the 700 MHz RAN contracts; RCR: Nokia 10.1% of one of the three contracts, Ericsson 9.6% of another). Broadnet's 2.6 GHz access is on China Mobile's network"),
          ran4=[], ran4_note='no own 4G RAN (shared with China Mobile)',
          gov=[G('China', 'China Broadcasting Network Corporation', 'state_owned_company', 51.0, 'China Broadnet', 'direct', '2022-06-27',
                 'https://www.telecomtv.com/content/5g/china-broadnet-the-people-s-republic-of-china-s-newest-telco-launches-5g-services-44813/amp/',
