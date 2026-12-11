@@ -417,3 +417,25 @@ Check: 371 operators, 338 stakes, 628 RAN rows, 55 switches.
   Follow-ups: Africell public launch; ESCCOM shares and Eswatini Mobile holders' %; LCA statistics and a newer Lesotho 30%
   filing; Econet Global owners; CRAN report; Unitel post-IPO register (IGAPE %); 5G vendors for MTC, Africell, Eswatini
   Mobile, Econet LS.
+
+## Round 12 reports (census29-30, Sonnet; 2026-12-11)
+Check: 379 operators, 342 stakes, 637 RAN rows, 55 switches.
+- **census29** (Rain, Telkom SA, Paradise Mobile, Babilon Mobile): verify 30 / 3 / 0. Shares all ND (ICASA no split incl.
+  rain; RA Bermuda gives One 52%, Digicel 44% only); Telkom subs 25,671,212 (31 Mar 2026). Launches: Rain 2019 (5G home
+  for select customers, Huawei 18 Sep 2019), Telkom 2022 (FWA), Paradise 2023 (Dec), Babilon 2026 (17 Aug; GSA 2026).
+  Cores: Rain Huawei (SA, Jul 2020), Paradise Mavenir (converged packet core, 'vEPC, 5G'); others ND. Gov: Telkom
+  Government of RSA 40.51% + GEPF 11.08% direct (IR 2026); PIC not named in the FY2026 table, so not coded. RAN:
+  Paradise Mavenir all ('complete end-to-end network'), Rain Huawei + Nokia ND. Rain and Telkom keep 'fixed-wireless only'.
+  Coordinator fix: Babilon Baicells moved from 4G-only to ran5 + ran4 not_disclosed, first_contract 2021-11-29 (the
+  vendor's release names '4G and 5G base stations', so it is 5G equipment; the news article's 'transition to 5G'
+  framing is a lower tier).
+  Follow-ups: Rain share/subs, 4G RAN, holders after Sep 2024; Telkom core, PIC; Paradise owners, RA Bermuda Fig 33 data,
+  May vs Dec 2023 launch; Babilon owners, statistics, exact 5G start.
+- **census30** (Personal AR, Entel BO, Entel CL, WOM): verify 16 / 11 / 0. Shares: Personal 33.8% (competition authority
+  decision, the page census08 used for Movistar AR 24.4%), Entel BO 54% (ATT end-2023 via DPL News), Entel CL 34.2%, WOM
+  20.5% (Subtel Mar 2026). Launches: Personal 2023, Entel BO 2025 (paid packs in Experience Zones), Entel CL 2021, WOM
+  2022. Core: Personal Nokia (one of several), Entel CL Ericsson NSA; others ND. Gov: Personal ANSES-FGS 11.42% direct
+  (census08 figure/source/board seat; direct because Personal is Telecom Argentina's own brand); Entel BO Bolivian state
+  majority, pct ND; Entel CL, WOM none. WOM independent (creditor-owned; ownership from a cached answer, SGX 403).
+  Follow-ups: Entel BO DS 29544 or memoria for the %, ATT 2024-25 split, vendors; WOM vendors and Mar 2026 owners; Personal
+  RAN, other cores, first contract, launch day; Entel CL AR ownership chart.
