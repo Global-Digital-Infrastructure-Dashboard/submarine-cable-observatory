@@ -51,6 +51,17 @@ follow-ups. Then stop and report; Excel workbook after.
     TRM vendors; 4G RAN for the new rows; Nex-Tech dated launch; Hutch recheck before 31 Dec; DIGI mobile launch/vendors.
   - Follow-ups from step 1: Belarus EGR extract (MTS ownership); Afrihost owners and first Comsol sale.
 
+- **Step 3 done.** third_party shares: 0 left (was 20). Turkey: BTK 2026 Q1 regulator shares on all three (Turkcell 39.3,
+  Türk Telekom 31.8 by coordinator from the same table, Vodafone 28.8). ND + subs: Ucell 10.7m, Mobiuz 8m, Partner 2.678m,
+  Pelephone 2.68m, HOT ~2m (trade press), Telkomsel 156.1m, XLSmart 73m, China Mobile 1,005m, Unicom >357m, Telecom 439m.
+  ND without subs: Uzbektelecom, Viettel, VinaPhone, MobiFone, Tcell, MegaFon TJ, IOH, Elisa Eesti, Broadnet.
+  TAdviser subs for Tcell/MegaFon removed from subscriber_counts.py. Share-gap sweep (sharesB): only MegaFon RU subs
+  79.37m and Telekom Romania Mobile subs 3.517m (DT AR 2025) found; Cambodia, Laos, Armenia, Kazakhstan, Egypt, Mauritania,
+  Malawi, Eswatini, Lesotho, Rain, Venezuela, Malaysia retailers, Åland: no readable regulator/operator figure.
+  Shares now: regulator 199, company_reported 24, not_applicable (ND) 185. ACCC still needs the user's download.
+  Follow-ups: Telkomsel AR 2024 (stated ~50.3%), Bezeq/Partner reports (403), Komdigi/VNTA/TTJA tables, PSRC PDFs,
+  CONATEL charts, TNM AR, ARE observatory.
+
 ## State (before the follow-up pass)
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.

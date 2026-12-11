@@ -26,10 +26,11 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # share-gap sweep B (MegaFon subs)
 
 register(domains={
     'company': ['company.rt.ru', 'ar2025.mts.ru', 'ir.mts.ru', 'sec.gov', 'ericsson.com'],
-    'news': ['interfax.com', 'news.am', 'b24.am', 'aysor.am'],
+    'news': ['interfax.com', 'news.am', 'b24.am', 'aysor.am', 'mobile-review.com'],
 })
 
 IFX_LAUNCH = 'https://interfax.com/newsroom/top-stories/119085/'
@@ -80,7 +81,10 @@ OPERATORS = [
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network',
          parent_group=('MegaFon', "MegaFon PJSC is the group's home operator; owners (USM Telecom / AF Telecom Holding, 50% each) are from "
                                   "cached answers only"),
-         share=ND(SHARE_RU), 
+         share=ND(SHARE_RU + "; MegaFon's own 2025 count is in subs (no share stated)"),
+         subs=V(79370000, 'https://mobile-review.com/all/news/kompaniya-megafon-podvela-itogi-za-2025-god/',
+                "mobile-review.com repost of MegaFon's FY2025 results release: 'ростом числа абонентов в России на 1,77% до 79,37 млн человек' "
+                "(subscribers in Russia, full year 2025; definition not stated) [sharesB 2026-12-11]", '2025'),
          launch=V(2026, IFX_LAUNCH, LAUNCH_NOTE % 'MegaFon' + '; MegaFon cities: Moscow, St Petersburg, Yekaterinburg, Novosibirsk, Kazan, '
                   'Samara, Veliky Novgorod, Krasnodar, Nizhny Novgorod, Tver'),
          ran5=[], ran5_note=RAN_RU, ran4=[], ran4_note='the Nokia 2015 4G LTE contract page refuses fetches; not coded',

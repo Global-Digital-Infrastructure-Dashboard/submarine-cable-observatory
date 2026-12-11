@@ -36,8 +36,6 @@ UAE = ("operator's own report; TDRA publishes no operator split, so no share is 
 SUBS = {
     'Uruguay|Movistar': V(1_344_705, TELCOBRIEF_UY, UY, '2025-12'),
     'Uruguay|Claro': V(1_139_384, TELCOBRIEF_UY, UY, '2025-12'),
-    'Tajikistan|Tcell': V(2_660_000, TADVISER_TJ, '2.66m ' + TJ, '2024'),
-    'Tajikistan|MegaFon': V(1_800_000, TADVISER_TJ, '1.80m ' + TJ, '2024'),
     'Dominican Republic|Claro': V(6_708_433, INDOTEL, DR, '2024-09'),
     'Dominican Republic|Altice': V(3_602_836, INDOTEL, DR, '2024-09'),
     'Ethiopia|Ethio telecom': V(80_500_000, WB_ET, '80.5m SIM subscriptions (World Bank Ethiopia Telecom Market Assessment, '

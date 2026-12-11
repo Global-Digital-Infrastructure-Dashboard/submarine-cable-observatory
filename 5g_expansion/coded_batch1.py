@@ -8,11 +8,13 @@ ownership_chain; canonical operator and vendor names with the original in name_n
 switches; VinaPhone and MobiFone added after the data-gap check. Holders below the threshold are listed in
 gov_dropped. Not cited at all: Wikipedia, personal LinkedIn profiles, eSIM/aggregator sites.
 """
-from schema import G, ND, R, S, V
+from schema import G, ND, R, S, V, register
 
 
 CODED_AT = '2026-11-15'
-RETROFIT_AT = '2026-12-08'   # GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026); earlier retrofit 2026-11-23
+RETROFIT_AT = '2026-12-11'   # 2026-12-11 shares A (third_party shares replaced); 2026-12-08: GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026); earlier retrofit 2026-11-23
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+                  'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
 E_AND_AR = 'https://www.eand.com/content/dam/eand/assets/docs/annual-report/2025/eand-integrated-annualreporten.pdf'
 OOREDOO_GOV = 'https://www.ooredoo.com/2025-annual-report/pdfs/Ooredoo_English_2025_Corporate-Governance.pdf'
@@ -199,7 +201,8 @@ OPERATORS = [
                            "equipment above the end-user fibre layer is 'built, managed, and owned by SIMBA'")),
     # ------------------------------------------------------------------ Uzbekistan
     dict(region='Central Asia & Eastern Europe', country='Uzbekistan', operator_name='Ucell',
-         share=V(25.0, UZ_SHARE, UZ_NOTE, 2023),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Freedom House's 25/23/22 (Dec 2023, citing operator data) is a third-party figure and was dropped. No Ministry of Digital Technologies / UZINFOCOM / statistics-agency per-operator share was found (gov.uz 2025-results page and stat.uz give totals or rankings only); Ucell's own year-end 2025 subscriber base is recorded in subs"),
+         subs=V(10700000, 'https://www.uzdaily.uz/en/ucell-a-year-of-technological-leadership/', "UzDaily (Ucell year-in-review release, 25 Feb 2026): 'exceeded 10.7 million' at year-end 2025, i.e. a floor; basis (SIMs vs active) not stated", '2025-12-31'),
          launch=V(2021, 'https://ucell.uz/en/company_news/ucell_launches_5g_in_tashkent', 'Tashkent, 14 Apr 2021'),
          ran5=[R('Huawei', 'not_disclosed', 'https://ucell.uz/en/company_news/ucell_launches_5g_in_tashkent', 'equipment for the first commercial 5G in Tashkent (2021); also central Tashkent sites (2022)'),
                R('Nokia', 'not_disclosed', 'https://ucell.uz/en/company_news/ucell_5g_in_tashkent_and_samarkand_is_real_now', 'central Tashkent sites (Aug 2022)'),
@@ -213,7 +216,7 @@ OPERATORS = [
          first_contract=ND('5G testing began 2019; no dated vendor contract'), vendor_operates=ND()),
     dict(region='Central Asia & Eastern Europe', country='Uzbekistan', operator_name='Uzbektelecom',
          name_note='also Uztelecom; mobile brand Uzmobile',
-         share=V(23.0, UZ_SHARE, UZ_NOTE + '; brand Uzmobile', 2023),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Freedom House's 25/23/22 (Dec 2023, citing operator data) is a third-party figure and was dropped. No Ministry of Digital Technologies / UZINFOCOM / statistics-agency per-operator share was found (gov.uz 2025-results page and stat.uz give totals or rankings only); no Uzbektelecom/Uzmobile subscriber count with a date was found on a source we may cite, so subs is also not recorded; brand Uzmobile"),
          launch=V(2022, 'https://uztelecom.uz/en/news/news/for-the-first-time-in-the-cis-uztelecom-launched-5g-network-in-all-regional-centres-of-uzbekistan/', 'Tashkent Mar 2022; all regional centres Sep 2024'),
          ran5=[R('Huawei', 'not_disclosed', 'https://www.datacenterdynamics.com/en/news/uzbektelecom-pens-huawei-and-zte-deals-worth-506m-for-major-network-expansion/', 'Huawei and ZTE contracts (US$506.8m) incl. 388 + 325 5G base stations, not split by vendor; Huawei 5.5G launch Sep 2024'),
                R('ZTE', 'not_disclosed', 'https://www.datacenterdynamics.com/en/news/uzbektelecom-pens-huawei-and-zte-deals-worth-506m-for-major-network-expansion/', 'same contracts, not split by vendor')],
@@ -232,7 +235,8 @@ OPERATORS = [
          core=ND('network is NSA; EPC vendor not named'),
          first_contract=ND('Huawei pre-trial 5G tests in 2019; Huawei supply agreement 1 May 2021 not stated to cover 5G'), vendor_operates=ND()),
     dict(region='Central Asia & Eastern Europe', country='Uzbekistan', operator_name='Mobiuz',
-         share=V(22.0, UZ_SHARE, UZ_NOTE + '; BMI (via Times of Central Asia) gives 20.9% at end-2024', 2023),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Freedom House's 25/23/22 (Dec 2023, citing operator data) is a third-party figure and was dropped. No Ministry of Digital Technologies / UZINFOCOM / statistics-agency per-operator share was found (gov.uz 2025-results page and stat.uz give totals or rankings only); Mobiuz's subscriber count (reported by the Ministry of Digital Technologies press service) is recorded in subs; BMI's 20.9% at end-2024 (via Times of Central Asia) is third-party and not used"),
+         subs=V(8000000, 'https://www.uzdaily.uz/en/mobiuz-subscriber-base-surpasses-8-million/', "UzDaily, 18 Jul 2025, attributing to the press service of the Ministry of Digital Technologies: 'exceeded 8 million' (a floor); basis not stated", '2025-07-18'),
          launch=V(2022, 'https://developingtelecoms.com/telecom-technology/wireless-networks/13947-mobiuz-goes-live-with-5g-services-in-uzbek-capital.html', 'Tashkent, Sep 2022'),
          ran5=[R('Huawei', 'not_disclosed', 'https://developingtelecoms.com/telecom-technology/wireless-networks/13947-mobiuz-goes-live-with-5g-services-in-uzbek-capital.html',
                  "Developing Telecoms (7 Sep 2022), citing TeleGeography: the US$150m Chinese loan funds 'the implementation of 5G - all using "
@@ -295,7 +299,8 @@ OPERATORS = [
          vendor_operates=ND("p.91: an agreement to 'build and operate' the SA 5G core exists, but the counterparty is not named, so "
                             "it can't be shown to be an equipment vendor; Amdocs runs IT/billing operations (since 2010), not the network")),
     dict(region='Middle East', country='Israel', operator_name='Partner',
-         share=V(23.0, IL_SHARE, IL_SHARE_NOTE, 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Cellcom's own estimate of its rivals (Periodic Report 2025 p.67) is another operator's estimate, so it is not used as a share. No Ministry of Communications per-operator subscriber table was found (the gov.il 2025 report located is a public-inquiries/complaints report); Partner's 20-F stopped after FY2021 and Bezeq's 2025 report returned 403, so no operator-stated share was readable; Partner's own year-end 2025 cellular base is recorded in subs"),
+         subs=V(2678000, 'https://www.gadgety.co.il/359113/partner-2025-earnings/', "Gadgety (Israeli tech news) reporting Partner's 2025 results: 'about 2.678 million' cellular subscribers at end-2025, about 94% postpaid; the page does not name Partner's release as its source", '2025-12-31'),
          launch=V(2020, 'https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Events/2020/5G_EUR_CIS/5G_Israel-final.pdf', 'Sep 2020'),
          ran5=[R('Ericsson', 'not_disclosed', 'https://www.inss.org.il/wp-content/uploads/2020/11/no.-1403.pdf', PHI_DISPUTE)],
          ran4=[R('Ericsson', 'all', 'https://www.partner.co.il/contentassets/db3c9f1868834974925401ebe917bccb/pdfs/20f_2018_isa.pdf', 'sole radio and core equipment supplier (2018 20-F); 4G deployed with Ericsson from 2010')],
@@ -304,7 +309,8 @@ OPERATORS = [
                 'PROVISIONAL: Ericsson was sole core supplier (2018 20-F); only secondary sources say the 5G SA core is Ericsson-built (announced early 2023, migration done Jul 2025)'),
          first_contract=ND(), vendor_operates=ND('PHI Networks (Partner-HOT shared network JV) runs the shared RAN; no vendor-managed operations')),
     dict(region='Middle East', country='Israel', operator_name='Pelephone',
-         share=V(23.0, IL_SHARE, IL_SHARE_NOTE, 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Cellcom's own estimate of its rivals (Periodic Report 2025 p.67) is another operator's estimate, so it is not used as a share. No Ministry of Communications per-operator subscriber table was found (the gov.il 2025 report located is a public-inquiries/complaints report); Partner's 20-F stopped after FY2021 and Bezeq's 2025 report returned 403, so no operator-stated share was readable; Pelephone's year-end 2025 subscribers are recorded in subs"),
+         subs=V(2680000, 'https://www.gadgety.co.il/359047/bezeq-4q25-earnings/', "Gadgety reporting Bezeq's Q4 2025 results: Pelephone ended 2025 with 'about 2.68 million' subscribers (rounded in the source)", '2025-12-31'),
          launch=V(2020, 'https://www.datacenterdynamics.com/en/news/israel-awards-5g-contracts-pelephone-hot-mobile-and-partner-comms/', 'launched commercially by 1 Oct 2020'),
          ran5=[R('Ericsson', 'all', 'https://ir.bezeq.co.il/static-files/770b7f6a-96d1-4b0d-92c2-e4cb0a15bc9e',
                  "Bezeq annual report: Ericsson supplied Pelephone's UMTS, LTE and 5G infrastructure. SPOT-CHECK: UNVERIFIED, because the Bezeq file "
@@ -315,7 +321,8 @@ OPERATORS = [
          first_contract=ND('Siklu mmWave backhaul deal dated 3 Sep 2020, but Ericsson 5G sites existed by Aug 2020; Ericsson contract date not found'),
          vendor_operates=ND()),
     dict(region='Middle East', country='Israel', operator_name='HOT',
-         share=V(14.0, IL_SHARE, IL_SHARE_NOTE + "; Keystone's Jul 2026 presentation says 15%", 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Cellcom's own estimate of its rivals (Periodic Report 2025 p.67) is another operator's estimate, so it is not used as a share. No Ministry of Communications per-operator subscriber table was found (the gov.il 2025 report located is a public-inquiries/complaints report); Partner's 20-F stopped after FY2021 and Bezeq's 2025 report returned 403, so no operator-stated share was readable; HOT Mobile's approximate subscriber count (Globes) is recorded in subs; Keystone's Jul 2026 presentation (15%) is a rival/investor figure and not used"),
+         subs=V(2000000, 'https://en.globes.co.il/en/article-1001553971', "Globes, 31 Aug 2026 (article on final approval of the sale of Hot Mobile): 'about 2 million subscribers'; rough figure, the as-of date is the article date", '2026-08-31'),
          launch=V(2020, 'https://www.datacenterdynamics.com/en/news/israel-awards-5g-contracts-pelephone-hot-mobile-and-partner-comms/', 'launched commercially by 1 Oct 2020'),
          ran5=[R('Ericsson', 'not_disclosed', 'https://www.inss.org.il/wp-content/uploads/2020/11/no.-1403.pdf', PHI_DISPUTE)],
          ran4=[], ran4_note='PHI (Partner-HOT shared network); 4G vendor not found',
@@ -370,9 +377,7 @@ OPERATORS = [
          vendor_operates=ND('Nokia agreement includes deployment and maintenance, not network operation')),
     # ------------------------------------------------------------------ Vietnam
     dict(region='Asia-Pacific', country='Vietnam', operator_name='Viettel',
-         share=V(40.0, 'https://www.gsma.com/connectivity-for-good/spectrum/wp-content/uploads/2024/11/GSMA_Accelerating-5G-in-Vietnam-2024.pdf',
-                 GSMA_VN_NOTE + ". DISPUTED: the ministry (MIC, 10 Jan 2024) says Viettel has 'more than 50%' of mobile subscriptions "
-                 "(~57m) but publishes no operator table; GSMA coded because it gives a figure for every operator", 2024),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The GSMA report (Nov 2024) is third-party and was dropped. The ministry (MIC, now MST) publishes no per-operator table that we could find; a 2011 Sách trắng edition gave only a combined 94.53% for the three, and Báo Đầu tư's 56.6% for Viettel (end-2024) is unattributed narration. No operator-stated share or domestic subscriber count with a date was found on a readable source, so subs is also not recorded; Viettel's 5G count and overseas subscribers are not mobile subscriber counts"),
          launch=V(2024, 'https://english.mst.gov.vn/viettel-launches-vietnams-first-5g-network-197241016083258314.htm', '15 Oct 2024'),
          ran5=[R('Ericsson', 'most', 'https://www.ericsson.com/en/press-releases/2024/9/viettel-vietnam-extends-ericsson-partnership-through-major-5g-network-award', "awarded 30 Sep 2024; 'majority of provinces' incl. Hanoi, northern and central Vietnam"),
                R('Viettel High Tech', 'small', 'https://www.vietnam.vn/en/2-800-tram-goc-5g-do-viettel-phat-trien-duoc-dua-vao-mang-luoi',
@@ -387,7 +392,7 @@ OPERATORS = [
          vendor_operates=ND('vertically integrated: its own subsidiary Viettel High Tech makes the core and some gNodeBs; no external vendor runs the network')),
     dict(region='Asia-Pacific', country='Vietnam', operator_name='VinaPhone', added='2026-11-23',
          name_note='VNPT-VinaPhone Corporation (VNPT group)',
-         share=V(30.0, GSMA_VN, GSMA_VN_NOTE + "; the ministry publishes no current operator table (exp|supp|reg-share-vn)", 2024),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The GSMA report (Nov 2024) is third-party and was dropped. The ministry (MIC, now MST) publishes no per-operator table that we could find; a 2011 Sách trắng edition gave only a combined 94.53% for the three, and Báo Đầu tư's 56.6% for Viettel (end-2024) is unattributed narration. No operator-stated share or domestic subscriber count with a date was found on a readable source, so subs is also not recorded; VNPT VinaPhone became a VNPT branch on 1 Oct 2025"),
          launch=V(2024, TELEGEO_VN, "commercial 5G from 20 Dec 2024 on 3.7-3.8 GHz (TeleGeography); VNPT's release reproduced by SAMENA "
                   "(25 Dec 2024) says 63 provinces and cities"),
          ran5=[R('Nokia', 'not_disclosed', TELEGEO_VN, 'working with Nokia on its 5G rollout under a contract signed in Oct 2024; no share wording')],
@@ -406,7 +411,7 @@ OPERATORS = [
          first_contract=V('2024-10', TELEGEO_VN, 'Nokia contract signed Oct 2024; day and scope not stated'),
          vendor_operates=ND('Nokia is the rollout vendor; no managed operations stated')),
     dict(region='Asia-Pacific', country='Vietnam', operator_name='MobiFone', added='2026-11-23',
-         share=V(16.0, GSMA_VN, GSMA_VN_NOTE + "; the ministry publishes no current operator table", 2024),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The GSMA report (Nov 2024) is third-party and was dropped. The ministry (MIC, now MST) publishes no per-operator table that we could find; a 2011 Sách trắng edition gave only a combined 94.53% for the three, and Báo Đầu tư's 56.6% for Viettel (end-2024) is unattributed narration. No operator-stated share or domestic subscriber count with a date was found on a readable source, so subs is also not recorded; MobiFone moved under the Ministry of Public Security in 2025"),
          launch=V(2025, 'https://beta-en.mic.gov.vn/5g-expansion-in-vietnam-mobifone-joins-the-race-to-accelerate-connectivity-197250328092041599.htm',
                   "MIC (28 Mar 2025): officially launched, Vietnam's third 5G operator; Vietnam News dates it 26 Mar 2025. A later MIC "
                   "article (20 Mar 2026) gives 23 Jun 2025; all three dates are in 2025"),
@@ -426,7 +431,7 @@ OPERATORS = [
          vendor_operates=ND()),
     # ------------------------------------------------------------------ Tajikistan
     dict(region='Central Asia & Eastern Europe', country='Tajikistan', operator_name='Tcell',
-         share=V(33.9, TJ_SHARE, TJ_NOTE, 2024),
+         share=ND('Retrofit 2026-12-11 (share-gap sweep): TAdviser (aggregator) counts are banned, so the share computed from them (Tcell 33.9, MegaFon 22.9) was dropped; no Communications Service of Tajikistan per-operator figure was readable (its 2025 presentation on ripe.net has no operator shares) and no operator-stated subscriber count was found. Note for the coordinator: subscriber_counts.py still holds TAdviser subs for this row'),
          launch=V(2020, 'https://www.telecompaper.com/news/tcell-launches-5g-network--1349663', 'Dushanbe, Aug 2020'),
          ran5=[], ran5_note='5G RAN vendor not named; a second pass on 2026-11-23 (exp|supp|tcell-vendor) found none',
          ran4=[], ran4_note=("only GSM-era Huawei (2002) found. China Index's 'Huawei already provides 4G to Tcell' was checked on "
@@ -435,7 +440,7 @@ OPERATORS = [
          core=ND(), first_contract=ND(),
          vendor_operates=ND('a personal LinkedIn profile claims Huawei managed services in 2012-2014 (not cited)')),
     dict(region='Central Asia & Eastern Europe', country='Tajikistan', operator_name='MegaFon',
-         share=V(22.9, TJ_SHARE, TJ_NOTE, 2024),
+         share=ND('Retrofit 2026-12-11 (share-gap sweep): TAdviser (aggregator) counts are banned, so the share computed from them (Tcell 33.9, MegaFon 22.9) was dropped; no Communications Service of Tajikistan per-operator figure was readable (its 2025 presentation on ripe.net has no operator shares) and no operator-stated subscriber count was found. Note for the coordinator: subscriber_counts.py still holds TAdviser subs for this row'),
          launch=V(2020, 'https://megafon.tj/about', 'central Dushanbe from 21 Feb 2020'),
          ran5=[], ran5_note='vendor not named; a second pass on 2026-11-23 (exp|supp|megafon-tj-vendor) found none',
          ran4=[], ran4_note='vendor not named (also none in the second pass)',

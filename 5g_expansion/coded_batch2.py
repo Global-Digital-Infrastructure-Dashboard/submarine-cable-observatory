@@ -7,6 +7,9 @@ Share-category vendor claims were checked against the primary page at coding tim
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-23'
+RETROFIT_AT = '2026-12-11'   # shares A: third_party share replaced
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+                  'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 
 register(
     domains={
@@ -47,7 +50,8 @@ CHECKED_NOT_ADDED = {}
 OPERATORS = [
     # ------------------------------------------------------------------ Turkey
     dict(region='Middle East', country='Turkey', operator_name='Turkcell',
-         share=ND('BTK publishes national totals only (e.g. 90.8m mobile subscriptions); no operator shares found'),
+         share=V(39.3, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/06/71082aad-cfbc-47b0-9b03-8295991140a6.pdf', "BTK, Türkiye Elektronik Haberleşme Sektörü Üç Aylık Pazar Verileri Raporu, 2026 Q1 (31 Mar 2026), p.15 and p.69: 'abone sayısına göre Turkcell’in %39,3, Vodafone’un %28,8 ve TT Mobil’in ise %31,8’lik paya sahip' (subscriber basis, M2M included). Replaces ND (coordinator retrofit 2026-12-11; checked against the saved PDF)", 2026),
+         share_source='regulator',
          launch=V(2026, TR_LAUNCH, TR_LAUNCH_NOTE),
          ran5=[R('Ericsson', 'not_disclosed', 'https://www.ericsson.com/en/press-releases/5/2026/turkcell-selects-ericsson-to-accelerate-5g-advanced-innovation',
                  "4 Mar 2026: signed agreement for a 5G RAN rollout; no share wording")],
@@ -71,8 +75,8 @@ OPERATORS = [
                            'Ericsson long-term managed-services partner from Nov 2016, managing and operating the mobile and fixed network '
                            '(2G-4G; exclusive in the Marmara region incl. Istanbul); end date and 5G scope not stated')),
     dict(region='Middle East', country='Turkey', operator_name='Türk Telekom',
-         share=ND("Türk Telekom reports 31.5m mobile subscribers at 31 Dec 2025 and says it became second-largest by subscribers "
-                  "(Q3 2025 market data); no percentage, and BTK publishes no operator table"),
+         share=V(31.8, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/06/71082aad-cfbc-47b0-9b03-8295991140a6.pdf', "BTK, Türkiye Elektronik Haberleşme Sektörü Üç Aylık Pazar Verileri Raporu, 2026 Q1 (31 Mar 2026), p.15 and p.69: 'abone sayısına göre Turkcell’in %39,3, Vodafone’un %28,8 ve TT Mobil’in ise %31,8’lik paya sahip' (subscriber basis, M2M included). Replaces ND (coordinator retrofit 2026-12-11; checked against the saved PDF)", 2026),
+         share_source='regulator',
          launch=V(2026, TR_LAUNCH, TR_LAUNCH_NOTE),
          ran5=[], ran5_note='Huawei and Nokia appear only as strengthened partnerships in the 2024 annual report, with no 5G RAN scope',
          ran4=[R('ULAK', 'not_disclosed', 'https://www.ttinvestorrelations.com/media/ov4nhva0/2024-integrated-annual-report.pdf',
@@ -92,8 +96,8 @@ OPERATORS = [
                            'Nokia presentation (ITU workshop, Sep 2018): five-year managed-service contract for Türk Telekom with Nokia and '
                            'IRIS Turkey; contract dates not given')),
     dict(region='Middle East', country='Turkey', operator_name='Vodafone', name_note='Vodafone Türkiye (Vodafone Turkey)',
-         share=V(31.0, 'https://www.computerweekly.com/news/366641384/Turkey-launches-nationwide-5G-services-with-ambitious-domestic-production-targets',
-                 "'roughly 31%' and about 25m subscribers (Computer Weekly, Apr 2026); approximate, not a regulator figure", 2026),
+         share=V(28.8, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/06/71082aad-cfbc-47b0-9b03-8295991140a6.pdf', "BTK, Türkiye Elektronik Haberleşme Sektörü Üç Aylık Pazar Verileri Raporu, 2026 Q1 (31 Mar 2026), p.15 and p.69 (Figure 4-13: mobile operators' share by subscriber count, M2M subscribers included): Turkcell 39.3, Vodafone 28.8, TT Mobil 31.8. Replaces the Computer Weekly 'roughly 31%' (retrofit 2026-12-11). The Turkcell and Türk Telekom rows use the same table (39.3, 31.8)", 2026),
+         share_source='regulator',
          launch=V(2026, TR_LAUNCH, TR_LAUNCH_NOTE),
          ran5=[], ran5_note=("Vodafone Group's 2025 RAN programme names Ericsson, Huawei, Nokia and Samsung at group level and "
                              "excludes Turkey from its site count; no Türkiye-specific 5G RAN vendor"),

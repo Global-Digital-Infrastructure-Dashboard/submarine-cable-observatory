@@ -25,14 +25,7 @@ _CO = ['Singapore|SIMBA', 'Israel|Cellcom', 'Uganda|MTN', 'Benin|MTN', 'Banglade
        'Seychelles|Airtel Seychelles',   # Airtel's own registration document (2019), figure sourced to Delta Partners (2018)
        'Comoros|Yas Comores', 'Senegal|Free', 'France|Orange France', 'France|Bouygues Telecom', 'Denmark|3 Denmark',
        'Australia|Optus']                # Singtel FY2026 MD&A, coded 2026-12-09 under rule 4
-_THIRD = ['Uzbekistan|Ucell', 'Uzbekistan|Uzbektelecom', 'Uzbekistan|Mobiuz',     # Freedom House citing operator data
-          'Israel|Partner', 'Israel|Pelephone', 'Israel|HOT',                     # Cellcom's estimate of its rivals
-          'Vietnam|Viettel', 'Vietnam|VinaPhone', 'Vietnam|MobiFone',             # GSMA report
-          'Tajikistan|Tcell', 'Tajikistan|MegaFon',                               # computed from TAdviser (aggregator) counts
-          'Turkey|Vodafone',                                                      # Computer Weekly, 'roughly 31%'
-          'Indonesia|Telkomsel', 'Indonesia|Indosat Ooredoo Hutchison', 'Indonesia|XLSmart',   # academic article
-          'Estonia|Elisa Eesti',                                                  # S&P rating report
-          'China|China Mobile', 'China|China Unicom', 'China|China Telecom', 'China|China Broadnet']   # TeleGeography
+_THIRD = []   # all 20 first-half third_party rows replaced 2026-12-11 (shares A): regulator, or ND with subs
 SHARE_SOURCE = {**{k: 'regulator' for k in _REG}, **{k: 'company_reported' for k in _CO}, **{k: 'third_party' for k in _THIRD}}
 
 NETWORK_MODEL = {

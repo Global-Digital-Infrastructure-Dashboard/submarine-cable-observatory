@@ -14,7 +14,9 @@ DISH was dismantling its network and in bankruptcy in 2026; UScellular's wireles
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
-RETROFIT_AT = '2026-12-11'   # China Broadnet 700 MHz RAN vendors from the joint tender (Prof. Shen)
+RETROFIT_AT = '2026-12-11'   # shares A (third_party shares replaced); China Broadnet 700 MHz RAN vendors from the joint tender (Prof. Shen)
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+                  'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 
 register(domains={
     'company': ['verizon.com', 'att.com', 't-mobile.com', 'news.samsung.com', 'hkexnews.hk', 'chinaunicom.com.hk',
@@ -174,7 +176,8 @@ OPERATORS = [
          first_contract=ND('Ericsson selected for 5G NR in late 2019; exact date not stated'), vendor_operates=ND()),
     # ------------------------------------------------------------------ China
     dict(region='Asia-Pacific', country='China', operator_name='China Mobile', core_operator_id='CN-china-mobile',
-         share=V(53.0, TELEGEO_CN, TELEGEO_CN_NOTE, 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Third-party TeleGeography 5G-subscription shares (53/24/20/3) were dropped; they are also a 5G-only basis. MIIT publishes totals only; the operator's own year-end 2025 mobile customer count is recorded in subs"),
+         subs=V(1005000000, 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300752.pdf', 'China Mobile Annual Report 2025 (HKEXnews), operating data table p.24: Mobile Customers (million) 1,005 at 31 Dec 2025; includes 642m 5G network customers', '2025-12-31'),
          launch=V(2019, REUTERS_CN, 'commercial 5G from 1 Nov 2019 (all three state operators); MIIT issued licences 6 Jun 2019'),
          ran5=[R('Huawei', 'most', CM_TENDER, "57.2%: 'Huawei will install 57.2 percent of the base stations' in the Apr 2020 tender for 232,143 5G base "
                  "stations (basis: base stations in one tender; Telecompaper, 2 Apr 2020); about 60% of the Jul 2021 700 MHz award (TelecomTV). Verified 2026-11-24"),
@@ -198,7 +201,8 @@ OPERATORS = [
          core=ND('no China Mobile core vendor named; Huawei/ZTE are the national 5G-core vendors only in general terms'),
          first_contract=ND(), vendor_operates=ND()),
     dict(region='Asia-Pacific', country='China', operator_name='China Unicom', core_operator_id='CN-china-unicom',
-         share=V(20.0, TELEGEO_CN, TELEGEO_CN_NOTE, 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Third-party TeleGeography 5G-subscription shares (53/24/20/3) were dropped; they are also a 5G-only basis. MIIT publishes totals only; the operator's own year-end 2025 mobile billing subscriber count is recorded in subs"),
+         subs=V(357000000, 'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042801719.pdf', "China Unicom Annual Report 2025 (HKEXnews) p.18: mobile billing subscriber scale 'exceeded 357 million' (a floor), net addition 13.32m; IoT connections excluded", '2025-12-31'),
          launch=V(2019, REUTERS_CN, 'commercial 5G from 1 Nov 2019; co-built, co-shared network with China Telecom'),
          ran5=[R('Huawei', 'not_disclosed', JOINT_TENDER, JOINT_NOTE), R('ZTE', 'not_disclosed', JOINT_TENDER, JOINT_NOTE),
                R('Ericsson', 'not_disclosed', JOINT_TENDER, JOINT_NOTE)],
@@ -213,7 +217,8 @@ OPERATORS = [
          gov_dropped=[],
          core=ND(), first_contract=ND(), vendor_operates=ND()),
     dict(region='Asia-Pacific', country='China', operator_name='China Telecom', core_operator_id='CN-china-telecom',
-         share=V(24.0, TELEGEO_CN, TELEGEO_CN_NOTE, 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Third-party TeleGeography 5G-subscription shares (53/24/20/3) were dropped; they are also a 5G-only basis. MIIT publishes totals only; the operator's own year-end 2025 mobile subscriber count is recorded in subs"),
+         subs=V(439000000, 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400416.pdf', 'China Telecom 2025 annual results announcement (HKEXnews) p.3: 439 million mobile subscribers at 31 Dec 2025 (rounded in the source)', '2025-12-31'),
          launch=V(2019, REUTERS_CN, 'commercial 5G from 1 Nov 2019; co-built, co-shared network with China Unicom'),
          ran5=[R('Huawei', 'not_disclosed', JOINT_TENDER, JOINT_NOTE), R('ZTE', 'not_disclosed', JOINT_TENDER, JOINT_NOTE),
                R('Ericsson', 'not_disclosed', JOINT_TENDER, JOINT_NOTE)],
@@ -233,7 +238,7 @@ OPERATORS = [
          gov_dropped=[],
          core=ND(), first_contract=ND(), vendor_operates=ND()),
     dict(region='Asia-Pacific', country='China', operator_name='China Broadnet', core_operator_id='CN-china-broadnet',
-         share=V(3.0, TELEGEO_CN, TELEGEO_CN_NOTE, 2025),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): Third-party TeleGeography 5G-subscription shares (53/24/20/3) were dropped; they are also a 5G-only basis. MIIT publishes totals only; China Broadnet publishes no mobile subscriber total that we could find (not a listed company); the National Radio and Television Administration's bulletin reportedly gives Broadnet 5G users of nearly 42m at end-2025 (read only via a secondary page, and 5G-only, so not recorded as subs)"),
          launch=V(2022, 'https://www.bignewsnetwork.com/news/272600280/china-new-telecom-carrier-launches-5g-services',
                   'commercial 5G from 27 Jun 2022 (licence 2019); matches the discovery list'),
          ran5=[R('Huawei', 'most', CM_700, "joint China Mobile-CBN 700 MHz tender (480,400 macro base stations; Rethink Research): 'Huawei has landed the lion's share "

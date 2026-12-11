@@ -31,13 +31,14 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # share-gap sweep B (Telekom Romania Mobile subs)
 
 register(
     domains={
         'news': ['teletime.com.br', 'mobiletime.com.br', 'dplnews.com', 'minhaoperadora.com.br', 'gadget.ro', 'tuttotech.net',
                  'punto-informatico.it', 'lineaedp.it', 'corrierecomunicazioni.it', 'wall-street.ro', 'lupa.cz'],
         'government': ['anatel.gov.br'],
-        'company': ['vodafone.com', 'opnet.it'],
+        'company': ['vodafone.com', 'opnet.it', 'report.telekom.com'],
     },
 )
 
@@ -215,6 +216,10 @@ OPERATORS = [
          network_model_note="census row: own_network; 5G 'folosind spectrul existent' (existing spectrum). Vodafone took the post-paid side on 1 Oct 2025 (verified)",
          parent_group=('Vodafone', "Vodafone completed the acquisition of TKRM on 1 Oct 2025 (Vodafone, verified; prepaid business to Digi) and Vodafone Romania absorbed it at end-Jun 2026 (wall-street.ro 27 May 2026: 'vor fuziona la finalul zilei de 30 iunie 2026'); OTE/Deutsche Telekom owned it before"),
          share=ND("no regulator figure read: ANCOM's end-2025 release lists only Orange, Digi and Vodafone, and ancom.ro failed our fetch (TLS); no per-operator TKRM figure found"),
+         subs=V(3517000, 'https://report.telekom.com/annual-report-2025/management-report/development-of-business-in-the-operating-segments/europe.html',
+                "Deutsche Telekom Annual Report 2025, Europe segment table 'Romania - Mobile customers' (thousands): 3,517 at Dec 31 2024 (3,798 at Dec 31 2023; 0 at Dec 31 2025 after "
+                "the 1 Oct 2025 sale); DT's definition: 'one mobile communications card corresponds to one customer' (SIM cards incl. non-human use; last count before the sale). "
+                "Parent's own report, no share stated [sharesB 2026-12-11]", '2024-12-31'),
          launch=V(2023, TK_GADGET,
                   "gadget.ro (14 Jun 2023): Telekom Mobile 'ofera acces la tehnologia 5G in Bucuresti ... si in alte zece orase'; 'permite accesarea conectivitatii 5G atat pe cartela preplatita, cat si pe "
                   "abonament' (verified); first notifications from April 2023. Official launch 14 Jun 2023"),

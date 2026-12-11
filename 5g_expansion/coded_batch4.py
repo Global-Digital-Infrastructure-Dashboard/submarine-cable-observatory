@@ -8,6 +8,9 @@ Not cited at all: Wikipedia, personal LinkedIn profiles, eSIM/aggregator sites.
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-23'
+RETROFIT_AT = '2026-12-11'   # shares A: third_party share replaced
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+                  'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 
 register(domains={
     'government': ['indotel.gob.do', 'ekip.me', 'gov.me', 'worldbank.org', 'yidaiyilu.gov.cn', 'trade.gov'],
@@ -160,7 +163,8 @@ OPERATORS = [
                             "i.e. regional supply, not managed operations")),
     # ------------------------------------------------------------------ Indonesia
     dict(region='Asia-Pacific', country='Indonesia', operator_name='Telkomsel',
-         share=V(48.77, ID_SHARE, ID_NOTE, 2026),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The Scripta Economica academic table (48.77/29.83/21.39) is third-party and was dropped; no Komdigi/BPS per-operator share found. Telkomsel's own 2024 annual report is said to claim ~50.3% (50.9% in its table) but that report could not be fetched, so no company_reported share is coded; the FY2025 report states a subscriber count (subs) and says only 'stable market share'"),
+         subs=V(156100000, 'https://www.telkom.co.id/minio/show/data/image_upload/page/1787711147798_original_C-2-3-Annual-Report-FY-2025-page-122-133.pdf', 'Telkom FY2025 Annual Report (pp.122-133 excerpt): Telkomsel mobile subscribers at end-2025, prepaid ~95%', '2025-12-31'),
          launch=V(2021, 'https://www.developingtelecoms.com/telecom-technology/wireless-networks/11213-telkomsel-debuts-commercial-5g-in-indonesia.html',
                   'commercial 5G 27 May 2021, Greater Jakarta and other cities'),
          ran5=[R('ZTE', 'not_disclosed', 'https://www.telkomsel.com//en/about-us/news/telkomsel-and-zte-strengthen-collaboration-develop-5g-solutions-corporate-and',
@@ -184,7 +188,7 @@ OPERATORS = [
          first_contract=ND('ZTE became a 5G network-infrastructure partner in 2021; no contract date'),
          vendor_operates=ND('Nokia 3G radio, core and managed-services contract (Aug 2006, three years) predates 5G')),
     dict(region='Asia-Pacific', country='Indonesia', operator_name='Indosat Ooredoo Hutchison',
-         share=V(29.83, ID_SHARE, ID_NOTE, 2026),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The Scripta Economica academic table (48.77/29.83/21.39) is third-party and was dropped; no Komdigi/BPS per-operator share found. IOH's FY2025 results coverage read (Jakarta Post 403; Indotelko, CFOtech, Selular) gives no total subscriber count or share; a broker snapshot (94.7m, 27%) is third-party. Not recorded"),
          launch=V(2021, 'https://www.ooredoo.qa/web/en/press-release/corporate-launchof-commercial-5gservices-in-indonesia/', 'Solo (Surakarta), 24 Jun 2021'),
          ran5=[R('Ericsson', 'not_disclosed', 'https://newswire.telecomramblings.com/2021/08/indosat-ooredoo-launches-ericsson-powered-5g-in-jakarta/',
                  "Ericsson release (28 Aug 2021): 'Ericsson is powering the 5G network through Ericsson Radio System' in Jakarta (verified)"),
@@ -209,7 +213,8 @@ OPERATORS = [
          vendor_operates=ND("Nokia's 'consolidation services' are integration, not managed operations")),
     dict(region='Asia-Pacific', country='Indonesia', operator_name='XLSmart',
          name_note='PT XLSmart Telecom Sejahtera Tbk, formed 16 Apr 2025 from XL Axiata and Smartfren; Wikipedia list name XLSmart',
-         share=V(21.39, ID_SHARE, ID_NOTE + '; XLSmart reports 73.0m subscribers for 2025', 2026),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The Scripta Economica academic table (48.77/29.83/21.39) is third-party and was dropped; no Komdigi/BPS per-operator share found. XLSmart's own end-2025 subscriber count is recorded in subs"),
+         subs=V(73000000, 'https://selular.id/2026/02/pasca-merger-xlsmart-catat-pendapatan-rp425-triliun-di-2025/', "Selular.id on XLSmart's FY2025 results: total customers 'tercatat' 73 million at end-2025 (also Detik); the page does not name the release", '2025-12-31'),
          launch=V(2026, 'https://www.xlsmart.co.id/en/about-xlsmart/news/smartfren-expanded-5g-coverage-to-makassar-strengthening-the-digital-ecosystem-in-eastern-indonesia',
                   "earliest dated launch in the evidence: Smartfren-brand 5G in Makassar, 2 Feb 2026 (Surabaya 8 Feb; 'XL Ultra 5G+' with ZTE, "
                   "28 Feb 2026). A follow-up search (exp|supp|xl-axiata-launch) found only XL Axiata's plan for limited 5G from mid-Aug 2021 in four cities and a "

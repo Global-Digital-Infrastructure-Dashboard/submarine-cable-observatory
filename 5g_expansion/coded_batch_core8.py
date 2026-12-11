@@ -11,6 +11,9 @@ Every share category and checked figure: 5g_expansion/verify_2026-11-24_core8.cs
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
+RETROFIT_AT = '2026-12-11'   # shares A: third_party share replaced
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+                  'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 
 S_AND_P_ELISA = 'https://static.elisa.com/v2/image/2tqybbhjs47b/2yRSJFxrClU1u5UYgaNoPL/RatingsDirect_TearSheet_ElisaOyj_3543894_Apr-10-2026.pdf'
 S_AND_P_ELISA_2024 = 'https://static.elisa.com/v2/image/2tqybbhjs47b/2vyQ5SodPQm9m4QE980goRr/RatingsDirect_ElisaOyj_57891312_May-02-2024.PDF'
@@ -209,9 +212,7 @@ OPERATORS = [
          first_contract=V('2020-10', LR_TELIA_CORE, 'Ericsson 5G RAN and Nokia SA core deals announced Oct 2020, before the Nov 2020 launch'),
          vendor_operates=ND()),
     dict(region='Central Asia & Eastern Europe', country='Estonia', operator_name='Elisa Eesti', core_operator_id='EE-elisa-eesti',
-         share=V(35.0, S_AND_P_ELISA_2024,
-                 "S&P rating report on Elisa Oyj (May 2024): Elisa is Estonia's second operator with a 35% mobile share by subscriptions, 2023 "
-                 "(not a regulator figure). " + EE_SHARE_NOTE, 2023),
+         share=ND("Retrofit 2026-12-11 (share-gap sweep): The 35% (2023) is S&P Global Ratings' statement in a rating report on Elisa Oyj (published on Elisa's site), not Elisa's own, so it is third-party and was dropped. TTJA's 2024 communications yearbook has fixed-internet shares only, Elisa's FY2025 results and annual report give no Estonian share or subscriber count, and no TTJA mobile table was reachable (mtr.ttja.ee); subs not recorded"),
          launch=V(2018, 'https://www.telecompaper.com/news/elisa-claims-worlds-first-commercial-5g-network-launch--1250503',
                   "27 Jun 2018, Tallinn (and Tampere); Elisa Eesti announced a separate launch on a 'true 5G frequency' on 27 Jun 2022 after the auction"),
          ran5=[R('Nokia', 'all', 'https://tcca.info/news/962/nokia_wins_fiveyear_5g_deal_with_elisa_estonia_as_sole_ran_vendor/',
