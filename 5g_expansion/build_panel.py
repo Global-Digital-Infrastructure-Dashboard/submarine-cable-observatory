@@ -235,7 +235,9 @@ def main():
         print('\n'.join(problems))
         sys.exit(f'{len(problems)} problem(s); nothing written')
     main_ids = {r['operator_id'] for r in panel if r['sample_status'] == 'main'}
-    for label, keep in (('main sample', lambda i: i in main_ids), ('pilot_only', lambda i: i not in main_ids)):
+    status_of = {r['operator_id']: r['sample_status'] for r in panel}
+    for label, st in (('main sample', 'main'), ('pilot_only', 'pilot_only'), ('check', 'check')):
+        keep = lambda i, st=st: status_of[i] == st
         n = [r for r in panel if keep(r['operator_id'])]
         g = [r for r in gov if keep(r['operator_id']) and r['government_linked'] == 'yes']
         print(f"{label}: {len(n)} operators in {len({r['country'] for r in n})} countries; {len(g)} stakes "
@@ -252,7 +254,8 @@ def main():
     # GSA-comparable count (DATA_DICTIONARY.md): main rows that run a network, minus merged operators and wholesale
     # networks no retailer has connected to yet.
     comp = [r for r in panel if r['operator_id'] in main_ids and r['network_model'] in ('own_network', 'wholesale')
-            and not r['sample_status_note'].startswith(('merged into', 'no retailer connected'))]
+            and not r['sample_status_note'].startswith(('merged into', 'no retailer connected'))
+            and 'network transferred to' not in r['sample_status_note']]
     print(f"GSA-comparable: {len(comp)} operators in {len({r['country'] for r in comp})} countries "
           f"(retail_on_wholesale beside it: {sum(1 for r in panel if r['operator_id'] in main_ids and r['network_model'] == 'retail_on_wholesale')})")
     if '--check' in sys.argv:

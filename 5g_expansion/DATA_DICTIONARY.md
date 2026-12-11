@@ -19,7 +19,7 @@ the URL's domain) and `X_note` (the verbatim quote relied on, and any flag).
 | operator_id, region, country, operator_name | `Country|Operator`; names match the census row |
 | name_note | legal name and ownership line |
 | core_operator_id | the core-panel id(s) migrated into this row (first half) |
-| sample_status, sample_status_note | `main` / `pilot_only`; note `fixed-wireless only` where the 5G service is FWA only; `merged into <operator>, <Mon YYYY>` for an operator that has since merged; `no retailer connected yet` for a wholesale network nobody retails on yet |
+| sample_status, sample_status_note | `main` / `pilot_only` / `check` (**new 2026-12-11**: a coded row moved to the census check list, kept in every file, outside the main sample: Aeronet); note `fixed-wireless only` where the 5G service is FWA only; `merged into <operator>, <Mon YYYY>` for an operator that has since merged; `network transferred to <operator>, <Mon YYYY>` where the network went to another operator (OpNet: WindTre, Aug 2024; treated as merged); `regional licence` for an operator selling 5G to the public on a regional/local licence (Veloso NET); `no retailer connected yet` for a wholesale network nobody retails on yet |
 | network_model | **new 2026-12-09.** `own_network` / `wholesale` (sells 5G capacity to retailers: DNB, UNN, beCloud, Next-Gen Infraco, Comsol, NBN Co) / `retail_on_wholesale` (sells 5G to paying customers on a wholesale network) |
 | wholesale_network | **new.** The network a `retail_on_wholesale` row sells on; `not_applicable` otherwise. Its 5G RAN/core rows are the network's, noted `via <network>` |
 | network_model_note | source wording |

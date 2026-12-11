@@ -2,7 +2,21 @@
 
 Updated 2026-12-11 (follow-up pass in progress; see the next section first).
 
-## Follow-up pass (started 2026-12-11; user's order, commit after each step)
+## Follow-up pass 2 (started 2026-12-11; user's order, commit after each step; search limit 200 per session)
+Steps: 1 settle five questions with existing rules; 2 GSA-comparable count breakdown and filters; 3 Broadnet RAN tender and
+NPS/SKT checks; 4 Excel workbook (the user's message was cut off at 'a tab for': layout to confirm); 5-6 not received.
+- **Step 1 done** (user rulings 2026-12-11, not for Shen):
+  - Afrihost kept (fixed-wireless only). 'No retail ISPs on a fixed-wireless network' was the user's instruction to keep NBN's
+    ISPs out, not Shen's rule; Comsol is a network she named, so its retailers get rows (census_list.py comment + NOT_ADDED).
+  - Aeronet -> check list (census_list.FOLLOWUP_CHECK; coded row kept with new sample_status 'check', schema.SAMPLE_STATUS).
+  - NPPF Bhutan: no stake. NPPF AR 2025 p.30 (data/5g_direct/fu2/nppf_ar2025.pdf, 1 search + direct download) lists only its
+    Company Secretary's directorship in Tashi InfoCom; no shareholding named -> note on the Tashicell row.
+  - Veloso NET stays main, sample_status_note 'regional licence' (sells a R$50 postpaid 5G plan to the public locally).
+  - OpNet: note 'fixed-wireless only; network transferred to WindTre, Aug 2024'; out of the GSA-comparable count.
+  - Still for Shen: the King's U Mobile stake; legal monopolies coded at 100%; the CMS law-firm guide for restriction values.
+  Check: 408 operators (403 main, 4 pilot_only, 1 check), 366 stakes, 667 RAN rows; GSA-comparable (old filter) 388 in 154.
+  Searches this session: 1.
+
 Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator
 backfill); 3 shares; 4 banned-source citations; 5 parent_group nyc + gov-stake follow-ups; 6 remaining per-round
 follow-ups. Then stop and report; Excel workbook after.

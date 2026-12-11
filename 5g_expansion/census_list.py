@@ -144,7 +144,8 @@ GSA_ADD += [
 
 # Wholesale networks (Prof. Shen, 2026-12-09): a wholesale 5G network is its own row (network_model 'wholesale'), and an
 # operator that sells 5G to paying customers on one is a row too ('retail_on_wholesale', wholesale_network = the network). Retail
-# ISPs that resell a fixed-wireless network are not added. These replace the old HELD list. Sources were read 2026-12-09
+# ISPs on NBN Co's fixed-wireless network are not added (the user's instruction to keep NBN's hundreds of ISPs out; not a rule of
+# Prof. Shen's: user, 2026-12-11). These replace the old HELD list. Sources were read 2026-12-09
 # (copies in data/5g_direct/partA/wholesale/); statuses are provisional, as for every census row, and Stage 3 confirms them.
 UNN_SRC = ("https://unn.com.bn/brunei-darussalam-is-5g-ready (22 Jun 2023): 'AITI together with Unified National Networks (UNN), "
            "Datastream Digital (DST), Imagine, and Progresif' ... '5G Mobile Services are now available nationwide'")
@@ -190,6 +191,11 @@ FOLLOWUP_MAIN = {
     'Belarus|MTS': ('3 Apr 2026 (5G opened to its subscribers on beCloud, ~1,100 base stations in five cities; life:) precedent, '
                     'census33)', 'https://tech.onliner.by/2026/04/03/mts-zapuskaet-5g-set-dlya-svoix-abonentov'),
 }
+# Census main rows moved to the check list in the follow-up pass (user, 2026-12-11): key -> note. The coded row is kept
+# (sample_status 'check'), outside the main sample.
+FOLLOWUP_CHECK = {
+    'Puerto Rico US Virgin Islands|Aeronet': 'no dated paid 5G offer found (only 2022 2.5 GHz licences and a 2025 Tarana FWA upgrade); coded row kept',
+}
 WHOLESALE_IN_COVERED = {'Brunei|DST', 'Brunei|imagine', 'Brunei|Progresif'}
 # Held cases where the wholesale rule does not clearly fit (Prof. Shen: apply it only where it clearly fits). Not census rows.
 NOT_ADDED = {
@@ -200,9 +206,8 @@ NOT_ADDED = {
                      "while InSky builds DIGI's and Citymesh's own infrastructure; Belgium is a first-half country, so DIGI is for the "
                      "four-operator-limit backfill"),
     'Ghana|MTN, Telecel': "own 5G licences (Developing Telecoms, 2026), launches not yet read: inclusion rule (Shen 2026-12-10): add in the list-gap follow-up if a source shows 5G sold on their own network by 31 Dec 2026, else the check list; not NGIC retailers",
-    'Retail ISPs on NBN Co': ('not added (Prof. Shen: no retail ISPs that resell a fixed-wireless network). Comsol: Afrihost added '
-                              '2026-12-11 on the user\'s instruction (Part A: add a retail row once a source names one); the '
-                              'conflict with this rule is a question for Shen in STAGE3_HANDOFF.md'),
+    'Retail ISPs on NBN Co': ('not added (the user\'s instruction, to keep NBN\'s hundreds of ISPs out; settled 2026-12-11 that this was '
+                              'never Prof. Shen\'s rule). Comsol is a network Shen named, so its retailers get rows: Afrihost kept (fixed-wireless only)'),
 }
 # Notes that start with 'FWA' plus a band footnote, or put FWA after a footnote mark, are ambiguous on Wikipedia
 # (the footnote may refer to one band); only a bare 'FWA' note is read as fixed-wireless only.
@@ -281,6 +286,9 @@ def main():
             launch, lsrc = FOLLOWUP_MAIN[key]
             status, flag = 'main', ''
             basis += f'; moved to main in the follow-up pass (2026-12-11): launch {launch} per {lsrc}'
+        if key in FOLLOWUP_CHECK:
+            status, flag = 'check', 'CHECK: ' + FOLLOWUP_CHECK[key]
+            basis += f'; moved to the check list in the follow-up pass (2026-12-11): {FOLLOWUP_CHECK[key]}'
         out.append(dict(region=region, country=r['country'], operator=r['operator'], wiki_section=r['wiki_section'],
                         territory=territory, provisional_sample_status=status,
                         sample_status_note='fixed-wireless only' if fwa_only else '',
@@ -355,6 +363,7 @@ def main():
         o.setdefault('wholesale_network', nm[1])
     assert set(WHOLESALE_SET) <= have, set(WHOLESALE_SET) - have
     assert set(FOLLOWUP_MAIN) <= have, set(FOLLOWUP_MAIN) - have
+    assert set(FOLLOWUP_CHECK) <= have and not set(FOLLOWUP_CHECK) & set(FOLLOWUP_MAIN)
     assert not [o for o in out if o['region'] == 'UNMAPPED'], [o['country'] for o in out if o['region'] == 'UNMAPPED']
     with open(sys.argv[2], 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))

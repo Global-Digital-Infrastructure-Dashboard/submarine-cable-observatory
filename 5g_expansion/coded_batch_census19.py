@@ -124,8 +124,9 @@ OPERATORS = [
          core=ND("no 5G core or NSA EPC vendor for Puerto Rico named in any page read (core9's T-Mobile US row is also ND)"),
          first_contract=ND("no Puerto Rico-specific 5G supply contract; core9 has no coded first-contract date for T-Mobile US"),
          vendor_operates=ND_OP),
-    dict(region='Latin America & Caribbean', country='Puerto Rico US Virgin Islands', operator_name='Aeronet', sample_status='main',
-         sample_status_note='fixed-wireless only',
+    dict(region='Latin America & Caribbean', country='Puerto Rico US Virgin Islands', operator_name='Aeronet', sample_status='check',
+         sample_status_note=('fixed-wireless only; check list (user, 2026-12-11): no dated paid 5G offer found, only the 2022 2.5 GHz '
+                             'licences and a 2025 Tarana FWA upgrade; row kept, outside the main sample'),
          name_note='AeroNet Wireless Broadband LLC (AeroNet PR), Puerto Rican fixed wireless / fibre ISP',
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network; FWA',
          parent_group=('not_yet_collected', "parentA 2026-12-11 recheck (aeronetpr.com/about, press releases): Villarini is founder/CEO but no page states ownership; no page read states AeroNet's owner (News is my Business and Light Reading name only 'AeroNet President Gino Villarini' and 'the local Puerto Rican company')"),

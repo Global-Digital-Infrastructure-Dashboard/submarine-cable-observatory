@@ -59,7 +59,9 @@ BOARD_SEAT = ('yes', 'none_found', 'not_checked')
 SOURCE_TYPES = ('company', 'government', 'research_industry_group', 'news', 'other')
 GOV_LEVELS = ('national', 'territory', 'local')
 PENSION_RULES = ('law_coverage', 'gov_appoints_board', 'both', 'partial')   # partial = not government-linked
-SAMPLE_STATUS = ('main', 'pilot_only')
+# check (user, 2026-12-11): a coded row moved to the census check list (no dated paid 5G offer found); kept in every file,
+# outside the main sample, like pilot_only.
+SAMPLE_STATUS = ('main', 'pilot_only', 'check')
 # Network model (Prof. Shen, 2026-12-09). own_network: runs its own radio network. wholesale: a network that sells 5G capacity
 # to retail operators (DNB, UNN, beCloud, Next-Gen Infraco, Comsol, NBN Co), its own row. retail_on_wholesale: sells 5G to
 # paying customers on a wholesale network; wholesale_network names it ('not_applicable' for every other row). A

@@ -127,7 +127,7 @@ OPERATORS = [
          gov=[], gov_dropped=[],
          gov_note="shareholder register not read; no state holder seen. Partner in 5G Sul: Ligga Telecom (formerly Copel Telecom); not checked (follow-up)"),
 
-    dict(region='Latin America & Caribbean', country='Brazil', operator_name='Veloso NET',
+    dict(region='Latin America & Caribbean', country='Brazil', operator_name='Veloso NET', sample_status_note='regional licence',
          name_note='Veloso.NET (Amazonas regional ISP, small provider; SCM licence)',
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note=("census row: own_network. Mobile Time (27 Nov 2023): runs 5G NSA and 4G on secondary 700 MHz and 2.6 GHz spectrum with 'dois cores e todos os outros "
@@ -189,7 +189,7 @@ OPERATORS = [
          gov_note="owners per Latham & Watkins (2021): Partners Group 75% for its clients, Spada's Cometa 25%; no state holder found (dated, 2021; follow-up)"),
 
     dict(region='Western Europe', country='Italy', operator_name='OpNet',
-         sample_status_note='fixed-wireless only; business and network sold to WindTre (agreement Feb 2024)',
+         sample_status_note='fixed-wireless only; network transferred to WindTre, Aug 2024',
          name_note='OpNet S.p.A. (formerly Linkem); 5G standalone FWA, wholesale',
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note=("census row: own_network, for the 2021 launch. CorCom (5 Feb 2024): WindTre buys 100% of a NewCo holding all OpNet's telecom activities; "
