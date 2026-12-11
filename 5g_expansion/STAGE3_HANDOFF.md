@@ -128,6 +128,9 @@ coder questions for census03-06 are to be re-listed by the FU[2]-style retrofit.
 1. U Mobile (Malaysia): Sultan Ibrahim Iskandar (King of Malaysia) holds 22.30% personally. Not coded: a personal stake is not
    one of the holder types. Should a reigning monarch's personal holding count as a government stake?
    (U Mobile's 5G RAN rows were checked 2026-12-11: Huawei and ZTE for U Mobile's own network, not DNB's Ericsson network.)
+2. Andorra Telecom is the sole licensed mobile operator by law (Law 33/2014 art. 1.3.a), but no source states a share. Coded
+   ND with subs (134,878). Should a legal monopoly be coded 100% (regulator/statute basis)? Same for Monaco Telecom ('only
+   MNO', ITU, a third-party statement).
 
 ## Follow-up pass (after all coding)
 Temasek chain on Airtel Africa opcos (needs Airtel Africa's major-shareholder note); LIC in Bharti Airtel; Samoa NPF;
@@ -318,7 +321,7 @@ Check: 331 operators, 315 stakes, 578 RAN rows, 55 switches.
   Viva's 20% board seat; Viva RAN/core.
 
 ## Round 8 reports (census21-22, Sonnet; 2026-12-11)
-Check: 343 operators, 321 stakes, 595 RAN rows, 55 switches.
+Check: 341 operators, 320 stakes, 591 RAN rows, 55 switches.
 - **census21** (Tele2 KZ, UCOM, Cellfie, MagtiCom, Silknet): verify 25 / 6 unverifiable / 0 wrong. Shares: Cellfie 23%,
   MagtiCom 41%, Silknet 36% (ComCom AR 2025, Q4 2025); Tele2 KZ ND (Kcell's AR gives 25.3%: another operator's table);
   UCOM ND, subs 752,890. Launches: Cellfie 2023, MagtiCom 2024, Silknet 2023, UCOM 2024 (1 Nov 2024; SA upgrade in note).
@@ -342,3 +345,28 @@ Check: 343 operators, 321 stakes, 595 RAN rows, 55 switches.
   T-2 keeps own_network (national roaming on A1 since Jun 2024 noted; Telemach takeover not completed).
   Follow-ups: AEK primary report; MKT core/contract; mts core, contract dates, dated shareholding; T-2 owners and core;
   Telemach SI RAN; TS 5G RAN share wording.
+
+## Round 9 reports (census23-24, Sonnet; 2026-12-11)
+Check: 351 operators, 328 stakes, 603 RAN rows, 55 switches.
+- **census23** (One Albania, Vodafone AL, Cytamobile-Vodafone, Cablenet, Andorra Telecom): verify 29 / 2 / 1 wrong (a search
+  answer's Ericsson-core claim for Cyta not supported by its page: not coded). Shares (regulator): One 50.2%, Vodafone AL 49.8%
+  (AKEP 2025), Cyta 52.1%, Cablenet 10.6% (OCECPR Q4 2025); Andorra ND + subs. Launches: One 2024, Vodafone AL 2024, Cyta 2021,
+  Cablenet 2025 (5G on Cyta's shared RAN in its own spectrum from mid-2025; FAS 'inaugural rollout of 5G services'; census
+  said Jan 2026 plan launch), Andorra 2021. Core: One Ericsson; others ND. Gov: One Corvinus 37.9% via 4iG; Vodafone AL e&
+  17.005026% via Vodafone; Cablenet Tunisie Telecom chain via GO plc (batch2); Andorra Govern 100% (Law 33/2014); Cyta
+  Republic of Cyprus pct ND. Cablenet own_network kept (own spectrum on a shared RAN, APT precedent).
+  Coordinator fixes: Cyta gov via_parent -> direct (Cytamobile-Vodafone is Cyta's own business; TCC Tonga precedent for a
+  statutory body without shares); Cyta 4G Huawei 'all' -> not_disclosed (the only source is an unnamed manager in BIRN).
+  Follow-ups: Cablenet exact 2025 start; Cyta RAN/core primary source and subs; Vodafone AL 5G RAN/core; One 5G contract
+  before Nov 2024 and 4iG chain percentages; Andorra core, BOPA law text.
+- **census24** (Monaco Telecom, TIM San Marino, Nova, Sýn, Faroese Telecom): verify 28 / 9 / 0. Shares: Nova 31.4%, Sýn
+  25.1% (Fjarskiptastofa end-2025, as census02 Síminn), Faroese Telecom 76.83% (Fjarskiftishagtøl 2024); Monaco, San
+  Marino ND. Launches: Monaco 2019, Nova 2020, Faroese 2024; San Marino ND (2018 'open laboratory' / 'commercial tests'),
+  Sýn ND (Sep 2020 first transmitter only). Cores: Monaco Huawei ('all elements of the 5G network'), Faroese Ericsson (NSA
+  Cloud Core). Gov: Nova LSR 9.5% (law_coverage, census02); Faroese Government of the Faroe Islands 100%, level territory;
+  Monaco's state co-owner uncoded (45% only on Wikipedia; batch2 Epic precedent).
+  Follow-ups: Nova's other >=5% funds (Birta 13%, Stapi 8.6%, Lífsverk 6%, Festa 5.8%, Verzlunarmanna 5.1%) against the
+  pension rule's board test (census02 Brú precedent; Landsbréf-Úrvalsbréf 5% is a bank-subsidiary investment fund, not a
+  state holding, left uncoded); Monaco government % from a primary source; San Marino paid launch, owner (49% state stake
+  only on an aggregator), share; Sýn paid launch, RAN, LSR stake; Nova core and 4G RAN; Faroese Ericsson-replaced-Huawei
+  source; Monaco 5G core named separately.
