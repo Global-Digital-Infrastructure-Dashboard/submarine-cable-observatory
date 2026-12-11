@@ -8,7 +8,7 @@ Not cited at all: Wikipedia, personal LinkedIn profiles, eSIM/aggregator sites.
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-23'
-RETROFIT_AT = '2026-12-11'   # shares A: third_party share replaced
+RETROFIT_AT = '2026-12-11'   # shares A: third_party share replaced; banned-source sweep A (MCI launch ND)
 register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
                   'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 
@@ -99,8 +99,9 @@ OPERATORS = [
     dict(region='Middle East', country='Iran', operator_name='MCI',
          name_note='Mobile Telecommunication Company of Iran (Hamrah-e Aval)',
          share=V(54.0, IR_SHARE, IR_NOTE, 2025),
-         launch=V(2021, 'https://portal.powertec.com.au/industry-resources/companies/mci-hamrahe-aval',
-                  '1 Mar 2021 on 3.5 GHz per an industry directory (weak source); MCI had announced 5G by 20 Mar 2021 (Developing Telecoms)'),
+         launch=ND("no operator, regulator or trade-press page found that reports MCI's 5G going live for customers; the only dated item read is "
+                   "Developing Telecoms (5 Jan 2021), which says MCI 'plans to have 5G in operation by the 20th of March 2021' (a target). "
+                   "A launch of 1 Mar 2021 appears only in an industry directory (PowerTec), which is not cited"),
          ran5=[], ran5_note='no 5G RAN vendor named outside personal LinkedIn profiles',
          ran4=[], ran4_note=("Ericsson's 2008 Phase V expansion contract (reported 2012) predates LTE and names no generation; "
                              "Huawei/Nokia/ZTE/Siemens appear only in a personal LinkedIn profile"),

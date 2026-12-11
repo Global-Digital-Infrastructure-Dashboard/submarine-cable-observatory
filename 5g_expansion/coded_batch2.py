@@ -19,7 +19,7 @@ register(
         'government': ['digital-strategy.ec.europa.eu', 'btk.gov.tr', 'mca.org.mt', 'nca.gov.so', 'sdc.com.jo', 'trc.gov.jo'],
         'news': ['totaltele.com', 'computerweekly.com', 'devdiscourse.com', 'telecomlead.com', 'timesofmalta.com', 'pipelinepub.com',
                  'connectingafrica.com', 'sdxcentral.com', 'zawya.com', 'jamaicaobserver.com'],
-        'other': ['somalilandbiz.com', 'rizzofarrugia.com'],
+        'other': ['rizzofarrugia.com'],
     },
     overrides={
         # Nokia's own presentation, hosted by ITU
@@ -177,8 +177,7 @@ OPERATORS = [
          share=ND('no operator shares published by the NCA'),
          launch=V(2024, 'https://www.datacenterdynamics.com/en/news/somtel-launches-first-5g-network-in-somalia/', 'launched in the first week of Jan 2024 (DCD, 4 Jan 2024)'),
          ran5=[], ran5_note='no 5G RAN vendor named; a 2026 blog claim of Huawei equipment is not a citable source',
-         ran4=[R('Nokia', 'not_disclosed', 'https://www.somalilandbiz.com/sector-guides/telecoms-2/',
-                 "supplier named as Alcatel-Lucent (now part of Nokia): 'In 2014, Somtel contracted equipment vendor Alcatel-Lucent to deploy a 4G LTE network across Somaliland'")],
+         ran4=[], ran4_note="2014 Alcatel-Lucent (now Nokia) LTE contract appeared only on a Somaliland business directory (somalilandbiz.com, banned source kind); allAfrica/Capital FM reports of it refused our fetch (403), so the row is dropped (2026-12-11)",
          gov=[], gov_note='owned by Dahabshiil Group (about 95%; the rest public shares); no state holder found', gov_dropped=[],
          core=ND(), first_contract=ND(), vendor_operates=ND()),
     # ------------------------------------------------------------------ Jamaica

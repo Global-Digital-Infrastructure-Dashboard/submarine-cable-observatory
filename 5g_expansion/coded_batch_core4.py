@@ -11,6 +11,7 @@ the note states the basis and date. Every share category and checked figure: 5g_
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
+RETROFIT_AT = '2026-12-11'   # banned-source citations replaced (bannedB)
 
 register(domains={
     'company': ['elisa.com', 'elisa.fi', 'dna.fi', 'telenor.com', 'teliacompany.com', 'telia.fi', 'proximus.com',
@@ -18,7 +19,7 @@ register(domains={
                 'drei.at', 'ckh.com.hk', 'sttinfo.fi'],
     'government': ['traficom.fi', 'bipt.be', 'rtr.at'],
     'news': ['mobileeurope.co.uk', 'vindobona.org', 'convergedigest.com', 'telecomlead.com', 'sdxcentral.com'],
-    'other': ['stocksummer.com', 'financialfilings.com'],
+    'other': ['financialfilings.com'],
 }, overrides={
     # Telia's own presentation hosted on the regulator's site
     'https://www.traficom.fi/files/media/file/Tomi%20Sarajisto_Traficom%20Event%205G%20and%20Sustainability_shared.pdf': 'company',
@@ -81,12 +82,12 @@ OPERATORS = [
                  'Ericsson 5G Radio System products introduced into the network from 2021 (29 Sep 2020)')],
          ran4=[R('Nokia', 'not_disclosed', 'https://www.lightreading.com/2g-3g-4g/elisa-upgrades-to-lte-with-nsn',
                  'supplier named as Nokia Siemens Networks: first LTE phase and Single RAN modernisation of GSM/3G (15 Dec 2010)')],
-         gov=[G('Finland', 'Solidium Oy', 'state_holding_company', 10.04, 'Elisa Oyj', 'direct', '2026-08-14', 'https://app.stocksummer.com/stocks/detail/EIA.F',
-                "major-shareholder listing; Solidium described as the Finnish state investment company. S&P (24 Mar 2026) puts the Finnish "
-                "government at 10.5%",
+         gov=[G('Finland', 'Solidium Oy', 'state_holding_company', 10.04, 'Elisa Oyj', 'direct', '2025-12-31', 'https://static.elisa.com/v2/image/2tqybbhjs47b/4X1mA7vtwlpAw693BjgPdy/Elisa_AnnualReport_2025.pdf',
+                "Elisa Annual Report 2025, 'Largest shareholders at 31 December 2025': 1 Solidium Oy 16,802,800 shares, 10.04% (of 167,335,073 issued, incl. treasury); "
+                "Solidium is wholly owned by the Finnish State (reference list). S&P (24 Mar 2026) puts the Finnish government at 10.5%. Replaces a stock-aggregator citation (2026-12-11)",
                 link_url='https://static.elisa.com/v2/image/2tqybbhjs47b/2yRSJFxrClU1u5UYgaNoPL/RatingsDirect_TearSheet_ElisaOyj_3543894_Apr-10-2026.pdf')],
          gov_dropped=[], gov_note=('Ilmarinen (3.134%) does not meet the pension rule (2026-11-26): a mutual pension insurer owned by its policyholders '
-                                   'and insured, whose board is elected by its supervisory board, not appointed by government (ilmarinen.fi)'),
+                                   'and insured, whose board is elected by its supervisory board, not appointed by government (ilmarinen.fi). The State Pension Fund holds 0.69% (31 Dec 2025, below 5%, not coded)'),
          core=V('Ericsson', 'https://www.ericsson.com/en/press-releases/2020/9/elisa-finland-adds-5g-ran-to-ericsson-5g-core-partnership',
                 'Ericsson Cloud Packet Core live in the 5G network; dual-mode 5G Core being deployed for SA (29 Sep 2020)'),
          first_contract=ND('Nokia and Ericsson 5G RAN agreements announced 29-30 Sep 2020, after the 2018 launch; first 5G contract date not found'),

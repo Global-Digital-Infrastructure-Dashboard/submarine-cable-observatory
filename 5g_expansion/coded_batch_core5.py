@@ -11,6 +11,7 @@ category and computed or re-dated figure was checked against the primary page at
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
+RETROFIT_AT = '2026-12-11'   # banned-source citations replaced (bannedB)
 
 register(domains={
     'company': ['swisscom.ch', 'sunrise.ch', 'salt.ch', 'huawei.com', 'eir.ie', 'three.ie', 'vodafone.ie', 'vodafone.pt', 'nos.pt',
@@ -18,8 +19,8 @@ register(domains={
     'government': ['comcom.admin.ch', 'bakom.admin.ch', 'comreg.ie', 'anacom.pt', 'digital-strategy.ec.europa.eu'],
     'research_industry_group': ['analysysmason.com'],
     'news': ['rte.ie', 'irishtimes.com', 'swissinfo.ch', 'fiercewireless.com', 'techtimes.com', 'mobileeurope.co.uk', 'computerweekly.com',
-             'lightreading.com'],
-    'other': ['lukekehoe.com', 'cenerva.com'],
+             'lightreading.com', 'siliconrepublic.com', 'eco.sapo.pt', 'telecompaper.com'],
+    'other': [],
 })
 
 VODAFONE_AR = 'https://reports.investors.vodafone.com/view/500231330/239/'
@@ -121,10 +122,11 @@ OPERATORS = [
          share=V(24.9, COMREG, COMREG_NOTE, 2026),
          launch=V(2019, 'https://www.irishtimes.com/business/technology/eir-very-happy-with-huawei-as-supplier-for-5g-network-1.4153946',
                   "Irish Times (28 Jan 2020): 'Eir's 5G network, launched last year' (verified); the discovery list has no date"),
-         ran5=[R('Huawei', 'all', 'http://www.lukekehoe.com/a-breath-of-fresh-eir.html',
-                 "analyst blog (Oct 2019): 'the enlistment of Huawei to become the sole RAN vendor across 2G, 3G, 4G and 5G' (verified); "
-                 "RTÉ (12 Nov 2018) and the Irish Times (Jan 2020) confirm Huawei radio access equipment without sole-supplier wording")],
-         ran4=[R('Huawei', 'all', 'http://www.lukekehoe.com/a-breath-of-fresh-eir.html', 'same source: sole RAN vendor across 2G-5G, single-RAN rebuild (verified)')],
+         ran5=[R('Huawei', 'not_disclosed', 'https://www.siliconrepublic.com/comms/huawei-eir',
+                 "Silicon Republic (11 Feb 2019): eir 'will continue to use Huawei radio access equipment in the roll-out of its 4G and 5G networks'; "
+                 "no sole-supplier wording, so share not_disclosed (RTÉ, 12 Nov 2018: 'Radio access network equipment will be supplied by Huawei'). "
+                 "Replaces a blog citation that said sole vendor (2026-12-11)")],
+         ran4=[R('Huawei', 'not_disclosed', 'https://www.siliconrepublic.com/comms/huawei-eir', 'same source: Huawei radio access equipment for the 4G roll-out; no share wording')],
          gov=[], gov_dropped=[],
          gov_note=("private: NJJ Holding SAS (Xavier Niel) via Carraun/Wexford; 49.99% non-controlling interests in eircom Holdings (Ireland) "
                    "have unidentified holders, so no state holder can be ruled out"),
@@ -135,9 +137,7 @@ OPERATORS = [
                           "EUR 150m mobile upgrade announced: 'Radio access network equipment will be supplied by Huawei, while Ericsson will "
                           "continue as strategic partner for the core network' (verified); announcement date, signing date not stated"),
          vendor_operates=ND(),
-         switches=[S('RAN', '4G', 'Ericsson', 'Huawei', '2018-11-12', 'not_confirmed', 'http://www.lukekehoe.com/a-breath-of-fresh-eir.html',
-                     "single-RAN programme 'ripping out legacy kit from vendors such as Ericsson' (Oct 2019, verified); Huawei RAN announced "
-                     "12 Nov 2018 (RTÉ); completion not stated")]),
+         switches=[]),   # the Ericsson->Huawei 4G RAN switch rested on a blog only (removed 2026-12-11); RTE and Silicon Republic do not state a replacement
     dict(region='Western Europe', country='Ireland', operator_name='Three Ireland', core_operator_id='IE-three-ireland-hutchison-limited',
          name_note='core panel name Three Ireland (Hutchison) Limited',
          share=V(27.6, COMREG, COMREG_NOTE, 2026),
@@ -145,9 +145,9 @@ OPERATORS = [
                   'GSMA: Three Ireland switched on 5G in September 2020. UNVERIFIED (403); not stated in the discovery list'),
          ran5=[R('Ericsson', 'not_disclosed', 'https://www.fiercewireless.com/operators/three-ireland-first-to-join-ericsson-s-startup-5g-program',
                  'May 2021: Three Ireland chose Ericsson rather than Huawei for 5G; GSMA says Ericsson rebuilt over 1,000 RAN deployments; no share wording')],
-         ran4=[R('Samsung', 'not_disclosed', 'http://www.lukekehoe.com/mapping-ireland-and-europes-path-to-5g.html',
-                 "analyst blog (Feb 2019): 'Samsung for 4G'; it also reports a plan to replace Samsung 4G kit with Huawei, which no "
-                 "later source confirms, so no switch is coded. Not checked against the page")],
+         ran4=[R('Samsung', 'not_disclosed', 'https://www.telecompaper.com/news/3-ireland-selects-samsung-for-lte-network-roll-out--936555',
+                 "Telecompaper (10 Apr 2013): '3 Ireland has selected Samsung as its sole provider of LTE Radio Access Network (RAN) and LTE core infrastructure equipment' "
+                 "(2013 contract, before the 2014 O2 Ireland merger; not shown to cover today's 4G network, so not_disclosed, FLOW Cayman precedent; coordinator 2026-12-11). Replaces a blog citation (2026-12-11)")],
          ran4_note='Nokia 2100 MHz macro equipment appears only in 2016 ComReg licence records',
          gov=[], gov_dropped=[], gov_note='100% CK Hutchison (Li Ka-shing Unity Trust 26.26%); no state holder',
          core=V('Ericsson', 'https://www.ericsson.com/en/press-releases/3/2023/three-ireland-launches-next-evolution-5g-network-capability-for-businesses',
@@ -209,11 +209,11 @@ OPERATORS = [
          share=V(3.3, NOS_DECK, PT_NOTE + '. The 3.3% is labelled Digi in the deck; a press summary of the same ANACOM report gives it as DIGI and NOWO together', 2025),
          launch=V(2024, 'https://www.bvb.ro/infocont/infocont26/DIGI_20260430222641_Digi-Communications-N-V---2025-Annual-Report.pdf',
                   'own 2G/4G/5G network, commercial service from 4 Nov 2024 (Digi annual reports)'),
-         ran5=[R('Nokia', 'not_disclosed', 'https://cenerva.com/5G-news/digi-on-track-for-early-2024-launch-partnering-nokia-ericsson-zte-says-report/',
-                 "pre-launch report: 'dual Scandinavian mobile network suppliers Nokia and Ericsson', no split; ZTE for fixed equipment only"),
-               R('Ericsson', 'not_disclosed', 'https://cenerva.com/5G-news/digi-on-track-for-early-2024-launch-partnering-nokia-ericsson-zte-says-report/',
-                 'same report')],
-         ran4=[], ran4_note="the same pre-launch report does not split Nokia and Ericsson by generation; Digi's filings list both only as group suppliers",
+         ran5=[R('Nokia', 'not_disclosed', 'https://eco.sapo.pt/2024/08/14/digi-com-fidelizacoes-de-dois-anos-essa-nao-e-a-nossa-intencao/',
+                 "ECO (14 Aug 2024), CEO Serghei Bulgac on Digi's 5G suppliers in Portugal: 'a empresa e cliente da Ericsson e da Nokia' (company is a customer of Ericsson and Nokia); no split. Replaces an aggregator citation (2026-12-11)"),
+               R('Ericsson', 'not_disclosed', 'https://eco.sapo.pt/2024/08/14/digi-com-fidelizacoes-de-dois-anos-essa-nao-e-a-nossa-intencao/',
+                 'same article')],
+         ran4=[], ran4_note="the ECO interview does not split Nokia and Ericsson by generation; Digi's filings list both only as group suppliers",
          gov=[], gov_dropped=[], gov_note='Digi Communications N.V. (private control); no state holder',
          core=ND(), first_contract=ND(), vendor_operates=ND()),
 ]

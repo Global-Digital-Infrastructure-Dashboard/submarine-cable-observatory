@@ -62,6 +62,15 @@ follow-ups. Then stop and report; Excel workbook after.
   Follow-ups: Telkomsel AR 2024 (stated ~50.3%), Bezeq/Partner reports (403), Komdigi/VNTA/TTJA tables, PSRC PDFs,
   CONATEL charts, TNM AR, ARE observatory.
 
+- **Step 4 done.** No banned-kind URL is cited any more (grep over coded_*.py and subscriber_counts.py: 0).
+  Replacements: Uruguay shares/subs -> URSEC Informe de Mercado Dec 2025 (chart 5.24, computed within one table, values
+  unchanged); Movistar UY launch -> Búsqueda (Aug 2023); Bite LV launch -> Bite's 2023 results release (kursors.lv);
+  Algar launch -> Olhar Digital (15 Dec 2021); Elisa Solidium 10.04% -> Elisa AR 2025; eir RAN -> Silicon Republic
+  (Huawei 4G/5G all -> not_disclosed; Ericsson->Huawei switch removed, blog-only); Three IE 4G -> Telecompaper 2013
+  (Samsung 'sole', coded not_disclosed by coordinator: pre-merger contract); DIGI PT -> ECO (Ericsson, Nokia ND);
+  Yettel BG launch -> RCR Wireless (2021). ND/dropped: Iran MCI launch (no allowed source), Somtel 4G RAN row.
+  Selectra (Eolo spectrum) removed in step 2. Still open: cms.law law-firm guide question (step 2).
+
 ## State (before the follow-up pass)
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.

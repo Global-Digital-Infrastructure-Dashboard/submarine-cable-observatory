@@ -12,7 +12,7 @@ from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
 RETROFIT_AT = '2026-12-11'   # shares A: third_party share replaced
-register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz', 'rcrwireless.com'],
                   'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 
 S_AND_P_ELISA = 'https://static.elisa.com/v2/image/2tqybbhjs47b/2yRSJFxrClU1u5UYgaNoPL/RatingsDirect_TearSheet_ElisaOyj_3543894_Apr-10-2026.pdf'
@@ -24,7 +24,7 @@ register(domains={
     'government': ['crc.bg', 'eett.gr', 'rrt.lt', 'curia.europa.eu'],
     'research_industry_group': ['robert-schuman.eu', 'strandconsult.dk'],
     'news': ['broadbandtvnews.com', 'krib.bg', 'mobileeurope.co.uk', 'news.err.ee', 'madeinvilnius.lt', 'insidetelecom.com'],
-    'other': ['brand.com'],
+    'other': [],
 }, overrides={
     # e& PPF Telecom Group's own annual accounts on a CDN
     'https://www.datocms-assets.com/56100/1771365178-fr39_20260217_eand_ppf_telecom_group_fy2025_annual_accounts_public.pdf': 'company',
@@ -138,12 +138,12 @@ OPERATORS = [
     dict(region='Central Asia & Eastern Europe', country='Bulgaria', operator_name='Yettel Bulgaria', core_operator_id='BG-yettel-bulgaria',
          name_note='formerly Telenor Bulgaria',
          share=V(31.0, CRC25, CRC_NOTE, 2025),
-         launch=V(2021, 'https://brand.com/brand-wiki/yettel-bulgaria',
-                  "nationwide 5G from 10 Jun 2021 (weak source: brand wiki); discovery gives 2021-06-10; the migration search gives June 2021"),
+         launch=V(2021, 'https://www.rcrwireless.com/20210610/5g/telenor-bulgaria-launches-5g-network-in-more-than-60-locations',
+                  "RCR Wireless (10 Jun 2021): 'On Thursday, Telenor Bulgaria officially launched its 5G network in more than 60 locations across the country' (10 Jun 2021, as Telenor Bulgaria); discovery gives 2021-06-10. Replaces a brand-directory citation (2026-12-11)"),
          ran5=[R('Huawei', 'not_disclosed', 'https://china-index.io/indicator/question57',
                  "China Index (Bulgaria entry, verified 2026-11-24): Yettel 'has built its 5G networks with Huawei technolog[y]', citing "
                  "Bloomberg TV Bulgaria. " + BLOOMBERG_BG + "; 'entirely' would map to all, but that source is not in the cached evidence")],
-         ran4=[], ran4_note="Huawei rebuilt Telenor Bulgaria's 2G/3G network 'to support later LTE development' (brand wiki only); not coded",
+         ran4=[], ran4_note="Huawei rebuilt Telenor Bulgaria's 2G/3G network 'to support later LTE development' (a brand-directory page, since dropped); not coded",
          gov=[G('United Arab Emirates', 'Emirates Telecommunications Group Company PJSC (e&)', 'state_owned_company', 50.0,
                 'e& PPF Telecom Group B.V.', 'via_parent', '2025-12-31', EPPF,
                 "50% plus one share since 24 Oct 2024; the accounts name the UAE Federal Government as ultimate controlling party; "

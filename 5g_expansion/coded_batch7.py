@@ -25,7 +25,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-11-26'
-RETROFIT_AT = '2026-12-08'   # UAE shares: no share from two separate company reports (Prof. Shen)
+RETROFIT_AT = '2026-12-11'   # banned-source sweep A (Algar launch source); 2026-12-08: UAE shares: no share from two separate company reports (Prof. Shen)
 
 ALGAR_AR = 'https://tic-cms-prod-br.s3.amazonaws.com/originals/report-algar-2022.pdf'
 DU_AR = 'https://feeds.dfm.ae/documents/2026/Mar/19/9569a4e2-7b46-4b32-86c1-d71e637ed2b6/Du%20Integrated%20Annual.pdf'
@@ -35,8 +35,8 @@ register(
         'government': ['anatel.gov.br', 'gov.br', 'uneca.org', 'digital-strategy.ec.europa.eu'],
         'company': ['sec.gov', 'telefonica.com', 'gruppotim.it', 'emarketstorage.it', 'cwc.com', 'digicelgroup.com', 'du.ae',
                     'eand.com', 'cision.com'],
-        'news': ['lightreading.com', 'rcrwireless.com', 'mobileeurope.co.uk', 'khaleejtimes.com', 'cbc.bb', 'developingtelecoms.com'],
-        'research_industry_group': ['ookla.com', 'comsoc.org', 'mtn-c.com', 'aiddata.org', 'samenacouncil.org', 'telegeography.com'],
+        'news': ['lightreading.com', 'rcrwireless.com', 'mobileeurope.co.uk', 'khaleejtimes.com', 'cbc.bb', 'developingtelecoms.com', 'olhardigital.com.br'],
+        'research_industry_group': ['ookla.com', 'mtn-c.com', 'aiddata.org', 'samenacouncil.org', 'telegeography.com'],
     },
     overrides={
         # company reports hosted on a storage bucket and on the Dubai Financial Market's feed
@@ -174,10 +174,11 @@ OPERATORS = [
          vendor_operates=ND("Nokia's 2024 deal includes deployment, optimisation and technical support, not network operation")),
     dict(region='Latin America & Caribbean', country='Brazil', operator_name='Algar', name_note='Algar Telecom S.A. (formerly CTBC)',
          share=V(1.94, ANATEL_ZIP, BR_NOTE + "; Anatel's 2021 report gave Algar 1.2%", 2026),
-         launch=V(2021, 'https://techblog.comsoc.org/2021/12/page/3/',
-                  "IEEE ComSoc blog (16 Dec 2021): 'a commercial Non Standalone (NSA) 5G service using its newly acquired 2.3GHz spectrum. "
-                  "The 5G network went live on 15 December' (verified); Algar's 2022 report: 'first operator to launch 5G in Brazil, in 2021'"),
-         ran5=[], ran5_note=("no 5G RAN vendor named: Nokia supported a 5G demonstration in Uberaba two weeks before launch (ComSoc), and a "
+         launch=V(2021, 'https://olhardigital.com.br/2021/12/15/pro/algar-telecom-ativa-primeira-rede-5g/',
+                  "Olhar Digital (15 Dec 2021): Algar 'é oficialmente a primeira operadora móvel do país a ativar o 5G na faixa de 2,3 GHz' from Wednesday 15 Dec "
+                  "(Uberlândia, Uberaba, Franca); 'quem é cliente da Algar e tiver um aparelho compatível, poderá experimentar' 5G (verified); "
+                  "Algar's 2022 report: 'first operator to launch 5G in Brazil, in 2021'"),
+         ran5=[], ran5_note=("no 5G RAN vendor named: Nokia supported a 5G demonstration in Uberaba two weeks before launch (reported by an IEEE ComSoc blog, not cited), and a "
                              "2025 Telecoms.com interview on a Huawei 5G partnership could not be fetched (403)"),
          ran4=[], ran4_note="Huawei has supplied Algar's wireless network since its 2004 GSM rollout (Telecoms.com, 403, unverified); no LTE vendor named",
          gov=[G('Singapore', 'GIC (via Archy LLC)', 'sovereign_wealth_fund', 25.30, 'Algar Telecom S.A.', 'direct', '2022', ALGAR_AR,
@@ -187,7 +188,7 @@ OPERATORS = [
                 "percentage of Archy LLC is not stated")],
          gov_note="Algar S.A. (67.74%) is the Garcia family holding; no Brazilian state holder",
          gov_dropped=[],
-         core=ND("ComSoc: the NSA launch involved investment in the 'network core and service platforms'; vendor not named"),
+         core=ND("IEEE ComSoc blog (not cited): the NSA launch involved investment in the 'network core and service platforms'; vendor not named"),
          first_contract=ND('the Nokia demonstration (late Nov 2021) is not described as a contract'),
          vendor_operates=ND("AudioCodes' managed Microsoft Teams service is a business-voice service, not network operation")),
     # ------------------------------------------------------------------ Suriname

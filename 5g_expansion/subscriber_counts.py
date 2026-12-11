@@ -11,8 +11,7 @@ and the PTA PDF could not be fetched, so they are unverified.
 """
 from schema import V
 
-TELCOBRIEF_UY = 'https://www.telcobrief.com/en/market-data/uruguay'
-TADVISER_TJ = 'https://tadviser.com/index.php/Article:Communications_(Tajik_market)'
+URSEC_UY = 'https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-07/informe_telecom_14_7_2_0.pdf'
 INDOTEL = 'https://indotel.gob.do/wp-content/uploads/2025/03/Data-Cruda-Trimetre-3-2024.xlsx'
 WB_ET = 'https://openknowledge.worldbank.org/server/api/core/bitstreams/cd3c5bfa-7199-4574-8ea2-02e1e8201db3/content'
 INCM = 'https://www.incm.gov.mz/wp-content/uploads/2026/10/Relatorio-de-Regulacao-2024-Versao-ENG.pdf'
@@ -22,8 +21,7 @@ E_AND_Q4 = 'https://www.eand.com/content/dam/eand/assets/docs/earning-release/20
 DU_AR = 'https://feeds.dfm.ae/documents/2026/Mar/19/9569a4e2-7b46-4b32-86c1-d71e637ed2b6/Du%20Integrated%20Annual.pdf'
 BNETZA = 'https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Marktdaten/Mobilfunkteilnehmer/start.html'
 
-UY = 'URSEC subscription counts via TelcoBrief, Dec 2025 (market total 4,932,915)'
-TJ = 'rounded in the source; 2024 counts for six operators via TAdviser (market total 7.856m)'
+UY = 'URSEC Informe de Mercado de Telecomunicaciones a Diciembre de 2025 (corrected 13/07/2026), chart 5.24, mobile telephony subscriptions (market total 4,932,915)'
 DR = 'INDOTEL raw data, mobile lines at Sep 2024, residential + non-residential, prepaid + postpaid (market total 10,708,716)'
 MZ = 'INCM Communications Regulation Report 2024 p.41, active mobile voice subscribers (market total 17,119,897)'
 BR = ('Anatel open data, mobile accesses at Sep 2026 by economic group, all product types incl. M2M '
@@ -34,8 +32,8 @@ UAE = ("operator's own report; TDRA publishes no operator split, so no share is 
        "(rule 2026-12-08)")
 
 SUBS = {
-    'Uruguay|Movistar': V(1_344_705, TELCOBRIEF_UY, UY, '2025-12'),
-    'Uruguay|Claro': V(1_139_384, TELCOBRIEF_UY, UY, '2025-12'),
+    'Uruguay|Movistar': V(1_344_705, URSEC_UY, UY, '2025-12'),
+    'Uruguay|Claro': V(1_139_384, URSEC_UY, UY, '2025-12'),
     'Dominican Republic|Claro': V(6_708_433, INDOTEL, DR, '2024-09'),
     'Dominican Republic|Altice': V(3_602_836, INDOTEL, DR, '2024-09'),
     'Ethiopia|Ethio telecom': V(80_500_000, WB_ET, '80.5m SIM subscriptions (World Bank Ethiopia Telecom Market Assessment, '

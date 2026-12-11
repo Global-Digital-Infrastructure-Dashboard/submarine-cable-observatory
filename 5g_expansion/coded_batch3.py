@@ -17,6 +17,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-23'
+RETROFIT_AT = '2026-12-11'   # banned-source sweep A (Bite launch source)
 
 register(
     domains={
@@ -29,8 +30,7 @@ register(
         'news': ['dawn.com', 'tribune.com.pk', 'techjuice.pk', 'pakistangulfeconomist.com', 'eng.lsm.lv', 'bnn-news.com',
                  'teleinfotoday.com', 'dev.ua', 'techtimes.com', 'itnewsafrica.com', 'themorning.lk', 'ft.lk',
                  'odessa-journal.com', 'open4business.com.ua', 'mobileeurope.co.uk', 'baltic-course.com',
-                 'profit.pakistantoday.com.pk'],
-        'other': ['sorainen.com'],
+                 'profit.pakistantoday.com.pk', 'kursors.lv'],
     },
     overrides={
         # company documents hosted elsewhere
@@ -174,8 +174,9 @@ OPERATORS = [
     dict(region='Central Asia & Eastern Europe', country='Latvia', operator_name='Bite',
          name_note='BITE Latvija SIA (Bitė Group)',
          share=V(23.4, LV_SHARE, LV_SHARE_NOTE, 2022),
-         launch=V(2023, 'https://www.sorainen.com/deals/bite-latvija-receives-green-light-to-use-frequencies-enabling-its-5g-services/',
-                  'regulator authorised 3.6 GHz sharing with Unistars on 9 Feb 2023, enabling 5G; an industry directory gives Feb 2023'),
+         launch=V(2023, 'https://kursors.lv/2024/07/24/bite-latvija-informe-par-darbibas-rezultatiem-2023-gada/',
+                  "Bite Latvija press release on 2023 results (Kursors, 24 Jul 2024): in 2023 the company 'strauji izvēršot 5G tehnoloģiju ... un uzsākot piedāvāt 5G mobilo internetu privātpersonām un biznesa klientiem' "
+                  "(started offering 5G mobile internet to private and business customers); exact month not stated. Regulator authorised 3.6 GHz sharing with Unistars on 9 Feb 2023"),
          ran5=[R('Ericsson', 'all', 'https://developingtelecoms.com/telecom-business/operator-news/13506-ericsson-takes-a-bite-of-baltics-5g-networks.html',
                  "2022-2028 deal: Ericsson 'will be the sole provider of nationwide RAN for Bite' (Latvia and Lithuania); verified")],
          ran4=[R('Huawei', 'not_disclosed', 'https://www.mobileeurope.co.uk/6026/', "Jun 2010: Huawei to deploy a nationwide 2G/3G/4G network (SingleRAN)"),

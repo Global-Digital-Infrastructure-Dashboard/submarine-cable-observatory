@@ -11,7 +11,7 @@ Notes
   at 700 (not the 2x15 requested) and 100 MHz at 3.6 GHz.
 - Malta: 3.6 GHz licence PDFs read for GO (3700-3800) and Epic (3500-3600); Melita's licence PDF is a scan (no text).
   Expiry dates are computed as commencement date + the stated 15-year term.
-- Italy: Eolo 26 GHz award read on selectra.net (consumer comparison site, borderline source type; flagged).
+- Italy: Eolo 26 GHz award read on selectra.net (consumer comparison site: banned kind, so ND; coordinator 2026-12-11).
 - Aland: Finland's Act on Electronic Communications Services s.244a applies nationally; that it applies in Aland is not
   stated by the source (assumed: telecom licensing is national there, Self-Government Act consent for licences only).
 """
@@ -21,7 +21,7 @@ from schema import V, ND, register
 CODED_AT = '2026-12-11'
 register(domains={
     'government': ['gouvernement.lu', 'mimit.gov.it', 'gcra.gg', 'traficom.fi', 'hankeikkuna.fi', 'mca.org.mt'],
-    'news': ['ilsole24ore.com', 'selectra.net', 'cyprusprofile.com'],
+    'news': ['ilsole24ore.com', 'cyprusprofile.com'],
     'research_industry_group': ['cms.law'],
 })
 
@@ -31,7 +31,6 @@ CMS_BE = 'https://cms.law/en/int/expert-guides/cms-expert-guide-to-5g-regulation
 CMS_MC = 'https://cms.law/en/int/expert-guides/cms-expert-guide-to-5g-regulation-and-law/monaco'
 MIMIT_GP = 'https://www.mimit.gov.it/it/comunicazioni/servizi-alle-imprese/tecnologia-5g/golden-power'
 SOLE = 'https://en.ilsole24ore.com/art/tlc-a-new-round-of-frequency-allocations-begins-with-a-particular-focus-on-fwa-operators-AJcQ7dx'
-SELECTRA = 'https://selectra.net/internet/attualita/mercato/frequenze-5g-26-ghz-eolo-iliad-novembre-2026'
 GCRA = 'https://www.gcra.gg/sites/default/files/case-document/5G%20Final%20Decision%20-%20JT%20Spectrum%20-%20non-confidential.pdf'
 TRAFICOM = 'https://www.traficom.fi/en/communications/radio-licences-and-frequencies/frequency-planning-and-use/frequencies-and-license'
 FI_MEMO = 'https://api.hankeikkuna.fi/asiakirjat/03da2c52-7fe6-4130-a8e3-db3c98595515/693c10b4-85d3-4019-a90f-83bd15aae2c2/MUISTIO_20251219081537.PDF'

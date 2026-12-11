@@ -12,8 +12,8 @@ from schema import G, ND, R, S, V, register
 
 
 CODED_AT = '2026-11-15'
-RETROFIT_AT = '2026-12-11'   # 2026-12-11 shares A (third_party shares replaced); 2026-12-08: GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026); earlier retrofit 2026-11-23
-register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz'],
+RETROFIT_AT = '2026-12-11'   # 2026-12-11 banned-source sweep A (Uruguay URSEC share/launch, TAdviser constant removed); 2026-12-11 shares A (third_party shares replaced); 2026-12-08: GEPF updated to 11.27% of Vodacom Group (Vodacom integrated report 2026); earlier retrofit 2026-11-23
+register(domains={'government': ['btk.gov.tr'], 'news': ['gadgety.co.il', 'selular.id', 'uzdaily.uz', 'busqueda.com.uy'],
                   'company': ['telkom.co.id', 'hkexnews.hk']})   # retrofit 2026-12-11 shares A
 NBIM = 'https://www.nbim.no/api/investments/v2/report/?assetType=eq&date=2025-12-31&fileType=xlsx'
 E_AND_AR = 'https://www.eand.com/content/dam/eand/assets/docs/annual-report/2025/eand-integrated-annualreporten.pdf'
@@ -33,15 +33,12 @@ IL_SHARE = 'https://investors.cellcom.co.il/wp-content/uploads/2026/06/Cellcom-I
 IL_SHARE_NOTE = ("Cellcom's own estimate of the market at 31 Dec 2025 (Cellcom 32, Partner 23, Pelephone 23, HOT 14), p.67; "
                  "verified against the PDF in the 2026-11-15 spot-check (HOT 14% confirmed visually by the researcher)")
 LU_ILR = 'https://www.ilr.lu/wp-content/uploads/ilr-stat-10062026-Rapport-telecom-2025.pdf'
-UY_SHARE = 'https://www.telcobrief.com/en/market-data/uruguay'
-UY_NOTE = ("Dec 2025 URSEC subscription counts via TelcoBrief: ANTEL 2,448,826; Movistar 1,344,705; Claro 1,139,384; "
+UY_SHARE = 'https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-07/informe_telecom_14_7_2_0.pdf'
+UY_NOTE = ("URSEC, Informe de Mercado de Telecomunicaciones a Diciembre de 2025 (corrected 13/07/2026), chart 5.24 (p.53) mobile telephony subscriptions by operator: ANTEL 2,448,826; Movistar 1,344,705; Claro 1,139,384; "
            "total 4,932,915. Other measures conflict: la diaria (citing URSEC) gives ANTEL 62 / Movistar 20 / Claro 18 "
            "for 'mobile services' (measure unstated); TeleSemana gives Claro 16.5% of subscriptions in Dec 2024.")
 UZ_SHARE = 'https://freedomhouse.org/country/uzbekistan/freedom-net/2024'
 UZ_NOTE = 'Freedom House citing Dec 2023 operator data (Ucell 25, Beeline 25, Uzbektelecom 23, Mobiuz 22)'
-TJ_SHARE = 'https://tadviser.com/index.php/Article:Communications_(Tajik_market)'
-TJ_NOTE = ('computed from 2024 subscriber counts for all six operators: Tcell 2.66m, Babilon-Mobile 1.88m, '
-           'MegaFon 1.80m, Zet-Mobile 1.00m, Tojiktelecom 0.275m, O Mobile 0.241m (total 7.856m); Tojiktelecom spelled Tajiktelecom in the source')
 ORANGE_XLSX = 'https://assets.orange.com/pm_12751_545_545865-jr7yvi3osw.xlsx'
 PROXIMUS_AR = 'https://www.proximus-cdn.com/dam/jcr:44041fd1-b790-497d-b397-cb03869fab27/proximus-integrated-annual-report-2026-v1.1_en.pdf'
 VODAFONE_AR = 'https://reports.investors.vodafone.com/view/500231330/239/'
@@ -254,7 +251,7 @@ OPERATORS = [
          core=ND(), first_contract=ND(), vendor_operates=ND()),
     # ------------------------------------------------------------------ Uruguay
     dict(region='Latin America & Caribbean', country='Uruguay', operator_name='ANTEL',
-         share=V(49.64, UY_SHARE, UY_NOTE, 2025),
+         share=V(49.64, UY_SHARE, 'computed 2,448,826 / 4,932,915 (counts and total from the same URSEC table; the chart prints 50%). ' + UY_NOTE, 2025),
          launch=V(2023, 'https://antel.com.uy/institucional/sala-de-prensa/eventos/antel-lanzo-la-tecnologia-5g-en-uruguay',
                   "national launch 28 Jun 2023. DISPUTED: Nokia (10 Apr 2019) describes ANTEL's 'first commercial 5G network' in Maldonado; coded ANTEL's own launch"),
          ran5=[R('Nokia', 'not_disclosed', 'https://www.nokia.com/newsroom/antel-and-nokia-make-the-first-5g-call-on-a-commercial-network-in-latin-america/', 'Nokia 5G radio network, initial deployment Apr 2019')],
@@ -267,7 +264,8 @@ OPERATORS = [
          vendor_operates=ND()),
     dict(region='Latin America & Caribbean', country='Uruguay', operator_name='Movistar',
          share=V(27.26, UY_SHARE, 'computed 1,344,705 / 4,932,915. ' + UY_NOTE, 2025),
-         launch=V(2023, 'https://portal.powertec.com.au/industry-resources/companies/movistar-uruguay', 'Sep 2023 (weak source: industry directory)'),
+         launch=V(2023, 'https://www.busqueda.com.uy/Secciones/Movistar-comenzo-en-Montevideo-el-despliegue-de-la-tecnologia-5G-Claro-instalo-antenas-uc59192',
+                  "Búsqueda (29 Nov 2023), Movistar executive Leticia Lago: 'En Movistar comenzamos a brindar servicio 5G en agosto de 2023' (Aug 2023, Montevideo first); replaces an industry-directory source"),
          ran5=[R('Nokia', 'not_disclosed', 'https://library.oapen.org/bitstream/handle/20.500.12657/99202/9781003489450_10.4324_9781003489450-11.pdf?sequence=1&isAllowed=y', 'academic book (2025): Nokia partner for the 2023 5G tender')],
          ran4=[], ran4_note='Ericsson was sole GSM supplier (2005) and 3G supplier (2007); no LTE vendor found',
          gov=[],
