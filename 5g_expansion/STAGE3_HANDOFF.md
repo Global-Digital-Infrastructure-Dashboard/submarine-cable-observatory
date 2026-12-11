@@ -17,8 +17,8 @@ Updated 2026-12-11 (rounds 7-14 in progress; rounds from 4 onward logged at the 
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
-0. Rounds 7-14 done 2026-12-11: all census main rows coded (395 operators). Next: the 10-fact spot-check over rounds 6-14
-   (Sonnet batches census17-34), then the follow-up pass (list below and each round's follow-ups).
+0. Rounds 7-14 done 2026-12-11: all census main rows coded (395 operators). Spot-check over rounds 6-14 done: 10 of 10
+   confirmed (below). Next: the follow-up pass (list below and each round's follow-ups), then the Excel workbook (Shen item 5).
 1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
    -> back to Opus). Then `--check`, commit, and add the round's report below.
 2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
@@ -494,3 +494,15 @@ Check: 395 operators, 357 stakes, 653 RAN rows, 55 switches. All census main row
   said add a retail row once a source names one: add Afrihost as retail_on_wholesale on Comsol in census_sweep.py, then code.
   Follow-ups: NBN first paying 5G mmWave customer; NGIC connections since March, shareholder % from a filing, Nokia contract
   date (27 May 2024?); Comsol go-live and shareholding; NBN core.
+
+## Spot-check, rounds 6-14 (Sonnet batches census17-34; 2026-12-11)
+10 facts, seeded (spotcheck_sample_rounds6_14.py, seed 20261211): 4 market shares, 4 government stakes, 2 RAN share
+categories, coded values only, at most one per batch (10 different batches). Each was checked against a fresh download
+(9 by curl, SaskTel's Samsung release via WebFetch after a curl 403). Result: **10 of 10 confirmed**
+(spotcheck_2026-12-11_rounds6-14.csv): Telekom Slovenije 33.46%, MagtiCom 41%, Vodafone Albania 49.8%, U Mobile 17.0%;
+Faroese Government 100% of Faroese Telecom, ANSES-FGS 11.42% of Telecom Argentina, EPF 23.98% of TM, Federal Republic 14.1%
+of DT; SaskTel Samsung 5G 'all' ('sole vendor'), NBN Co Ericsson 5G 'all' ('sole supplier').
+Caveat: the sample covers coded values only. The errors found in rounds 7-14 were judgment calls the coordinator fixed
+before commit, not misread figures: 5G-ready deals coded as 5G (census20), test-mode and trial evidence used as a launch
+or core (census21, 26, 31), an anonymous 'all' (census23), computed or approximate percentages (census28, 34), and a partner
+named as a vendor (census33). A fresh-download check can't catch these, so this result doesn't certify them.
