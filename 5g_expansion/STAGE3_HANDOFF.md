@@ -3,7 +3,7 @@
 Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the end).
 
 ## State
-- Coded census01-16 (312 panel operators after round 5). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
+- Coded census01-16 and census18 (317 panel operators). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.
 - Census list: 255 rows, **216 main** (204 + 12 wholesale-rule rows). Coded 113, **103 main operators left to code**
   (91 before, + 12 new). The brief said 87; by `stage3_batches.py` the pre-Part-A figure was 91 (204 - 113).
@@ -17,8 +17,8 @@ Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
-0. Round 6 (census17, census18) IN PROGRESS 2026-12-11: both Sonnet coders were cut off twice by the Mac sleeping; no batch
-   file written yet. If this note is still here, relaunch both from scratch.
+0. Round 6: census18 done and committed; census17 IN PROGRESS (its coder was cut off three times by the Mac sleeping;
+   no batch file yet). If this note is still here, relaunch census17 from scratch.
 1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
    -> back to Opus). Then `--check`, commit, and add the round's report below.
 2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
@@ -260,3 +260,17 @@ confirmed against fresh downloads, so Sonnet continues without spot-checks from 
   RAN/core for Unitel, Metfone, Bitel, DITO, Macau CT, SLT, Tashicell, Vi; DITO paid-offer date (8 Mar vs May 2021);
   Bitel exact launch day; BICMA operator split; Bhutan Telecom 5G RAN; SLT's 44.98% holder Global Telecommunications
   Holdings' owner; Jio Platforms state holders.
+
+## Round 6 reports (2026-12-11)
+- **census18** (Canada: Bell, Rogers, Telus, SaskTel, Eastlink; Sonnet): verify 32 confirmed / 10 unverifiable / 0 wrong.
+  crtc.gc.ca and publications.gc.ca refuse our fetches, so no per-operator regulator share: all ND with subs (Bell
+  10,451,584; Rogers ~12.2M; Telus ~10.3M). Coordinator fix: Rogers 33.3% company_reported -> ND ('approximately
+  one-third' is not a stated figure; range rule). Launches: Bell, Rogers, Telus 2020; SaskTel 2021; Eastlink 2022. Cores:
+  Rogers Ericsson, Telus Ericsson (SA), SaskTel Samsung, Eastlink Nokia (SA, Oct 2026), Bell ND. Gov: SaskTel CIC +
+  Province of Saskatchewan, level local; no 5%+ public pension fund in BCE, Rogers or Telus (PSP and La Caisse hold
+  subsidiary/tower stakes only). parent_group: BCE, Rogers, TELUS, Eastlink (home operators), SaskTel independent.
+  Bell/Telus MOCN RAN sharing noted (Inside Towers). SaskTel 4G Samsung kept not_disclosed ('sole vendor ... 4G/5G RAN',
+  but legacy LTE replacement not stated).
+  Follow-ups: CRTC CMR / Open Data shares by provider (a host that works, or Shen downloads); Telus and Bell own launch
+  releases; Eastlink releases; Bell core and first contract; Rogers-Ericsson 2018 contract; SaskTel AR 2025-26 count and
+  legacy LTE vendor; CIC's percentage.
