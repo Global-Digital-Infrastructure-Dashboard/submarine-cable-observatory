@@ -20,7 +20,8 @@ Batch notes:
   Both rows are still coded (the census row and the batch require them, sample_status 'main' as in the census list) with their
   historical 5G facts (launch, vendors, core, first contract), share ND (no regulator share for them was found; the 2020-21 NCC
   reports did not publish one and the ncc.gov.tw 2023 statistics PDF could not be fetched) and no subs. Whether a dissolved
-  operator should stay in the 5G sample is a question for the researcher (see the report).
+  operator should stay in the 5G sample: settled 2026-12-11 (Prof. Shen wants nothing excluded and filters herself): both rows
+  stay main with sample_status_note 'merged into <operator>, Dec 2023' and are left out of the GSA-comparable count.
 - Launch years. Chunghwa: 2020, 'We launched 5G services on June 30, 2020' (20-F FY2025). Taiwan Mobile: 2020 (press launch 30 Jun,
   live at midnight 1 Jul). FET: 2020 (Ericsson, 3 Jul 2020: 'The commercial network went live today, July 3'; RCR says July). Taiwan
   Star: 2020 (RCR 6 Aug 2020; Nokia 19 Jul 2021: 'TST launched 5G services last summer'). Asia Pacific Telecom: 2020, 22 Oct 2020
@@ -108,6 +109,7 @@ def own_network(note='census row: own_network'):
 OPERATORS = [
     dict(region='Asia-Pacific', country='Taiwan', operator_name='Asia Pacific Telecom',
          name_note='Asia Pacific Telecom Co., Ltd. (APT); merged into Far EasTone in Dec 2023, no longer a separate operator',
+         sample_status_note='merged into FET, Dec 2023',
          **own_network('census row: own_network; RAN-sharing with FET (MOCN since Aug 2021); merged into FET Dec 2023'),
          parent_group=('independent', 'Hon Hai ~40% (private, non-telecom; Taipei Times 23 Oct 2020); merged into FET Dec 2023 (NCC), whose '
                                       'largest holder is Far Eastern New Century (non-telecom). No telecom group above'),
@@ -255,6 +257,7 @@ OPERATORS = [
          vendor_operates=ND_OPERATES),
     dict(region='Asia-Pacific', country='Taiwan', operator_name='Taiwan Star',
          name_note='Taiwan Star Telecom Co., Ltd. (TST); merged into Taiwan Mobile in Dec 2023, no longer a separate operator',
+         sample_status_note='merged into Taiwan Mobile, Dec 2023',
          **own_network('census row: own_network; merged into Taiwan Mobile Dec 2023'),
          parent_group=('independent', 'Merged into Taiwan Mobile in Dec 2023 (NCC), which has no controlling holder; no telecom group above'),
          share=ND('merged into Taiwan Mobile in Dec 2023 (' + NCC_MERGER + '); no regulator share for Taiwan Star found: the NCC reports read '

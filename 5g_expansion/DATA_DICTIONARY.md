@@ -19,7 +19,7 @@ the URL's domain) and `X_note` (the verbatim quote relied on, and any flag).
 | operator_id, region, country, operator_name | `Country|Operator`; names match the census row |
 | name_note | legal name and ownership line |
 | core_operator_id | the core-panel id(s) migrated into this row (first half) |
-| sample_status, sample_status_note | `main` / `pilot_only`; note `fixed-wireless only` where the 5G service is FWA only |
+| sample_status, sample_status_note | `main` / `pilot_only`; note `fixed-wireless only` where the 5G service is FWA only; `merged into <operator>, <Mon YYYY>` for an operator that has since merged |
 | network_model | **new 2026-12-09.** `own_network` / `wholesale` (sells 5G capacity to retailers: DNB, UNN, beCloud, Next-Gen Infraco, Comsol, NBN Co) / `retail_on_wholesale` (sells 5G to paying customers on a wholesale network) |
 | wholesale_network | **new.** The network a `retail_on_wholesale` row sells on; `not_applicable` otherwise. Its 5G RAN/core rows are the network's, noted `via <network>` |
 | network_model_note | source wording |
@@ -55,4 +55,5 @@ GSA's free reports count operators that have launched a commercial 5G service (~
 count is the main-sample rows with `network_model` `own_network` or `wholesale`: a wholesale network counts once, as one
 operator (GSA itself names Next-Gen Infraco), and `retail_on_wholesale` rows are reported beside it, not added to it,
 because they run no network of their own (GSA names a retailer only occasionally, e.g. YTL Yes's SA launch). On the
-2026-12-08 list this gave 357 in 147. pilot_only rows are outside both counts. None of this removes a row from any file.
+2026-12-08 list this gave 357 in 147. pilot_only rows are outside both counts, and so are main rows whose sample_status_note starts 'merged into' (Asia Pacific
+Telecom, Taiwan Star: merged Dec 2023, kept because Prof. Shen filters herself). None of this removes a row from any file.

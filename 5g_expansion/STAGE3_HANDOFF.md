@@ -1,6 +1,6 @@
 # Stage 3 handoff (census coding): read this first in a fresh session
 
-Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the end).
+Updated 2026-12-11 (rounds 7-14 in progress; rounds from 4 onward logged at the end).
 
 ## State
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
@@ -116,12 +116,17 @@ No eSIM-site or Wikipedia citation is in the data (they were already banned).
    their own network by 31 Dec 2026, else on the check list.
 6. Movistar AR: separate row kept until a source says networks or brands merged; parent_group Telecom Argentina, note
    records the 1 Dec 2025 integration.
-7. ACCC: data/5g_direct/accc_cmr_2024-25.pdf is NOT on disk (only failed-fetch stubs in census10/ and partA/); a direct
+7. ACCC: data/5g_direct/accc_cmr_2024-25.pdf is NOT on disk (rechecked 2026-12-11, still absent) (only failed-fetch stubs in census10/ and partA/); a direct
    curl gets 403. Australian shares unchanged (Optus 31.1% company_reported; Telstra, Vodafone ND + subs). Please save
    the PDF at that path; the Australian rows then switch to the regulator figure.
 
 Still open from earlier rounds (not answered on 2026-12-09): Orange Tunisie / Investec, Qatar Foundation; round-1
 coder questions for census03-06 are to be re-listed by the FU[2]-style retrofit.
+
+## Questions for Prof. Shen (open, collected from round 6 on)
+1. U Mobile (Malaysia): Sultan Ibrahim Iskandar (King of Malaysia) holds 22.30% personally. Not coded: a personal stake is not
+   one of the holder types. Should a reigning monarch's personal holding count as a government stake?
+   (U Mobile's 5G RAN rows were checked 2026-12-11: Huawei and ZTE for U Mobile's own network, not DNB's Ericsson network.)
 
 ## Follow-up pass (after all coding)
 Temasek chain on Airtel Africa opcos (needs Airtel Africa's major-shareholder note); LIC in Bharti Airtel; Samoa NPF;
@@ -226,9 +231,9 @@ Check after round 4: 302 operators, 294 stakes, 540 RAN rows, 55 switches. Spot-
   parent_group all independent (FET: Far Eastern New Century, a single-country conglomerate).
   Precedent applied: APT 5G RAN Nokia 2020 'single vendor' vs Ericsson 2021 'replaced' -> both not_disclosed, no switch
   (switch only where a source names the replaced vendor); Taiwan Star Nokia SDM is not a 5G core -> ND.
-  **New question for Shen**: APT and Taiwan Star ceased to exist in Dec 2023 (merged). The census lists them as main rows;
-  should a dissolved operator stay in the 5G sample (coded with historical 5G facts, share ND), or move to a 'merged'
-  status? Coded main for now.
+  **FYI for Shen (settled 2026-12-11)**: APT and Taiwan Star merged in Dec 2023. Both rows are kept (Shen wants nothing
+  excluded and filters herself), with sample_status_note 'merged into FET, Dec 2023' / 'merged into Taiwan Mobile, Dec 2023',
+  and are left out of the GSA-comparable count (DATA_DICTIONARY.md).
   Follow-ups: NCC 2023 Q3 table for APT/Taiwan Star counts; Chunghwa 'other government-controlled' 5.47% itemised;
   Chunghwa macro 4G RAN; TWM later Nokia releases; Taiwan Star core; CTT Macau per-operator data; bo.io.gov.mo CTM 1%;
   HKT 5G RAN/core; 3HK vendors in CKH/HTHKH AR 2020-21.

@@ -114,6 +114,8 @@ OPERATORS = [
                R('ZTE', 'not_disclosed', UM_PARTNERS,
                  "same release (verified); ZTE 'will play a key role' with Huawei; ZTE quote: its '5G CommonCore and Radio Access Network (RAN) "
                  "solutions' (marketing, not a statement of supply); no share wording")],
+         ran5_note=("vendors of U Mobile's own 5G network (the 'Next Gen 5G network' it built from 2025), not DNB's: DNB's single "
+                    "wholesale network, which U Mobile sold on from Nov 2022, is Ericsson's (row Malaysia|DNB, census32). Checked 2026-12-11"),
          ran4=[], ran4_note='no 4G RAN vendor stated in any page read (a 2019-era Nokia LTE/5G trial release exists in the newsroom index, not read)',
          gov=[G('Singapore', 'ST Telemedia (Straits Mobile Investments Pte. Ltd.)', 'state_owned_company', 20.0, 'U Mobile Sdn Bhd', 'direct',
                 '2024-12-06', DT_STT,
