@@ -439,3 +439,27 @@ Check: 379 operators, 342 stakes, 637 RAN rows, 55 switches.
   majority, pct ND; Entel CL, WOM none. WOM independent (creditor-owned; ownership from a cached answer, SGX 403).
   Follow-ups: Entel BO DS 29544 or memoria for the %, ATT 2024-25 split, vendors; WOM vendors and Mar 2026 owners; Personal
   RAN, other cores, first contract, launch day; Entel CL AR ownership chart.
+
+## Round 13 reports (census31-32, Sonnet; 2026-12-11)
+Check: 387 operators, 352 stakes, 645 RAN rows, 55 switches.
+- **census31** (DirecTV CO, CNT EC, Digitel VE): verify 20 / 2 / 0. Shares: CNT 17.68% (ARCOTEL Dec 2025 xlsx, 3,240,171 of
+  18,327,940, census04 method), Digitel 37.76% company_reported (Digitel citing CONATEL; 9M users), DirecTV ND. Launches:
+  DirecTV 2020 (FWA only), CNT 2025, Digitel 2025 (FWA only). Core: Digitel Ericsson ('entire central core'); others ND.
+  Gov: CNT MINTEL 100% direct. RAN: CNT 5G Nokia + Huawei ND, 4G Huawei ND; first contract Nokia 2021-03-01.
+  Coordinator fixes: CNT core Huawei -> ND (2022 academic paper on the 2019-21 trial network; Telecom Egypt precedent);
+  Digitel parent_group independent -> not_yet_collected (no ownership page read).
+  Follow-ups: CONATEL operator split; Digitel owners (Telvenco/Cisneros) and RAN; CNT core primary source and Nokia
+  releases (403); DirecTV FWA vendor roles.
+- **census32** (DNB wholesale; CelcomDigi, Maxis, unifi Mobile, YTL Yes retail_on_wholesale): verify 30 / 4 / 0. DNB:
+  launch 2021, RAN Ericsson all ('exclusive partnership'), core Ericsson, vendor_operates True, first contract 2021-07-01
+  (selection announcement); no gov row (MOF Inc divested its 31.18%, Light Reading 23 Oct 2026; a government special
+  share remains, terms unread). Retail rows reuse Ericsson 'via DNB'. Shares (MCMC 2025): CelcomDigi 40.3% (Digi 22.3 +
+  Celcom 18.0, one table), Maxis 31.4%; unifi, Yes ND (inside 'others' 11.3%). Launches: CelcomDigi 2022, Maxis 2023,
+  unifi 2022, Yes 2021 (YTL Power AR 2025 'first telco in Malaysia to offer 5G services'; paid 5G plans 26 May 2022:
+  flagged, kept on the Mauritius Telecom precedent). Gov: CelcomDigi Khazanah 36.69% + EPF 19.36% via Axiata, Norway
+  53.97% via Telenor, EPF 10.744% direct; Maxis stc 25% of BGSM (state_owned_company) + EPF 13.15%; unifi Khazanah
+  20.10% + EPF 23.98%; Yes EPF 10.00% of YTL Power. PNB/ASB unit trusts not coded (batch3).
+  Follow-ups under existing rules: KWAP 9.00% + 1.23% of TM (Retirement Fund Act 2007, Act 662: law_coverage once the Act is
+  read); DNB co-owners' state holders via the chain rule once per-owner % is sourced, and the special share's terms /
+  board seat; unifi and Yes subs; YTL Corp holders and the other 40% of YTL Communications; DNB contract signing date;
+  Maxis launch release; retailers' 4G RAN; Digi's own 5G start.
