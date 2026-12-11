@@ -17,8 +17,8 @@ Updated 2026-12-11 (rounds 7-14 in progress; rounds from 4 onward logged at the 
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
-0. Rounds 7-14 are being run in one session (2026-12-11); the latest round reported at the end is the last committed. Next
-   round = the one after it in `stage3_batches.py ROUNDS`; after round 14, the 10-fact spot-check over rounds 6-14 (Sonnet).
+0. Rounds 7-14 done 2026-12-11: all census main rows coded (395 operators). Next: the 10-fact spot-check over rounds 6-14
+   (Sonnet batches census17-34), then the follow-up pass (list below and each round's follow-ups).
 1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
    -> back to Opus). Then `--check`, commit, and add the round's report below.
 2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
@@ -463,3 +463,34 @@ Check: 387 operators, 352 stakes, 645 RAN rows, 55 switches.
   read); DNB co-owners' state holders via the chain rule once per-owner % is sourced, and the special share's terms /
   board seat; unifi and Yes subs; YTL Corp holders and the other 40% of YTL Communications; DNB contract signing date;
   Maxis launch release; retailers' 4G RAN; Digi's own 5G start.
+
+## Round 14 reports (census33-34, Sonnet; 2026-12-11): CODING COMPLETE
+Check: 395 operators, 357 stakes, 653 RAN rows, 55 switches. All census main rows in census13-34 are coded.
+- **census33** (beCloud wholesale; life:) on beCloud; DST, imagine, Progresif on UNN): verify 25 / 15 / 0. Shares all ND.
+  Launches: beCloud 2026 (live 1 Jan 2026), life:) 2026 (5G open to its subscribers 1 Apr 2026; no separate fee stated:
+  coded main, so the 'CHECK paid offer' flag is resolved on the subscriber-access reading), Brunei retailers 2023 (AITI
+  joint release, 22 Jun 2023). Cores ND. Gov: life:) Turkish state via Turkcell (coded_batch2 figures; Belarus's state sold
+  its last 20% of BeST Dec 2022); Progresif Darussalam Assets (state_holding_company, pct ND, 'government-linked company
+  under Darussalam Assets'); beCloud none coded (50%/51% state claims unreadable or 2021 opposition source); DST, imagine
+  none (owners not stated). Brunei retailers reuse UNN's Huawei 'via UNN'.
+  Coordinator fix: Irteya RAN rows removed from beCloud and life:) (named only as a partner for 'further deployment and
+  operation', not shown supplying equipment; DirecTV census31 precedent).
+  **Belarus MTS / A1 (census list, pilot_only)**: the vbr.ru 20 Oct 2026 '199-299 rubles' report is about MTS *Russia*, not
+  Belarus. MTS Belarus launched 5G to subscribers on 3 Apr 2026, ~1,100 base stations in five cities
+  (tech.onliner.by/2026/04/03/mts-zapuskaet-5g-set-dlya-svoix-abonentov); on the life:) reading it should move to main as
+  retail_on_wholesale on beCloud. List change + new row: follow-up pass (census_sweep.py, then code). A1 Belarus had not
+  launched as of 26 May 2026 (tech.onliner.by/2026/05/26/skorost-5g-interneta): stays pilot_only.
+  Follow-ups: beCloud holders (EGR extract) and vendors; DST, imagine owners; AITI shares; Belarus shares; MTS Belarus
+  'Интернет 5G' price; UNN Huawei from a non-advertorial source.
+- **census34** (Next-Gen Infraco, Comsol, NBN Co; all wholesale): verify 34 / 9 / 0. Launches: NGIC ND, Comsol 2026 (first
+  consumer services Sept 2026, ITWeb; FWA only), NBN Co ND (no dated first 5G customer). RAN: NGIC Nokia all (5G and 4G),
+  Comsol ZTE all (turnkey), NBN Ericsson all ('sole supplier of 4G and 5G radio access', iTnews 1 Dec 2022). Cores: NGIC Nokia
+  NSA, Comsol ZTE; NBN ND. Gov: NBN Commonwealth of Australia 100% direct, board seat yes (AR FY26); NGIC Government of
+  Ghana pct ND; Comsol none (private).
+  Coordinator fixes: NGIC launch 2026 -> ND (NCA cleared commercial wholesale on 3 Mar 2026, but 'No Ghanaian telecom
+  operator has confirmed connecting' (Ecofin), so no 5G sold yet; GSA 2026 stays in gsa_launch_year); NGIC government 10
+  -> pct ND ('per media reports' 10% vs 'just under 10%'; Rogers precedent, approximate).
+  **List change for the follow-up pass**: Afrihost is now named as a Comsol retailer (billionaires.africa, Aug 2026). Part A
+  said add a retail row once a source names one: add Afrihost as retail_on_wholesale on Comsol in census_sweep.py, then code.
+  Follow-ups: NBN first paying 5G mmWave customer; NGIC connections since March, shareholder % from a filing, Nokia contract
+  date (27 May 2024?); Comsol go-live and shareholding; NBN core.
