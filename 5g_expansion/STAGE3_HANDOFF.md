@@ -3,7 +3,7 @@
 Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the end).
 
 ## State
-- Coded census01-16 and census18 (317 panel operators). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
+- Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.
 - Census list: 255 rows, **216 main** (204 + 12 wholesale-rule rows). Coded 113, **103 main operators left to code**
   (91 before, + 12 new). The brief said 87; by `stage3_batches.py` the pre-Part-A figure was 91 (204 - 113).
@@ -17,8 +17,7 @@ Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
-0. Round 6: census18 done and committed; census17 IN PROGRESS (its coder was cut off three times by the Mac sleeping;
-   no batch file yet). If this note is still here, relaunch census17 from scratch.
+0. Round 6 is complete (census17 and census18 committed). Next is round 7: census19 + census20.
 1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
    -> back to Opus). Then `--check`, commit, and add the round's report below.
 2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
@@ -274,3 +273,17 @@ confirmed against fresh downloads, so Sonnet continues without spot-checks from 
   Follow-ups: CRTC CMR / Open Data shares by provider (a host that works, or Shen downloads); Telus and Bell own launch
   releases; Eastlink releases; Bell core and first contract; Rogers-Ericsson 2018 contract; SaskTel AR 2025-26 count and
   legacy LTE vendor; CIC's percentage.
+- **census17** (U Mobile, Cambodia Smart, Cellcard, BVI CCT; Sonnet): verify 24 confirmed / 6 unverifiable / 0 wrong.
+  Shares: U Mobile 17.0% regulator (MCMC Industry Performance Report 2025, p.64); Smart, Cellcard, CCT ND (TRC Cambodia
+  403; CamGSM host unreachable; BVI TRC split only as a chart image), subs Smart 8M, Cellcard 4M (company 'over' figures).
+  Launches: U Mobile 2022 (3 Nov 2022, on DNB), Smart 2026 (1 Jan; GSA also 2026), Cellcard 2026, CCT 2025. Cores all ND.
+  Gov: U Mobile ST Telemedia 20% (state_owned_company, owner body Temasek; agreed post-sale figure, completion 17 Mar 2026
+  doesn't restate it); Smart Khazanah 36.69% and EPF 19.36% via Axiata (coded_batch3 figures; Axiata 72.48% of Smart
+  re-verified). parent_group: Smart Axiata; U Mobile, Cellcard, CCT independent.
+  Coordinator decision (census row's default): U Mobile own_network, as it sells 5G on its own network at the sample
+  date (own network since Jul/Aug 2025, 90% populated-area coverage Oct 2026); its 2022-25 sales on DNB are in the note,
+  launch stays 2022. Not coded: Sultan Ibrahim Iskandar's 22.30% of U Mobile (held as an individual, not a government
+  body). Cellcard ZTE 2020 framework agreement is not a supply contract (MoU rule): first_contract ND.
+  Follow-ups: TRC/MPTC operator table (Smart, Cellcard); CamGSM ARs 2024-25; 5G cores (Smart, Cellcard, U Mobile); U
+  Mobile Huawei/ZTE regional split (only a blog so far, not coded); BVI TRC Figure 17 data; STT's remaining U Mobile stake
+  and Temasek's % of STT; CCT RAN/core.
