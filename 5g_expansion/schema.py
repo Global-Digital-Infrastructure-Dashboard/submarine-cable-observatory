@@ -173,6 +173,11 @@ PENSION_FUNDS = {
     'Fondo de Garantía de Sustentabilidad': ('gov_appoints_board',
         'https://www.argentina.gob.ar/normativa/nacional/norma-130056/texto'),
     'Social Insurance Organization (Bahrain)': ('both', 'https://www.lloc.gov.bh/Legislation/HTM/K0308'),
+    # Coordinator 2026-12-11 (census28, MTC Namibia): GIPF covers employees in the service of the Namibian Government and the
+    # Government appoints 6 of its 9 trustees (GIPF Corporate Profile 2024 p.4, p.6): a majority, so gov_appoints_board (NSSF
+    # Uganda precedent); BPOPF stays partial because its government nominates a minority (5 of 13).
+    'Government Institutions Pension Fund': ('gov_appoints_board',
+        'https://www.gipf.com.na/wp-content/uploads/2024/07/10460_GIPF_2024-Corporate-Profile_Amendments_24.07.pdf'),
 }
 # Checked 2026-12-09 and NOT coded: Samoa National Provident Fund (its Act and site could not be read: PacLII and snpf.ws
 # refuse automated fetches); Oman's public pension funds were merged into the Social Protection Fund (Royal Decree 50/2023,

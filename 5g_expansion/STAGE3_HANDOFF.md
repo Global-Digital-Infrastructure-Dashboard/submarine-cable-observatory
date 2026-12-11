@@ -393,3 +393,27 @@ Check: 361 operators, 332 stakes, 619 RAN rows, 55 switches.
   Follow-ups: Inwi: Zain 15.5% (Zain AR 2025; if confirmed add zain_gov() via_parent) and Al Mada's 69%; TE subs, NTRA
   split, commercial core, own launch release; Djezzy vendors, FNI 96.57 vs 100, launch day; ARTE shares, Mauritanian
   vendors, Telecel Group owners, Sudatel % of Chinguitel.
+
+## Round 11 reports (census27-28, Sonnet; 2026-12-11)
+Check: 371 operators, 338 stakes, 628 RAN rows, 55 switches.
+- **census27** (Rimatel, Emtel, Mauritius Telecom, C&W Seychelles, TNM): verify 16 / 3 / 0. Shares: Emtel 35% (ICTA Dec 2025
+  as republished in a CARE Africa rating report, rounded; Emtel's own 47.1% not used); others ND (MT 61% is Omdia; C&W 51%
+  is Airtel's 2018 document; TNM 42% trade press). Launches: Rimatel 2026, Emtel 2023, MT 2021 ('launched the 5G
+  services' in four Experience Zones for registered users), C&W 2020, TNM 2025. Core: TNM Huawei (packet core upgraded as
+  'the platform for the 5G launch'); others ND (Emtel's Juniper 'core of the network' is promotional). Gov: MT Government
+  of Mauritius 33.49%; none elsewhere (C&W sold by LLA 2019; Emtel Currimjee 60% / Bharti 15%; TNM Press Corp 45.21%).
+  Follow-ups under existing rules (not Shen questions): Seychelles Pension Fund ~22% of C&W (2005 Act; board chosen by the
+  President would meet the board test: read the Act and a filing for the %); Mauritius NPF 6.55% and SBM 19% of MT (AR
+  holding chart is an image; MT board seats); Rimatel owners/vendors/share; Emtel and MT vendors; C&W listing documents
+  (cwseychelles.com TLS fails); Press Corporation owners; MACRA share.
+- **census28** (Africell AO, Unitel AO, MTC Namibia, Eswatini Mobile, Econet Lesotho): verify 31 / 1 / 0. Shares: Africell
+  25.5%, Unitel 73.3% (INACOM 2025 via Telecompaper); MTC 87% company_reported (CRAN unreachable); Eswatini, Econet ND.
+  Launches: Africell ND (2022 FILDA activation demo only), Unitel 2022 (NetCasa FWA), MTC 2025, Eswatini Mobile 2025,
+  Econet LS 2024. Core: Unitel Ericsson (EPC + 5GC, Mar 2025); others ND. Gov: Unitel IGAPE (pct ND) + Sonangol 50%; MTC
+  Government of Namibia 60.13% direct + GIPF 28.78%; Econet LS Government of Lesotho 30% (LCA AR 2014/15, old).
+  Coordinator fixes: GIPF partial -> gov_appoints_board (Government appoints 6 of 9 trustees, GIPF profile p.6: a majority,
+  NSSF Uganda precedent; BPOPF stays partial, minority) and added to schema.PENSION_FUNDS; IGAPE 35.0 -> pct ND (the coder
+  subtracted the 15% IPO sale from the 50/50 split; a figure computed across sources is not coded).
+  Follow-ups: Africell public launch; ESCCOM shares and Eswatini Mobile holders' %; LCA statistics and a newer Lesotho 30%
+  filing; Econet Global owners; CRAN report; Unitel post-IPO register (IGAPE %); 5G vendors for MTC, Africell, Eswatini
+  Mobile, Econet LS.
