@@ -91,7 +91,8 @@ parent whose government figure you find has changed: report it, don't edit other
   cores: one vendor in the field, the others in the note; if sources conflict, the higher attribution tier wins
   (company over news). Log a core switch (`S('core', ...)`) only where a source says one vendor replaced another.
   **first_contract**: the date of the first 5G supply contract with any network vendor; an MoU is not a supply
-  contract (note it; census11 au). **vendor_operates**: True only where a source shows the managed-services deal covers
+  contract (note it; census11 au). A '5G-ready' upgrade of the existing network is 4G equipment: code it in ran4 (with
+  its share wording), not ran5, and it is not the first 5G contract (census20 MTS, T2). **vendor_operates**: True only where a source shows the managed-services deal covers
   the current network; a deal that predates 5G and isn't shown to continue is not_disclosed (census08 FLOW Cayman,
   batch2 FLOW Jamaica).
 - **gov**: one `G(...)` row per government holder of 5% or more of the operator or of any parent in the chain, or with
