@@ -17,6 +17,28 @@ follow-ups. Then stop and report; Excel workbook after.
   the Part A rule that a named retailer gets a row; NBN Co retailers still not added): keep Afrihost? (b) MTS Belarus
   parent_group (MTS PJSC 49% / Beltelecom 51%): no consolidation source; and the 2012-vintage 51%.
 
+- **Step 2 in progress.**
+  - Done: China Broadnet ran5 (joint 700 MHz tender with China Mobile, TelecomTV/Rethink: Huawei most ~60%, ZTE some 30%,
+    Ericsson small 2%, Nokia small; categories mapped from percentages as on the China Mobile row, coordinator fix).
+    Sweden shares from PTS Svensk telekommarknad 2025 table 12 (end-2025, M2M excluded): Telia 30.3, Tele2 25.8, Telenor
+    20.5, Tre 19.1, regulator; no per-operator counts, so subs not coded.
+  - Done: four-operator-limit backfill (census_sweep.BACKFILL / BACKFILL_MAIN; coded_batch_backfill1-2). Added main: Brisanet,
+    Unifique, Veloso NET, iez! (wholesale, coordinator fix: partner ISPs retail on it), Eolo, OpNet (FWA; business sold to
+    WindTre 2024), Telekom Romania Mobile ('merged into Vodafone Romania, Jun 2026', planned-date source; e& via Vodafone
+    since the 1 Oct 2025 acquisition), DIGI Belgium (FWA-only offer on its own network, 21 Jan 2026), C Spire, Cellcom
+    (US), GCI. Not added (CHECKED_NOT_ADDED): Nordic Telecom (5G-branded LTE), Nex-Tech (no dated paid launch), Teletalk
+    and Hutch (pilots only). Check: 408 operators, 359 stakes, 668 RAN rows.
+  - Questions (Shen): Veloso NET has an SCM licence and local-only SIMs: an operator? OpNet: keep main after its network
+    went to WindTre? DIGI BE launch year from an FWA-only offer? 5G-branded LTE FWA (Nordic Telecom) excluded: agree?
+    Teletalk's 2021 'first commercial 5G' (TheFastMode, no price) treated as a trial.
+  - Spectrum file: `build_spectrum.py` (copies the 93 core rows; codes the rest from coded_spectrum_NN.py),
+    `spectrum_brief.md`, `spectrum_batches.py` (13 batches, frozen). Columns: the core panel's spectrum, licence, award
+    mechanism and vendor-restriction columns (data_localization and telecom_fdi_screening left out: not spectrum or
+    restriction; question for Shen). Batches done: none yet. Run pairs 01+02, 03+04, ... with Sonnet coders.
+  - Follow-ups from backfill: ANCOM shares; Brisanet/Unifique registers; Veloso, iez!/Greatek, OpNet, C Spire owners;
+    TRM vendors; 4G RAN for the new rows; Nex-Tech dated launch; Hutch recheck before 31 Dec; DIGI mobile launch/vendors.
+  - Follow-ups from step 1: Belarus EGR extract (MTS ownership); Afrihost owners and first Comsol sale.
+
 ## State (before the follow-up pass)
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.

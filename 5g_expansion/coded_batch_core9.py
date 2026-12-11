@@ -14,13 +14,14 @@ DISH was dismantling its network and in bankruptcy in 2026; UScellular's wireles
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
+RETROFIT_AT = '2026-12-11'   # China Broadnet 700 MHz RAN vendors from the joint tender (Prof. Shen)
 
 register(domains={
     'company': ['verizon.com', 'att.com', 't-mobile.com', 'news.samsung.com', 'hkexnews.hk', 'chinaunicom.com.hk',
                 'chinatelecom-h.com'],
     'government': ['floridapsc.com', 'fcc.gov', 'govinfo.gov'],
     'news': ['sdxcentral.com', 'fierce-network.com', 'fiercewireless.com', 'computerweekly.com', 'telecoms.com',
-             'bignewsnetwork.com', 'rcrwireless.com', 'reuters.com'],
+             'bignewsnetwork.com', 'rcrwireless.com', 'reuters.com', 'rethinkresearch.biz'],
     'other': ['cafetele.com'],
 })
 
@@ -37,6 +38,7 @@ FCC = 'https://docs.fcc.gov/public/attachments/FCC-24-136A1.pdf'
 TELEGEO_CN = 'https://resources.telegeography.com/china-the-worlds-biggest-5g-market'
 TELEGEO_CN_NOTE = ("TeleGeography: share of China's 5G subscriptions at end-2025 (China Mobile 53, Telecom 24, Unicom 20, Broadnet 3); "
                    "basis: 5G subscriptions only, not all mobile subscriptions (MIIT publishes totals only). Verified on the page 2026-11-24")
+RETHINK_CBN = 'https://rethinkresearch.biz/articles/china-mobile-cbn-issue-tender-480000-5g-base-stations/'
 REUTERS_CN = 'https://www.reuters.com/article/chinas-top-mobile-carriers-to-launch-commercial-5g-on-nov-1-tv-idUSB9N27700D/'
 LR_US = 'https://www.lightreading.com/open-ran/floundering-in-open-ran-the-us-sniffs-around-rakuten'
 SDX_VZ_2021 = 'https://www.sdxcentral.com/news/ericsson-lands-83b-for-verizon-5g-ran-expansion/'
@@ -234,7 +236,17 @@ OPERATORS = [
          share=V(3.0, TELEGEO_CN, TELEGEO_CN_NOTE, 2025),
          launch=V(2022, 'https://www.bignewsnetwork.com/news/272600280/china-new-telecom-carrier-launches-5g-services',
                   'commercial 5G from 27 Jun 2022 (licence 2019); matches the discovery list'),
-         ran5=[], ran5_note="no Broadnet RAN vendor named: it shares China Mobile's 700 MHz RAN and uses its 2.6 GHz network under paid access",
+         ran5=[R('Huawei', 'most', CM_700, "joint China Mobile-CBN 700 MHz tender (480,400 macro base stations; Rethink Research): 'Huawei has landed the lion's share "
+                 "of the contract awards, about 60% of all the kit deals' (TelecomTV, 19 Jul 2021; basis: share of the joint tender, not of Broadnet's network). "
+                 "Verified 2026-12-11"),
+               R('ZTE', 'some', CM_700, "'appears to have won a hefty 30% of the contracts' of the same joint tender (TelecomTV); 'some' from the percentage, as China Mobile's 28.7% (coordinator 2026-12-11). Verified 2026-12-11"),
+               R('Ericsson', 'small', CM_700, "'small' from the percentage (coordinator 2026-12-11): 'awarded 2% market share' of the same joint tender, 'materially lower' than its 11% in China Mobile's 2.6 GHz round (TelecomTV); "
+                 "category not stated. Verified 2026-12-11"),
+               R('Nokia', 'small', CM_700, "Nokia Shanghai Bell 'picked up an unspecified \'small sliver\' of business' in the same joint tender (TelecomTV). Verified 2026-12-11")],
+         ran5_note=("Broadnet has no separate RAN procurement: China Mobile and Broadnet (CBN) tendered the 700 MHz 5G RAN jointly under their network-sharing "
+                    "agreement, 'agreeing to invest equally in the 700 MHz roll-out'; China Mobile also supports backhaul and O&M and gives Broadnet access to its 2.6 GHz "
+                    "network where Broadnet lacks coverage (Rethink Research: " + RETHINK_CBN + "; ownership of the assets not stated). Vendor shares are shares of the joint "
+                    "tender and are the same vendor rows as on the China Mobile row. Datang/CICT is not named by the sources read. Broadnet's 2.6 GHz access is on China Mobile's network"),
          ran4=[], ran4_note='no own 4G RAN (shared with China Mobile)',
          gov=[G('China', 'China Broadcasting Network Corporation', 'state_owned_company', 51.0, 'China Broadnet', 'direct', '2022-06-27',
                 'https://www.telecomtv.com/content/5g/china-broadnet-the-people-s-republic-of-china-s-newest-telco-launches-5g-services-44813/amp/',

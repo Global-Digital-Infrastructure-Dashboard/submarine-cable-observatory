@@ -14,6 +14,7 @@ core panel's researcher decision.
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-11-24'
+RETROFIT_AT = '2026-12-11'   # Sweden shares from PTS table 12 (Prof. Shen: PTS statistics are a regulator source)
 
 register(domains={
     'company': ['telenor.com', 'telenor.no', 'tele2.com', 'tele2iot.com', 'teliacompany.com', 'telia.se', 'telia.dk', '3.dk',
@@ -22,6 +23,11 @@ register(domains={
     'news': ['mobileeurope.co.uk', 'fierce-network.com', 'sdxcentral.com', 'computerweekly.com', 'cphpost.dk', 'thelocal.dk'],
 })
 
+PTS_SE25 = 'https://pts.se/contentassets/9f77870e1a904af1978495986b9a227c/slutversion-rapport-svensk-telekommarknad-2025-dnr-2516551_t.pdf'
+PTS_SE25_NOTE = ("PTS, Svensk telekommarknad 2025 (PTS-ER-2026:13, 25 May 2026), table 12 for figure 8, p.34: PTS's own share of mobile "
+                 "subscriptions (voice+data, voice-only and data-only mobile broadband; the 15.09m total includes FWA; M2M/IoT SIMs are "
+                 "reported separately and excluded), %s at end-2025 (PTS names the operator 'Hi3G' for Tre). PTS publishes shares, not "
+                 "per-operator counts, so subs is not coded. Verified on the saved PDF 2026-12-11")
 TELIA_SHAREHOLDINGS = 'https://www.teliacompany.com/en/articles/shareholdings'
 TELIA_AR25 = 'https://www.teliacompany.com/downloads/u5c1v3pt22v8/5rdR72LuLgRQ5Ge4bOprhJ/1d446df8ad766c19090613b162b24952/Telia_Annual_report_2025.pdf'
 TELENOR_SHARE = 'https://www.telenor.com/who-we-are/corporate-governance/telenors-share-and-shareholders/'
@@ -90,7 +96,7 @@ LYSE_CHAIN = "Lyse AS 100% of Ice Communication Norge AS and of Ice Norge AS (an
 OPERATORS = [
     # ------------------------------------------------------------------ Sweden
     dict(region='Western Europe', country='Sweden', operator_name='Telia', core_operator_id='SE-telia', name_note='Telia Sverige (Telia Company AB)',
-         share=ND(PTS_NOTE),
+         share=V(30.3, PTS_SE25, PTS_SE25_NOTE % 'Telia Company 30.3%', 2025), share_source='regulator',
          launch=V(2020, TP_SE_LAUNCH, "first major commercial 5G network inaugurated in Stockholm on 25 May 2020 (Ericsson-powered); "
                   "matches the discovery list (2020-05). Verified 2026-11-24"),
          ran5=[R('Ericsson', 'not_disclosed', LR_TELIA_CORE,
@@ -104,7 +110,7 @@ OPERATORS = [
          first_contract=ND('Ericsson and Nokia deals announced Oct 2020, after the May 2020 launch'),
          vendor_operates=ND()),
     dict(region='Western Europe', country='Sweden', operator_name='Tele2', core_operator_id='SE-tele2', name_note='Tele2 Sverige AB',
-         share=ND(PTS_NOTE),
+         share=V(25.8, PTS_SE25, PTS_SE25_NOTE % 'Tele2 25.8%', 2025), share_source='regulator',
          launch=V(2020, TP_SE_LAUNCH, 'own 5G network switched on 24 May 2020, available to customers from 24 Jun 2020 (Stockholm, '
                   'Gothenburg, Malmo); matches the discovery list (2020-05). Verified 2026-11-24'),
          ran5=n4m_ran5(), ran4=n4m_ran4(),
@@ -116,7 +122,7 @@ OPERATORS = [
          vendor_operates=ND('Tele2 says it operates and monitors its Swedish 5G network from Sweden; no vendor-run operations stated'),
          switches=n4m_switch()),
     dict(region='Western Europe', country='Sweden', operator_name='Telenor Sweden', core_operator_id='SE-telenor', name_note='core panel name Telenor; brand Vimla',
-         share=ND(PTS_NOTE + '; Telenor reports 3.0m Swedish mobile subscribers at 31 Dec 2024 without a share'),
+         share=V(20.5, PTS_SE25, PTS_SE25_NOTE % 'Telenor 20.5%' + "; Telenor itself reports 3.0m Swedish mobile subscribers at 31 Dec 2024 without a share", 2025), share_source='regulator',
          launch=V(2020, TP_SE_LAUNCH, "Telenor Sweden activated 5G in central Stockholm on 29 Oct 2020 (Telecompaper item on the same page). "
                   "The search's '24 May 2020' is Tele2's switch-on, not Telenor's. Verified 2026-11-24"),
          ran5=n4m_ran5(), ran4=n4m_ran4(),
@@ -126,7 +132,7 @@ OPERATORS = [
          first_contract=ND(), vendor_operates=ND(),
          switches=n4m_switch()),
     dict(region='Western Europe', country='Sweden', operator_name='Tre', core_operator_id='SE-tre', name_note='Hi3G Access AB; brands Tre, 3, Hallon',
-         share=ND(PTS_NOTE),
+         share=V(19.1, PTS_SE25, PTS_SE25_NOTE % 'Hi3G 19.1%', 2025), share_source='regulator',
          launch=V(2020, TP_SE_LAUNCH, "5G brought on stream in the centres of Malmo, Lund, Helsingborg, Vasteras, Uppsala and western Stockholm "
                   "in June 2020. DISPUTED: the same item says this expands 'the public 5G network it launched in Arsta/Enskede ... in "
                   "December 2019, when it announced testing'; coded 2020 as the first launch not described as testing. 5G SA followed in "

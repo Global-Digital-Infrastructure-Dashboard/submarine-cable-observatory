@@ -268,4 +268,16 @@ BACKFILL = [
     ('AP', 'Sri Lanka', 'Hutch', 'Wikipedia: pre-commercial'),
 ]
 # Backfill rows confirmed at coding (key -> coder's basis); everything else in BACKFILL stays 'check'.
-BACKFILL_MAIN = {}
+BACKFILL_MAIN = {
+    'Brazil|Brisanet': 'paid 5G from Aug 2023 (Teletime, 16 Aug 2023; coded_batch_backfill1)',
+    'Brazil|Unifique': 'paid 5G from Nov 2023 (Minha Operadora, 9 Nov 2023; backfill1)',
+    'Brazil|Veloso NET': '5G postpaid plan by Nov 2023 (Mobile Time, 27 Nov 2023; backfill1)',
+    'Brazil|iez!': 'wholesale 5G network, plans sold by partner ISP NetSpeed from Apr 2026 (Teletime, 7 May 2026; backfill1)',
+    'Italy|Eolo': '5G FWA sold from Oct 2025 (backfill1)',
+    'Italy|OpNet': '5G FWA from 2021 (Linea EDP; backfill1); business sold to WindTre (2024)',
+    'Romania|Telekom Romania Mobile': '5G from Jun 2023 (gadget.ro; backfill1); merged into Vodafone Romania',
+    'Belgium|DIGI': '5G Home Internet on its own network from 21 Jan 2026 (DIGI release; coded_batch_backfill2)',
+    'United States|C Spire': '5G from 23 Oct 2020 (C Spire release; backfill2)',
+    'United States|Cellcom': '5G from Feb 2022 (RCR Wireless; backfill2)',
+    'United States|GCI': '5G from Apr 2020 (GCI release; backfill2)',
+}
