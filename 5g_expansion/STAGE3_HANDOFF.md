@@ -1,9 +1,9 @@
 # Stage 3 handoff (census coding): read this first in a fresh session
 
-Updated 2026-12-10 (Part A questions settled; Stage 3 continues from round 4).
+Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the end).
 
 ## State
-- Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
+- Coded census01-14 (302 panel operators after round 4). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.
 - Census list: 255 rows, **216 main** (204 + 12 wholesale-rule rows). Coded 113, **103 main operators left to code**
   (91 before, + 12 new). The brief said 87; by `stage3_batches.py` the pre-Part-A figure was 91 (204 - 113).
@@ -17,10 +17,9 @@ Updated 2026-12-10 (Part A questions settled; Stage 3 continues from round 4).
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
-1. Round 4: census13 (HK) + census14 (Taiwan) on Sonnet (or census13 + the FU[2] retrofit). Then spot-check, `--check`,
-   commit, and refresh this note. Coders now set `network_model`, `wholesale_network`, `share_source`, `parent_group` per
-   operator (brief, "New keys"). HK/Macau SAR stakes: level territory + 'FLAG: SAR government'.
-2. Rounds 5-14: census15-34. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
+1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
+   -> back to Opus). Then `--check`, commit, and add the round's report below.
+2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
 3. Still pending from before: FU[2] retrofit for census07-10 (31 cached answers, not applied); round-3 follow-ups not yet
    written to FU[3].
 
@@ -205,3 +204,30 @@ follow-up searches.
   (4) Korean shares: customer-use handset lines or all handset lines? The difference is under 0.5 points.
   NPS is coded pension_rule both, so add it to PENSION_FUNDS. It proposes 9 follow-ups (LG U+ contract/gov, SK Inc. NPS,
   SKT SA core, Globe contract/core/Asiacom, GTA RAN/share).
+
+## Round 4 reports (census13-14, Sonnet; 2026-12-10)
+Check after round 4: 302 operators, 294 stakes, 540 RAN rows, 55 switches. Spot-check (spotcheck_2026-12-10_round4.csv):
+10 of 10 confirmed against fresh downloads, so Sonnet continues.
+- **census13** (HK x4, Macau CTM): verify 44 confirmed / 4 unverifiable / 0 wrong. HK shares all ND (OFCA gives market
+  totals only) with subs for 3HK 8,132k and HKT 4,817k; CTM 53.3% company_reported (CITIC Telecom AR 2024; Macau CTT has no
+  per-operator split). Launches 2020 (HK x4), 2022 (CTM). Gov: CMHK CMCC 68.75% (core9 figures), HKT Unicom Group 18.39% of
+  PCCW (board seat yes), CTM CITIC Group 53.12% of CITIC Ltd; no SAR government row found. parent_group: 3 -> CK
+  Hutchison, CMHK -> China Mobile, HKT/SmarTone/CTM independent.
+  Precedent applied: CMHK 2012 Ericsson 'sole supplier' scoped to LTE FDD only -> not_disclosed; single-country groups
+  (PCCW, SHKP, CITIC Telecom) independent as Bezeq/PTCL.
+  Questions (no rule covers; coded conservatively): CTM's last 1% (Macau Post?) and the government director named in the
+  concession: no readable source, so no territory row; CMHK's 100% rests on a 2018 Huawei release (follow-up: China Mobile
+  filing). 3HK's prepaid count doubled in HTHKH AR 2025 without explanation (coded as reported).
+- **census14** (Taiwan x5): verify 52 confirmed / 0 / 0. Shares from NCC 2025 Q4 Table 2 (computed within one table,
+  subs given): Chunghwa 39.69%, Taiwan Mobile 31.55%, FET 28.76%; APT and Taiwan Star ND (merged into FET / Taiwan
+  Mobile Dec 2023). All launches 2020. Cores: Chunghwa Ericsson, TWM Nokia, FET Ericsson, APT Nokia, Taiwan Star ND. Gov:
+  Chunghwa MOTC 35.29% direct, board seat yes (20-F FY2025); FET's Chunghwa Post 2.37% and Labor Pension Fund 1.56% dropped.
+  parent_group all independent (FET: Far Eastern New Century, a single-country conglomerate).
+  Precedent applied: APT 5G RAN Nokia 2020 'single vendor' vs Ericsson 2021 'replaced' -> both not_disclosed, no switch
+  (switch only where a source names the replaced vendor); Taiwan Star Nokia SDM is not a 5G core -> ND.
+  **New question for Shen**: APT and Taiwan Star ceased to exist in Dec 2023 (merged). The census lists them as main rows;
+  should a dissolved operator stay in the 5G sample (coded with historical 5G facts, share ND), or move to a 'merged'
+  status? Coded main for now.
+  Follow-ups: NCC 2023 Q3 table for APT/Taiwan Star counts; Chunghwa 'other government-controlled' 5.47% itemised;
+  Chunghwa macro 4G RAN; TWM later Nokia releases; Taiwan Star core; CTT Macau per-operator data; bo.io.gov.mo CTM 1%;
+  HKT 5G RAN/core; 3HK vendors in CKH/HTHKH AR 2020-21.

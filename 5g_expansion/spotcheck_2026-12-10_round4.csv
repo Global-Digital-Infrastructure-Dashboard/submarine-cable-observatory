@@ -1,0 +1,11 @@
+batch,operator_id,field,value,url,result,note
+census13,Hong Kong|SmarTone,ran5,Ericsson all,https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1130/2021113001976.pdf,confirmed,p.4 'SmarTone selected Ericsson as the sole 5G vendor'
+census13,Hong Kong|HKT,mobile_subscribers,4817000 (2025 H2),https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0401/2026040101820.pdf,confirmed,p.54 'Mobile subscribers ('000) 4,884 4,805 4,875 4,817'
+census13,Hong Kong|HKT,gov,Unicom 18.39% of PCCW,https://www.pccw.com/staticfiles/PCCWCorpsite/About%20PCCW/Investor%20Relations/Announcements%20&%20Notices/2026/Apr/e01_PCCW_2025%20Annual%20Report.pdf,confirmed,p.83 '(Unicom) 5 1424935885 18.39%'
+census13,Macau|CTM,share,53.3% 2024 company_reported,https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0409/2025040900390.pdf,confirmed,p.25 'market share in the overall mobile market of Macau rose to 53.3%'
+census13,Macau|CTM,ran4,Huawei all,https://www.huawei.com/en/news/2015/10/huawei%20enables,confirmed,'sole supplier of CTM's LTE network'
+census14,Taiwan|Chunghwa Telecom,share,39.69% 2025Q4 regulator,https://api.ncc.gov.tw/chncc/app/data/doc?id=587&module=commonMessage587&detailNo=1486197007730085888&serno=2f0f3c29-8aa4-4bed-86cb-365e2a1e02c2&type=s&preview=undefined&aplistdn=undefined,confirmed,p.4 Table 2 2025 Q4 2831.9/1123.9/893.5/814.5; recomputed 39.69/31.55/28.76
+census14,Taiwan|Chunghwa Telecom,gov,MOTC 35.29%,https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm,confirmed,'through the MOTC owned approximately 35.29%'
+census14,Taiwan|Taiwan Mobile,core,Nokia,https://www.nokia.com/about-us/news/releases/2020/06/29/nokia-wins-exclusive-taiwan-mobile-5g-deal/,confirmed,'sole supplier of its 5G network'; '5G RAN 5G Core and 5G IMS'
+census14,Taiwan|Taiwan Star,ran5,Nokia all,https://www.nokia.com/newsroom/nokia-selected-by-taiwan-star-telecom-as-5g-network-provider/,confirmed,'Nokia is the only supplier in this deal'
+census14,Taiwan|Asia Pacific Telecom,launch,2020,https://taipeitimes.com/News/biz/archives/2020/10/23/2003745607,confirmed,'after launching its 5G services on 3.5-gigahertz and millimeter-wave'
