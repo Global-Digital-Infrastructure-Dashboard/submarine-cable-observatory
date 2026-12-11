@@ -17,6 +17,8 @@ Updated 2026-12-10 (Part A questions settled; rounds from 4 onward logged at the
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
+0. Round 6 (census17, census18) IN PROGRESS 2026-12-11: both Sonnet coders were cut off twice by the Mac sleeping; no batch
+   file written yet. If this note is still here, relaunch both from scratch.
 1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
    -> back to Opus). Then `--check`, commit, and add the round's report below.
 2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
