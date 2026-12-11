@@ -316,3 +316,29 @@ Check: 331 operators, 315 stakes, 578 RAN rows, 55 switches.
   Investitsii, VTB) and state control; MegaFon / VimpelCom owners from primary pages; vendors of the 2026 Russian networks;
   Beeline: census row says fixed-wireless only, Interfax calls the 2026 launch mobile (note kept: check); Armenia PSRC share;
   Viva's 20% board seat; Viva RAN/core.
+
+## Round 8 reports (census21-22, Sonnet; 2026-12-11)
+Check: 343 operators, 321 stakes, 595 RAN rows, 55 switches.
+- **census21** (Tele2 KZ, UCOM, Cellfie, MagtiCom, Silknet): verify 25 / 6 unverifiable / 0 wrong. Shares: Cellfie 23%,
+  MagtiCom 41%, Silknet 36% (ComCom AR 2025, Q4 2025); Tele2 KZ ND (Kcell's AR gives 25.3%: another operator's table);
+  UCOM ND, subs 752,890. Launches: Cellfie 2023, MagtiCom 2024, Silknet 2023, UCOM 2024 (1 Nov 2024; SA upgrade in note).
+  Core: UCOM Nokia; others ND. Gov: none (Tele2 KZ sold 100% to Power International Holding, Qatar, Jan 2025, so no
+  Kazakhtelecom chain; PIH holders unread). RAN: UCOM 4G Nokia most ('around 70 percent' of the network), 5G Nokia ND;
+  Cellfie 5G Nokia all (Nokia 'sole RAN supplier in the deal', which includes the new 5G sites), 4G ND (legacy replacement
+  unstated, SaskTel precedent); Silknet 4G Ericsson most, Huawei some.
+  Coordinator fix: Tele2 KZ launch 2021 -> ND (Sep 2021 network ran on a frequency permit 'in test mode', single pilot area,
+  no paid offer stated: Kcell precedent). parent_group not_yet_collected (PIH group unknown).
+  Flag: Silknet launch 2023 (company announcement, 15 Dec 2023) vs ComCom saying Silknet lacked suitable 5G spectrum then;
+  5G spectrum bought Jun 2025. Kept 2023 (operator's statement; a DSS launch counts), follow-up.
+  Follow-ups: Tele2 KZ dated paid launch, PIH owners, vendors; MagtiCom RAN/core/contract, owners behind its US holding
+  companies; Silknet vendors and launch spectrum; Cellfie core; UCOM PSRC share, Fora Bank owner.
+- **census22** (Makedonski Telekom, Telekom Srbija mts, Telekom Slovenije, T-2, Telemach SI): verify 27 / 2 / 0. Shares
+  (regulator): MKT 46.37% (AEK Q4 2025 via Telecompaper; republished regulator figure), mts 41.48% (RATEL Q2 2026),
+  Telekom Slovenije 33.46%, T-2 6.08%, Telemach 25.55% (AKOS end 2025). Launches: MKT 2022, mts 2025, TS 2020, T-2 2022
+  (Oct/Dec 2020 was a pilot), Telemach 2021. Cores: TS Ericsson, Telemach Nokia (United Group), others ND. Gov: MKT Germany
+  + KfW via DT (core7); Serbia 58.11% direct (investors page, undated); Slovenia 62.54% direct + Kapitalska družba 5.59%
+  state_owned_company (KAD AR 2024: sole shareholder the Republic; accepted, it holds the stake as a company, not as a
+  pension fund); SDH 4.25% dropped. MKT 'swapped 100% of the radio network to Ericsson' -> 4G all (RAN rule).
+  T-2 keeps own_network (national roaming on A1 since Jun 2024 noted; Telemach takeover not completed).
+  Follow-ups: AEK primary report; MKT core/contract; mts core, contract dates, dated shareholding; T-2 owners and core;
+  Telemach SI RAN; TS 5G RAN share wording.

@@ -1,0 +1,32 @@
+operator_id,field,claim,url,result,quote_or_reason
+Georgia|Cellfie,share,23,https://comcom.ge/uploads/other/17/17662.pdf,confirmed,"ComCom AR 2025 p.23: Magticom 41%, Silknet 36%, Cellfie Mobile 23% (Q4 2025)"
+Georgia|MagtiCom,share,41,https://comcom.ge/uploads/other/17/17662.pdf,confirmed,same p.23
+Georgia|Silknet,share,36,https://comcom.ge/uploads/other/17/17662.pdf,confirmed,same p.23
+Georgia|Cellfie,launch,2023,https://cellfie.ge/en/about-us/media/pirvelad-sakartveloshi-srulqofili-5g-selfi-mobailis-tsarmatebuli-gashveba-tbilisshi-gudaursa-da-bakurianshi,confirmed,Cellfie 20.12.2023: 'Full 5G Was Successfully Launched'; pilot mode 21 Nov with 5000+ users
+Georgia|Cellfie,ran5 Nokia all,,https://cellfie.ge/en/5-g,confirmed,'Cellfie implements 5G using the advanced technology of Nokia'
+Georgia|Cellfie,ran4 Nokia,,https://nokia.com/about-us/news/releases/2023/08/01/nokia-takes-cellfie-mobile-forward-to-5g-ready-future,confirmed,'Nokia is the sole RAN supplier in the deal'; whole-network share not stated
+Georgia|Cellfie,first_contract 2023-08-01,,https://nokia.com/about-us/news/releases/2023/08/01/nokia-takes-cellfie-mobile-forward-to-5g-ready-future,confirmed,1st August 2023; 'Nokia will also introduce 5G (3.5 GHz) new sites'
+Georgia|Cellfie,gov none,,https://cellfie.ge/files/Bottom%20Manu/docs/financial-reports/2025/Cellfie%20Mobile%20_%20IFRS%20FS_2025_ENG.pdf,confirmed,Watertrail 71% / Investico 29%; Miren Invest ultimate parent controlled by Makatsaria
+Georgia|Cellfie,core,ND,https://nokia.com/about-us/news/releases/2023/08/01/nokia-takes-cellfie-mobile-forward-to-5g-ready-future,unverifiable,no 5G core vendor named
+Georgia|MagtiCom,launch,2024,https://www.magticom.ge/en/about-company,confirmed,"'On October 23, 2024, MagtiCom implemented the 5G network'"
+Georgia|MagtiCom,launch context,2024,https://comcom.ge/en/yvela-siaxle/comcom-magticom-and-cellfie-mobile-have-implemented-5g-internet-in-2024.page,confirmed,Magticom won 2024 auction; 'Both operators are in the process of implementing 5G'
+Georgia|MagtiCom,gov none,,https://www.magticom.ge/en/about-company,confirmed,'owned by the USA companies: International Telcell Cellular LLC and Telcell Wireless LLC'; no state holder named
+Georgia|MagtiCom,ran5/core/first_contract,ND,https://www.magticom.ge/en/5gp,unverifiable,no vendor named on company 5G pages
+Georgia|Silknet,launch,2023,https://www.thefastmode.com/technology-solutions/34290-silknet-launches-georgias-first-5g-network,confirmed,15 Dec 2023: 5G in central Tbilisi Freedom Square to Bagebi
+Georgia|Silknet,ran4 Ericsson most,,https://silknet.com/static/file/202202220612-silknet-listing-particulars.pdf,confirmed,p.125: Ericsson equipment in core and RAN Eastern Georgia 'approximately 60 per cent. of the Group's mobile sites'
+Georgia|Silknet,ran4 Huawei some,,https://silknet.com/static/file/202202220612-silknet-listing-particulars.pdf,confirmed,p.125: RAN in Western Georgia supplied by Huawei; share not stated
+Georgia|Silknet,gov none,,https://silknet.com/static/file/202604061725-silk-road-group-company-overview.pdf,confirmed,George Ramishvili founder and controlling shareholder; no government holder in pages grepped
+Georgia|Silknet,5G ran/core/first_contract,ND,https://silknet.com/static/file/202604061725-silk-road-group-company-overview.pdf,unverifiable,no 5G vendor named in pages read
+Kazakhstan|Tele2,launch,2021,https://tengrinews.kz/internet/tele2-zapustil-eru-5g-v-kazahstane-447458/,confirmed,2 Sep 2021: 5G network 'available to ordinary users' began operating; user sites in Almaty; test-mode frequency permit 2 Sep 2021
+Kazakhstan|Tele2,launch,2021,https://www.telecompaper.com/news/tele2-kazakhstan-launches-first-5g-services-in-almaty--1396083,confirmed,6 Sep 2021: 'launched its public 5G network'; 'A single pilot area'
+Kazakhstan|Tele2,gov,none,https://www.sttinfo.fi/tiedote/70819900/power-international-holding-pih-completes-the-acquisition-of-mobile-telecom-service-llp-mts-from-kazakhtelecom-jsc?publisherId=69817830,confirmed,16 Jan 2025: PIH 'Qatari-based conglomerate' completed acquisition of 100% of MTS from Kazakhtelecom; PIH shareholders not stated
+Kazakhstan|Tele2,share,ND,https://static.kcell.kz/files/new_investors/Annual_Report_2025_en.pdf,unverifiable,25.3% is in Kcell's table (another operator): not coded; page not re-read
+Kazakhstan|Tele2,ran/core/first_contract,ND,,unverifiable,no vendor page read
+Armenia|UCOM,launch,2024,https://old.ucom.am/en/news/2024/11/01/ucom-launches-5g-network-across-nine-armenian-cities/646,confirmed,1 Nov 2024: 5G 'now operational in nine Armenian cities'; accessible to prepaid/postpaid/corporate subscribers
+Armenia|UCOM,subs,752890,https://www.ucom.am/storage/files/mobile-25-4-eng.pdf,confirmed,"item 9.1 Number of active subscribers 752,890 (4Q 2025)"
+Armenia|UCOM,ran5 Nokia,not_disclosed,https://www.ucom.am/index.php/en/news/ucom-launches-5g-network-in-yerevan-introducing-armenia-s-largest-5g-coverage,confirmed,"13 Jun 2025: network includes Nokia AirScale radio access equipment, 5G Core and IMS Voice Core"
+Armenia|UCOM,core Nokia,Nokia,https://www.ucom.am/index.php/en/news/ucom-launches-5g-network-in-yerevan-introducing-armenia-s-largest-5g-coverage,confirmed,same release: 5G Core and IMS Voice Core
+Armenia|UCOM,ran4 Nokia most,,https://www.telecomtv.com/content/5g/nokia-to-modernise-ucoms-mobile-network-in-armenia-for-future-transition-to-5g-49614/,confirmed,'Nokia will increase its share in Ucom's network to around 70 percent' (Feb 12 2024); 5G-ready upgrade
+Armenia|UCOM,gov none,,https://www.ucom.am/storage/files/ucom-2025-fs-final-pdf.pdf,confirmed,ownership list IU Telecommunicate 29.09% ... Fora Bank 10.50%; 'does not have ultimate controlling party'
+Armenia|UCOM,first_contract,ND,https://www.telecomtv.com/content/5g/nokia-to-modernise-ucoms-mobile-network-in-armenia-for-future-transition-to-5g-49614/,confirmed,12 Feb 2024 Nokia deal is 5G-ready upgrade; not coded as first 5G contract
+Armenia|UCOM,share,ND,http://www.parliament.am/news.php?do=view&cat_id=2&day=19&month=05&year=2026&NewsID=23759&lang=eng&view=print,unverifiable,"PSRC total 4,151,192 not read; no operator table"
