@@ -296,7 +296,8 @@ PARENT_GROUPS = {
     'Lithuania|Bitė Lietuva': ('Bite', 'Bitė Group (UAB Bite; Providence-owned parent is a financial investor) [coded_batch_core8]'),
     'Lithuania|Tele2 Lithuania': ('Tele2', 'Tele2 AB subsidiary (Tele2 Sverige AB) [coded_batch_core8]'),
     'United States|Verizon': ('independent', 'Verizon Communications Inc. is the standalone listed company; no other operator shown [coded_batch_core9]'),
-    'United States|AT&T': ('independent', 'AT&T Inc. standalone listed company; no other operator shown [coded_batch_core9]'),
+    'United States|AT&T': ('AT&T', 'Group home operation: AT&T Inc. also runs AT&T Mexico (Mexico|AT&T, census19), so it is a telecom group '
+                           'in more than one country (Part A rule (a); China Telecom precedent). Was independent [coded_batch_core9]; recoded 2026-12-11'),
     'United States|T-Mobile US': ('Deutsche Telekom', 'Deutsche Telekom AG subsidiary (DT chain; T-Mobile US 52.6%, OTE 54.38%, Magyar Telekom ~65.78%) [coded_batch_core9]'),
     'United States|DISH Wireless': ('independent', 'EchoStar (Charles Ergen ~51.3%); not a telecom group in notes [coded_batch_core9]'),
     'United States|UScellular': ('Deutsche Telekom', 'T-Mobile acquired UScellular wireless ops on 1 Aug 2025 (core note); T-Mobile US is 52.6% DT [coded_batch_core9]'),

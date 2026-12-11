@@ -17,7 +17,8 @@ Updated 2026-12-11 (rounds 7-14 in progress; rounds from 4 onward logged at the 
 - Coder model from round 4: Sonnet (decided). 5-fact spot-check on each Sonnet batch in rounds 4-5 (decided 2026-12-10): any wrong value means back to Opus.
 
 ## Next
-0. Round 6 is complete (census17 and census18 committed). Next is round 7: census19 + census20.
+0. Rounds 7-14 are being run in one session (2026-12-11); the latest round reported at the end is the last committed. Next
+   round = the one after it in `stage3_batches.py ROUNDS`; after round 14, the 10-fact spot-check over rounds 6-14 (Sonnet).
 1. Next round per `stage3_batches.py ROUNDS` (Sonnet coders, 2 at a time; 5-fact spot-check in rounds 4-5, any wrong value
    -> back to Opus). Then `--check`, commit, and add the round's report below.
 2. census30 (Argentina|Personal) must code ANSES-FGS as census08's Movistar AR row.
@@ -292,3 +293,26 @@ confirmed against fresh downloads, so Sonnet continues without spot-checks from 
   Follow-ups: TRC/MPTC operator table (Smart, Cellcard); CamGSM ARs 2024-25; 5G cores (Smart, Cellcard, U Mobile); U
   Mobile Huawei/ZTE regional split (only a blog so far, not coded); BVI TRC Figure 17 data; STT's remaining U Mobile stake
   and Temasek's % of STT; CCT RAN/core.
+
+## Round 7 reports (census19-20, Sonnet; 2026-12-11)
+Check: 331 operators, 315 stakes, 578 RAN rows, 55 switches.
+- **census19** (Freedom/Vidéotron, Xplornet, T-Mobile PR, Aeronet, AT&T MX): verify 25 / 10 unverifiable / 0 wrong. Shares ND
+  except AT&T MX 14.9% (IFT Q2 2024, subs 23,011,171). Launches: Vidéotron 2020 (Freedom's own 2023), Xplornet 2021 (FWA),
+  T-Mobile PR 2019 (3 Dec 2019), Aeronet ND (FWA; only a 2022 plan read), AT&T MX 2022 (Dec 2021 soft launch was 50 test
+  devices: not a paid offer, so 2022). Core: Vidéotron Samsung NSA gateway; others ND. Gov: T-Mobile PR Germany + KfW via DT
+  (core9 figures); none elsewhere. Coordinator fix: US|AT&T parent_group independent -> 'AT&T' (AT&T Inc. also runs AT&T
+  Mexico: Part A rule (a), China Telecom precedent). Aeronet parent_group not_yet_collected (no owner stated).
+  Follow-ups: Quebecor 5% holders; Freedom 2023 RAN; Xplore core and owners; Aeronet owner and paid-5G date (if none by
+  31 Dec 2026, it may belong on the check list); T-Mobile PR vendors; AT&T MX core, Nokia contract date; CRTC shares.
+- **census20** (Russia MTS, MegaFon, Beeline, T2; Armenia MTS/Viva): verify 19 / 13 unverifiable / 0 wrong (many hosts
+  refuse fetches). Shares all ND (subs MTS 83.4M, T2 48.9M, Viva 2,344,193). Launch 2026 for the four Russian operators
+  (Interfax 11 Sep 2026; earlier zones/pilots not counted), Viva 2023. Cores all ND. Gov: T2 Rosimushchestvo 35.91% via
+  Rostelecom (AR 2025 p.187 'Shareholder 1', named by Interfax 2022 with identical percentages: accepted); Viva Republic of
+  Armenia 20% direct (Interfax, Aug 2025); MTS Sistema 42.09% private, none.
+  Coordinator fix: MTS 2017 and T2 2019 Ericsson '5G-ready' deals coded ran5 'some' + first_contract -> moved to ran4 'some'
+  (RAN rule: network-wide wording goes to 4G only; Ericsson stopped deliveries in 2022, before the 2026 5G network);
+  ran5 and first_contract ND.
+  Follow-ups: Russian operator shares (Roskomnadzor / company-stated); Rostelecom 20.98% and 8.44% holders (Telecom
+  Investitsii, VTB) and state control; MegaFon / VimpelCom owners from primary pages; vendors of the 2026 Russian networks;
+  Beeline: census row says fixed-wireless only, Interfax calls the 2026 launch mobile (note kept: check); Armenia PSRC share;
+  Viva's 20% board seat; Viva RAN/core.
