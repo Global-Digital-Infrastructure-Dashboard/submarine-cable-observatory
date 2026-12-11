@@ -64,7 +64,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-10'
-
+RETROFIT_AT = '2026-12-11'   # fuA: Bitel launch-day search
 VGI_AR25 = 'https://static2.vietstock.vn/vietstock/2026/4/29/1_vgi_2026_4_29_0699106_en_bctn_vtg_2025.pdf'
 
 register(
@@ -72,7 +72,7 @@ register(
         'government': ['osiptel.gob.pe', 'ctt.gov.mo', 'edge.pse.com.ph'],
         'company': ['chinatelecom-h.com', 'dito.ph', 'nokia.com'],
         'research_industry_group': ['apt.int'],
-        'news': ['macaonews.org', 'vietnamplus.vn', 'telecomreviewasia.com', 'zoomempresarial.pe', 'eyeshenzhen.com', 'rcrwireless.com',
+        'news': ['revistaeconomia.com', 'macaonews.org', 'vietnamplus.vn', 'telecomreviewasia.com', 'zoomempresarial.pe', 'eyeshenzhen.com', 'rcrwireless.com',
                  'scandasia.com', 'philstar.com', 'lightreading.com', 'developingtelecoms.com'],
     },
     overrides={VGI_AR25: 'company'},
@@ -253,7 +253,7 @@ OPERATORS = [
          share_source='regulator',
          launch=V(2024, ZOOM_BITEL, "Zoom Empresarial (16 Nov 2024, per the URL date): 'En una gala junto al presidente de Viettel Group Vietnam, la empresa tecnológica lanzó su "
                   "red 5G, con la instalación de 1,000 antenas a nivel nacional' (verified); ZTE's release (20 Jan 2025): 'Bitel officially presented its 5G network during a "
-                  "special gala' for its tenth anniversary. The wording is 'launch/presented', not 'commercial'; the exact day is not in a page read"),
+                  "special gala' for its tenth anniversary. The wording is 'launch/presented', not 'commercial'; the exact day is not in a page read. fuA 2026-12-11: Revista Economia (15 Nov 2024): 'En una gala junto al presidente de Viettel Group Vietnam, la empresa tecnológica lanzósu red 5G, con la instalación de 1,000 antenas a nivel nacional' (verified); the page gives only its 15 Nov 2024 publication date, so the gala was on or before 15 Nov 2024 (Zoom URL dated 16 Nov); exact day not found"),
          ran5=[R('ZTE', 'not_disclosed', EYE_BITEL, "Eyeshenzhen (11 Mar 2025): 'Bitel and ZTE have jointly invested US$150 million to deploy 1,000 5G antennas across the South "
                  "American country. The deal will see ZTE provide advanced baseband units and AWS/B40 band equipment' (verified); no share stated, and the page also says "
                  "Huawei participates in Peru's 5G rollout without tying it to Bitel")],

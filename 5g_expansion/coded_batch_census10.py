@@ -55,7 +55,7 @@ Batch notes:
 """
 from schema import E_AND_AR, G, ND, R, S, V, register
 
-RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (Optus share, launch notes)
+RETROFIT_AT = '2026-12-11'   # fuA: Vodafone AU launch evidence (Mar 2020 release); earlier: Prof. Shen's answers of 2026-12-09 (Optus share, launch notes)
 CODED_AT = '2026-12-09'
 
 ATH_AR26 = 'https://announcements.spx.com.fj/ftp/news/9102026152738ATH.PDF'
@@ -121,6 +121,7 @@ TEMASEK_TYPE_NOTE = ('holder_type is a researcher classification; the state link
                      '(wholly owned by the Minister for Finance)')
 NOKIA_VHA = 'https://www.nokia.com/newsroom/vodafone-partners-with-nokia-to-deliver-5g/'
 VF_AU_5G = 'https://www.vodafone.com.au/support/network/5g'
+VF_AU_PARRAMATTA = 'https://www.vodafone.com.au/news/archive/5g-sites-parramatta'
 SMH_VHA = 'https://www.smh.com.au/business/companies/vodafone-signs-nokia-for-5g-huawei-sites-to-be-scaled-back-20191230-p53ni6.html'
 VODAFONE_AR = 'https://reports.investors.vodafone.com/view/500231330/239/'
 E_AND_NOTE = ("the Vodafone filing names e& but does not call it state-owned; e&'s 2025 integrated annual report gives the "
@@ -330,10 +331,10 @@ OPERATORS = [
          subs=V(5740000, TPG_AR25,
                 "TPG Telecom annual report 2025: 'Mobile subscribers as at 31 December 2025 were 5.74 million, up 228,000 or 4.1%' "
                 "(verified; all TPG mobile brands on the Vodafone network incl. postpaid, prepaid, data SIMs and MVNO; rounded)", '2025-12-31'),
-         launch=V(2020, VF_AU_5G,
+         launch=V(2020, VF_AU_PARRAMATTA,
                   "Vodafone network history: '2020 The first Vodafone 5G sites are switched on in areas of Sydney, Melbourne, Brisbane, "
                   "Adelaide, Canberra and Perth' (verified); SMH (30 Dec 2019): the Parramatta 5G sites 'will be the first sites available for "
-                  "the mobile provider's customers'. Neither says paying customers used 5G in 2020 in so many words; flagged. One follow-up search (2026-12-09): VHA's 5 Mar 2020 release "
+                  "the mobile provider's customers'. fuA 2026-12-11 (flag resolved): Vodafone release (5 Mar 2020): 'Vodafone Hutchison Australia today announced it has switched-on its first 5G sites around Parramatta, NSW'; 'Vodafone will offer access to 5G across its range of current and existing post-paid and prepaid mobile plans for no additional charge' (verified, saved data/5g_direct/fuA/vf_au_parramatta.html); support page: 'Vodafone will not charge its customers extra for access to our 5G network on our current phone plans'. Paying plan customers with 5G devices could use 5G from 5 Mar 2020. Earlier text: One follow-up search (2026-12-09): VHA's 5 Mar 2020 release "
                   "says only that it 'will switch on its first 5G sites within weeks' (no plan or price wording); flag kept"),
          ran5=[R('Nokia', 'not_disclosed', NOKIA_VHA,
                  "Nokia (30 Dec 2019): Vodafone Hutchison Australia deal 'including 5G radio access network (RAN), IP/Optical, Microwave, "

@@ -84,6 +84,25 @@ follow-ups. Then stop and report; Excel workbook after.
   Not coded: NPPF Bhutan (board seat on Tashicell, no stake; NPPF has no own Act, board rule unread: question for Shen);
   SLT's 44.98% holder GTH (Maxis holding co., no government link). Stakes now 366.
 
+- **Step 6 partly done (stopped: the session's shared WebSearch limit of 200 calls ran out).** Changed: Vodafone AU 2020
+  launch now on its 5 Mar 2020 release (5G on current plans at no extra charge; flag resolved); Tele2 KZ launch ND ->
+  2023 with flag (Digital Business, 19 Jun 2023: all subscribers may use 5G free and unlimited; life:)/MTS Belarus
+  precedent; Sep 2021 stays a pilot); Beeline RU 'fixed-wireless only' note removed (ComNews 11 Sep 2026: mobile);
+  Maxis launch re-sourced to its own release (live 15 Aug 2023); notes added on Movistar AR (summer 2024 free for
+  tourists, flag stays), Silknet (2023 on existing spectrum), Bitel (on or before 15 Nov 2024). Confirmed unchanged:
+  NGIC (no retailer connected: stays out of the GSA count), NBN Co, Iran MCI, Africell AO launches ND; Paradise 2023;
+  Sýn, TIM San Marino ND; Tigo TZ, Digicel Bermuda flags stay; DIGI BE has no mobile 5G (FWA note stays); DNB contract
+  date not stated; TE core not found; Djezzy vendor not named.
+  **Inclusion concern**: Aeronet (Puerto Rico) has no dated paid 5G offer (only licences and a 2025 Tarana FWA upgrade):
+  candidate to move to the check list (Shen/user decision; row not removed).
+  **Not searched (next session, search budget resets)**: DITO paid date; Telus/Bell own launch releases; Cablenet 2025
+  start; all vendor gaps: Bell core/first contract, AT&T MX core, Smart/Cellcard/U Mobile cores, SLT/Vi/Tashicell/Unitel/
+  Metfone/Bitel/DITO 5G RAN, mts and MKT cores, Vodafone AL RAN/core, Cyta RAN/core, MagtiCom, Russian 2026 vendors,
+  Telkom SA core, Monaco core, CNT core, Emtel/MT, MTC/Africell/Eswatini/Econet LS, Entel BO, WOM, Personal RAN, TRM and
+  DIGI BE RAN/core. Then the Excel workbook (Shen item 5).
+  Final check after step 6: 408 operators, 366 stakes, 667 RAN rows, 54 switches; GSA-comparable 390 in 154 countries;
+  spectrum file 408 rows (`build_spectrum.py --strict`).
+
 ## State (before the follow-up pass)
 - Coded census01-18 (321 panel operators after round 6). Committed through Part A: census01-12 coded (292 panel operators), Shen's 2026-12-09 rules applied to every coded row.
   `build_panel.py --check` passes: 292 operators, 290 stakes (4 local, 1 territory), 524 RAN rows, 55 switches.

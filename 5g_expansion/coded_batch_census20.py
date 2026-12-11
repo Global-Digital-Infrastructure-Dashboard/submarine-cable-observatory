@@ -95,7 +95,7 @@ OPERATORS = [
          vendor_operates=ND_OP),
     dict(region='Central Asia & Eastern Europe', country='Russia', operator_name='Beeline',
          name_note='PJSC VimpelCom (Beeline brand); sold by VEON in 2023',
-         sample_status_note='fixed-wireless only',
+         sample_status_note='',  # coordinator 2026-12-11: census row said FWA only; ComNews (11 Sep 2026, verify_2026-12-11_fuA.csv) describes mobile 5G
          network_model='own_network', wholesale_network='not_applicable',
          network_model_note='census row: own_network; FWA per census row (Interfax describes the Sep 2026 launch as mobile)',
          parent_group='not_yet_collected',

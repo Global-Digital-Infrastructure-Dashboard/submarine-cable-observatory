@@ -12,11 +12,12 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # fuA: Tele2 KZ launch 2023, Silknet spectrum note
 
 register(domains={
     'company': ['cellfie.ge', 'magticom.ge', 'silknet.com', 'nokia.com', 'tele2.kz', 'ucom.am'],
     'government': ['comcom.ge'],
-    'news': ['thefastmode.com', 'tengrinews.kz', 'telecompaper.com', 'sttinfo.fi'],
+    'news': ['digitalbusiness.kz', 'thefastmode.com', 'tengrinews.kz', 'telecompaper.com', 'sttinfo.fi'],
 })
 
 COMCOM25 = 'https://comcom.ge/uploads/other/17/17662.pdf'
@@ -27,6 +28,7 @@ CF_5G = 'https://cellfie.ge/en/5-g'
 CF_FS25 = 'https://cellfie.ge/files/Bottom%20Manu/docs/financial-reports/2025/Cellfie%20Mobile%20_%20IFRS%20FS_2025_ENG.pdf'
 NOKIA_CF = 'https://nokia.com/about-us/news/releases/2023/08/01/nokia-takes-cellfie-mobile-forward-to-5g-ready-future'
 MAGTI_ABOUT = 'https://www.magticom.ge/en/about-company'
+DB_TELE2_2023 = 'https://digitalbusiness.kz/2023-06-19/v-astane-vyrosla-skorost-mobilnogo-interneta-blagodarya-5g/'
 SILK_FM = 'https://www.thefastmode.com/technology-solutions/34290-silknet-launches-georgias-first-5g-network'
 SILK_LP = 'https://silknet.com/static/file/202202220612-silknet-listing-particulars.pdf'
 SILK_OV = 'https://silknet.com/static/file/202604061725-silk-road-group-company-overview.pdf'
@@ -74,7 +76,7 @@ OPERATORS = [
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network',
          parent_group=('independent', "JSC Silknet is 100% Silknet Holding LLC, part of Silk Road Group Holding controlled by George Ramishvili (overview 2026); a Georgian conglomerate with telecom in one country"),
          share=V(36, COMCOM25, GE_SHARE_NOTE, 2025), share_source='regulator',
-         launch=V(2023, SILK_FM, "The Fast Mode (15 Dec 2023): 'Silknet will be deploying 5G technology throughout the country starting December 15'; 'Subscribers will experience fifth-generation Internet in central Tbilisi, spanning from Freedom Square to Bagebi'; Silknet 'the first company in the Georgian market to provide 5G internet to its subscribers' (verified). FLAG: ComCom said on 15 Dec 2023 that Silknet lacked suitable 5G spectrum (cached search, not read); Silknet bought 5G spectrum in June 2025 (ComCom, 27 Jun 2025, verified). Launch year coded from the company announcement"),
+         launch=V(2023, SILK_FM, "The Fast Mode (15 Dec 2023): 'Silknet will be deploying 5G technology throughout the country starting December 15'; 'Subscribers will experience fifth-generation Internet in central Tbilisi, spanning from Freedom Square to Bagebi'; Silknet 'the first company in the Georgian market to provide 5G internet to its subscribers' (verified). FLAG: ComCom said on 15 Dec 2023 that Silknet lacked suitable 5G spectrum (cached search, not read); Silknet bought 5G spectrum in June 2025 (ComCom, 27 Jun 2025, verified). Launch year coded from the company announcement. fuA 2026-12-11: ComCom's 15 Dec 2023 statement says 'The frequency spectrum currently operated by the company is largely used for previous generations of mobile technology', so the launch ran on existing (4G-era) spectrum, bands not named (DSS-type launch counts under the rule)"),
          ran5=[], ran5_note='no page read names a 5G RAN vendor for Silknet',
          ran4=[R('Ericsson', 'most', SILK_LP, "Silknet listing particulars (2022, p.125): 'Ericsson AB equipment is installed in the Group's core and radio access network in Eastern Georgia, which comprises approximately 60 per cent. of the Group's mobile sites' (verified)"),
                R('Huawei', 'some', SILK_LP, "Silknet listing particulars (2022, p.125): 'The Group's radio access network in Western Georgia is supplied with equipment by Huawei' (verified); share not stated, Western Georgia is the remainder of sites; 'Huawei is the Issuer's principal vendor' (all services)")],
@@ -88,7 +90,7 @@ OPERATORS = [
          network_model='own_network', wholesale_network='not_applicable', network_model_note='census row: own_network (census notes also FWA)',
          parent_group='not_yet_collected',
          share=ND("no regulator or company-stated share read. Kcell's annual report 2025 (cached answer, page not re-read here) gives Tele2/Altel 25.3% but that is another operator's table: third party, not coded (Kcell precedent census01 coded only Kcell's own 31.7%)"),
-         launch=ND("coordinator 2026-12-11: the Sep 2021 network ran on a frequency permit 'in test mode' with a single pilot area and no paid offer stated, so it is a pilot (Kcell census01 precedent: pre-commercial zone not counted); no dated paid launch read. Evidence: Tengrinews (2 Sep 2021) quoting Tele2 CEO: 'cellular network of the fifth generation (5G), available to ordinary users, began operating'; 'user 5G sites in Almaty' on Panfilov St; the operator got a frequency permit 'in test mode' on 2 Sep 2021 and 'unlimited 5G internet' was to follow; Telecompaper (6 Sep 2021): 'launched its public 5G network ... A single pilot area' (verified). The census row says Sep 2023 (Wikipedia) and a cached Huawei/ISOC answer says commercial launch 2023 (pages not read). Whether the 2021 service was paid or a test is not stated; coded 2021 as the operator's own launch statement. Researcher to decide 2021 vs 2023 (Kcell precedent, census01: Kcell's Dec 2021 'pre-commercial' zone was not counted)"),
+         launch=V(2023, DB_TELE2_2023, "FLAG (fuA 2026-12-11). Digital Business (19 Jun 2023): 'Сейчас все абоненты оператора могут пользоваться технологией пятого поколения бесплатно и безлимитно' (all Tele2/Altel subscribers could use 5G at no extra charge by 19 Jun 2023; 5G in Almaty, Shymkent, Turkestan and parts of Astana) (verified). So paying subscribers used 5G no later than Jun 2023; the exact start day is not given (a later article says 'с момента запуска сети 5G в 2023 году', search snippet, not read). The Sep 2021 Almaty sites (Forbes.kz 2 Sep 2021; frequency permit 'в тестовом режиме', no tariff) stay a pilot (Kcell census01 precedent), so 2023, matching the census row. Coordinator's earlier ND replaced; researcher may revert"),
          ran5=[], ran5_note='no page read names a 5G RAN vendor for Tele2 Kazakhstan', ran4=[], ran4_note='the 2025 academic article naming Huawei as main supplier (cached answer) was not read; not coded',
          gov=[], gov_note=("No state holder coded: Business Wire/STT (16 Jan 2025): Power International Holding (PIH), 'a globally recognized Qatari-based conglomerate', completed acquisition of 100% of Mobile Telecom-Service LLP from Kazakhtelecom (verified). PIH's own shareholders are not stated on the page read (gap, not a negative finding). Kazakhtelecom (Samruk-Kazyna 79.24%) is no longer a parent since Jan 2025; the Kcell row's Kazakhtelecom chain is unaffected"),
          gov_dropped=[],

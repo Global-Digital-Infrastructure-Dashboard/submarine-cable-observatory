@@ -62,7 +62,7 @@ Batch notes:
 """
 from schema import G, ND, R, S, V, register
 
-RETROFIT_AT = '2026-12-09'   # Prof. Shen's answers of 2026-12-09 (FLOW Cayman, SEPI/PIF, Movistar AR/CO, FGS)
+RETROFIT_AT = '2026-12-11'   # fuA: Movistar AR launch evidence (summer 2024); earlier: Prof. Shen's answers of 2026-12-09 (FLOW Cayman, SEPI/PIF, Movistar AR/CO, FGS)
 CODED_AT = '2026-12-09'
 
 LA = 'Latin America & Caribbean'
@@ -115,7 +115,7 @@ register(
         'government': ['argentina.gob.ar', 'subtel.gob.cl', 'investchile.gob.cl', 'crcom.gov.co', 'ift.org.mx', 'osiptel.gob.pe',
                        'sutel.go.cr'],
         'company': ['institucional.personal.com.ar', 'ericsson.com', 'telefonica.com', 'sec.gov', 'samsung.com', 'cwc.com'],
-        'news': ['rcrwireless.com', 'lightreading.com', 'dplnews.com', 'telecompaper.com', 'developingtelecoms.com',
+        'news': ['innovaciondigital360.com', 'telesemana.com', 'rcrwireless.com', 'lightreading.com', 'dplnews.com', 'telecompaper.com', 'developingtelecoms.com',
                  'elcolombiano.com', 'andina.pe', 'larepublica.pe', 'emisorasunidas.com', 'newsismybusiness.com'],
     },
     overrides={
@@ -179,7 +179,7 @@ OPERATORS = [
                   "FLAGGED. RCR Wireless (23 Oct 2024): 'Personal and Movistar are currently offering 5G technology in certain parts "
                   "of the country's main cities as well as in certain coastal areas' (verified). The first commercial date is not "
                   "found. Movistar bought its 3.5 GHz block in the Oct 2023 auction, so a Dec 2023 start cannot be ruled out. "
-                  "Census row: Oct 2024"),
+                  "Census row: Oct 2024. fuA 2026-12-11: Innovación Digital 360 (updated 9 Jun 2025) says that in summer 2024 Movistar and Personal 'llevaron antenas 5G a la Costa Atlántica (Mar del Plata, Pinamar, Cariló)' and customers could use it at no extra charge; Telesemana (16 Jan 2024): 'Movistar ya desplegó 5G en Retiro, Recoleta, La Plata, Mar del Plata y Pinamar'. Customer use in early 2024 (free trial season) is shown, but no paid-plan 5G offer date; 2024 kept, flag kept"),
          ran5=[], ran5_note=("no 5G RAN vendor named in a readable source. Ericsson's 2018 RAN products are 'able to run 5G New Radio' "
                              "by software (Ericsson, 7 Jun 2018), but no source names the vendor of the deployed 5G"),
          ran4=[R('Ericsson', 'not_disclosed', ERIC_AR_2018,

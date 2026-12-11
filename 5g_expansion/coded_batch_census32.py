@@ -18,6 +18,8 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'
+MAXIS_5G_REL = 'https://www.maxis.com.my/en/about-maxis/newsroom/2023/august/maxis-launches-5g-plans-with-attractive-value-for-all/'
 
 register(
     domains={
@@ -149,10 +151,10 @@ OPERATORS = [
                  "MCMC IPR 2025 PDF p.64: 'Maxis maintained the largest subscription market share in 2025 at 31.4%' (verified; mobile cellular "
                  "subscriptions 49.79 million)", 2025),
          share_source='regulator',
-         launch=V(2023, 'https://www.rcrwireless.com/?p=393185',
-                  "RCR Wireless (17 Aug 2023): Maxis, in a release, 'launching 5G for end-users via the network operated by' DNB, 'plans for both prepaid "
-                  "and postpaid users' (WebFetch extraction). The Edge/FMT date the launch of the plans to 15 Aug 2023 (search results, not read); the "
-                  "census row gives Aug 2023"),
+         launch=V(2023, MAXIS_5G_REL,
+                  "Maxis own release (14 Aug 2023, 'Maxis launches 5G plans with attractive value for all'): the new 5G plans 'will go live tomorrow, "
+                  "15 August 2023' (WebFetch extraction; follow-up fuB 2026-12-11). Earlier source kept as corroboration: RCR Wireless (17 Aug 2023): "
+                  "Maxis 'launching 5G for end-users via the network operated by' DNB, plans for prepaid and postpaid users. Launch date 15 Aug 2023"),
          ran5=[R('Ericsson', 'all', ER_SEP21, "via DNB (row Malaysia|DNB)")],
          ran5_note='via DNB',
          ran4=[], ran4_note="Maxis's own 4G RAN vendors not collected in this batch (follow-up)",
