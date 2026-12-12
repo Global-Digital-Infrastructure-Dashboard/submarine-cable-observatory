@@ -35,10 +35,15 @@ NPS/SKT checks; 4 Excel workbook (the user's message was cut off at 'a tab for':
   NPS/SKT: 20-F 2025 note 1 columns are 31 Dec 2025 6.67% and 31 Dec 2024 8.79%; the row keeps the 6-K's 8.70% at
   30 Sep 2026 (same issued-share base), note updated. Verify log: verify_2026-12-11_fu2.csv.
   Check: 408 operators, 366 stakes, 668 RAN rows, 54 switches; GSA-comparable 361 in 147. Searches this session: 2.
-- **Step 4 (Excel workbook): not started.** The instruction was cut off at 'one .xlsx in data/ with a tab for'; steps 5-6
-  were not received. Earlier plan (Shen item 5): one tab per file (panel, RAN vendors, gov stakes, vendor switches,
-  spectrum/restrictions) + README. Wait for the user's full spec.
+- **Step 4 done.** `5g_expansion/build_workbook.py` -> data/5g_expansion_workbook.xlsx (gitignored, data/5g_*.xlsx): README
+  (build date, row counts, DATA_DICTIONARY.md with tables split into cells) + panel 408, ran_vendors 668, gov_stakes 368,
+  vendor_switches 54, spectrum_restr 408, census_list 271. Frozen header (and first column), autofilter, plain numbers as
+  numbers. Rebuilds from the CSVs: build_panel.py && build_spectrum.py && build_workbook.py.
+- Steps 5-6 (user, 2026-12-11): 5 spectrum/restrictions (EU 5G Toolbox progress report for EU members; US/CA/AU from other
+  government pages, 10-K/AIF/annual reports or trade press; 'no' only where a source says so; ACCC CMR file if present);
+  6 vendor gaps (~25 operators, list in step 6 of the first pass below), then DITO, Telus/Bell, Cablenet launch dates.
 
+## Follow-up pass 1 (started 2026-12-11; user's order, commit after each step)
 Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator
 backfill); 3 shares; 4 banned-source citations; 5 parent_group nyc + gov-stake follow-ups; 6 remaining per-round
 follow-ups. Then stop and report; Excel workbook after.
