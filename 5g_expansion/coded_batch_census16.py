@@ -70,7 +70,8 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-10'
-RETROFIT_AT = '2026-12-11'   # govC: Tashicell NPPF and SLT GTH notes
+ERI_VI = 'https://www.ericsson.com/en/press-releases/2/2025/5/vi-deploys-ericssons-high-performing-radio-solutions-for-5g-rollout-in-delhi'
+RETROFIT_AT = '2026-12-11'   # govC: Tashicell NPPF and SLT GTH notes; vendV1: Vi Ericsson 5G radio (own release)
 
 register(
     domains={
@@ -203,7 +204,7 @@ OPERATORS = [
                  "Vi AR 2024-25 p.20: 'in September 2024 ... concluded contracts for approximately ₹300 Bn with three global technology "
                  "partners-Nokia, Ericsson, and Samsung-for the supply of network equipment over a three-year period' (verified); no vendor "
                  "or generation split"),
-               R('Ericsson', 'not_disclosed', VIL_AR25, "same AR sentence (verified); no share wording"),
+               R('Ericsson', 'not_disclosed', ERI_VI, "Ericsson release (14 May 2025): 'Vi has deployed Ericsson\'s high-performing Massive MIMO radios to launch its 5G service in the capital city' (verified; AIR 3268 and AIR 3255, Delhi NCR); the Oct 2024 contract is said to increase Ericsson's 'footprint and market share with Vi' (no percentage). Also named in the AR 2024-25 p.20 sentence above [vendV1]"),
                R('Samsung', 'not_disclosed', VIL_AR25, "same AR sentence (verified); no share wording")],
          ran4=[], ran4_note=("no 4G RAN vendor split in any page read: the Sep 2024 contracts cover 'network equipment' without generation; "
                              "Huawei's 4G role appears only in the cached answer (Reuters, 11 Mar 2022; host not fetched)"),
@@ -273,7 +274,7 @@ OPERATORS = [
          launch=V(2021, TASHI_PR,
                   "TashiCell press release (15 Dec 2021): 'TashiCell ... today introduced its 5G services'; 'The 5G services are initially "
                   "available in Thimphu, Paro and Phuntsholing Thromdes' (verified)"),
-         ran5=[], ran5_note='no 5G RAN vendor named in any page read (company press release and network page name none)',
+         ran5=[], ran5_note='no 5G RAN vendor named in any page read (company press release and network page name none); vendV1 2026-12-11: two further searches found none',
          ran4=[], ran4_note='no 4G RAN vendor named in any page read',
          gov=[], gov_note=("No state holder found: Tashicell's own page names no shareholders. Its board includes 'the Director of National "
                            "Pension and Provident Fund of Bhutan' as a non-executive director (tashicell.com/about-us, verified); NPPF is not in "
@@ -295,7 +296,7 @@ OPERATORS = [
                   "launch of 5G in December 2025' (verified). Developing Telecoms (19 Dec 2025): Dialog Axiata and SLT-Mobitel 'commercially "
                   "launched their respective 5G networks on Thursday' (18 Dec 2025, inferred; verified)"),
          ran5=[], ran5_note=("no 5G RAN vendor named for the commercial network: Developing Telecoms says only that Mobitel 'was trialling "
-                             "5G-Advanced technology with radio equipment from ZTE' (a trial, not coded)"),
+                             "5G-Advanced technology with radio equipment from ZTE' (a trial, not coded). vendV1 2026-12-11: three further searches found no commercial RAN vendor (Rakuten Symphony Open RAN is an MoU pilot, Huawei a 2019 demo)"),
          ran4=[], ran4_note='no 4G RAN vendor named in any page read',
          gov=[G('Sri Lanka', 'Secretary to the Treasury (Government of Sri Lanka)', 'government_ministry', 50.23, 'Sri Lanka Telecom PLC',
                 'via_parent', '2025-12-31', SLT_INV,

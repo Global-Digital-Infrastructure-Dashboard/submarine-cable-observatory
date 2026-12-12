@@ -23,7 +23,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
-RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA); vendV1: core searched again, still ND (note only)
 
 LA = 'Latin America & Caribbean'
 ND_OP = ND('no source read states that an equipment vendor operates or manages the mobile network')
@@ -100,7 +100,7 @@ OPERATORS = [
                 "page undated). Mobile World Live (Oct 2025) calls CNT 'la empresa publica de telecomunicaciones ecuatoriana'; Convergencia Latina (May 2026): state-owned operator",
                 link_url=DTI_CNT)],
          gov_dropped=[],
-         core=ND("coordinator 2026-12-11: trial-network evidence only, so not coded (Telecom Egypt census26 precedent). Evidence: "
+         core=ND("vendV1 2026-12-11: Nokia/CNT release (30 Oct 2025, saved) names RAN only, no core; coordinator 2026-12-11: trial-network evidence only, so not coded (Telecom Egypt census26 precedent). Evidence: "
                 "Incodtrin2022 conference paper (Kalpa Publications vol. 15, 2023, p.5, saved PDF): 'CNT has a NSA core with Huawei at national "
                 "level and it also has a small core with Nokia in Guayaquil' (verified). Academic paper describing the 2019-2021 trial network, "
                 "undated for the Oct 2025 commercial launch and no functions listed; Nokia's small core is the secondary vendor"),

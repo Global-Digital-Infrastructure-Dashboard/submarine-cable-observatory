@@ -36,9 +36,11 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-10'
-RETROFIT_AT = '2026-12-11'   # govC: SaskTel CIC 100% from CIC AR 2025-26
+RETROFIT_AT = '2026-12-11'   # govC: SaskTel CIC 100% from CIC AR 2025-26; vendV1: Bell launch re-sourced to its own 11 Jun 2020 release; core still ND
 
-register(domains={
+BELL_LAUNCH = 'https://newswire.ca/news-releases/bell-launches-canada-s-largest-5g-wireless-network-882269605.html'
+
+register(overrides={BELL_LAUNCH: 'company'}, domains={
     'company': ['sec.gov', 'bce.ca', 'samsung.com', 'about.rogers.com', 'ericsson.com'],
     'government': ['saskatchewan.ca', 'ised-isde.canada.ca'],
     'news': ['globalnews.ca', 'mobilesyrup.com', 'ctvnews.ca', 'rcrwireless.com', 'insidetowers.com', 'lightreading.com'],
@@ -87,7 +89,7 @@ OPERATORS = [
          share=ND('no per-operator share: ' + SHARE_ND + "; BCE's own filing states no share"),
          subs=V(10451584, BCE_AIF, "BCE AIF 2025: 'providing 10,451,584 mobile phone subscribers' at 31 Dec 2025 (excludes 3,359,565 connected devices)",
                 '2025-12-31'),
-         launch=V(2020, GN_BELL, "Global News (11 Jun 2020): Bell 'launched its new high-speed 5G wireless network in five cities today. The company says "
+         launch=V(2020, BELL_LAUNCH, "Bell's own release (CNW, Montréal, 11 Jun 2020): 'Bell today announced the launch of Canada\'s largest 5G wireless network', 'Now available in Montréal, the Greater Toronto Area, Calgary, Edmonton and Vancouver' (verified via WebFetch) [vendV1]. Global News (11 Jun 2020) agrees: Bell 'launched its new high-speed 5G wireless network in five cities today. The company says "
                                   "the new service is now available for customers in Montreal, the Greater Toronto Area, Calgary, Edmonton and Vancouver' "
                                   "(verified)"),
          ran5=[R('Ericsson', 'not_disclosed', BELL_ERI, "Bell release (2 Jun 2020): 'Ericsson will provide radio access network (RAN) equipment for "
@@ -100,7 +102,7 @@ OPERATORS = [
                            "fund named. PSP Investment (Network FiberCo partner) and La Caisse (49.9% of BCE's tower company, search answer) hold "
                            "subsidiary stakes only"),
          gov_dropped=[],
-         core=ND('no 5G core or NSA EPC vendor named in any page read (Ericsson and Nokia appear only for RAN)'),
+         core=ND('no 5G core or NSA EPC vendor named in any page read (Ericsson and Nokia appear only for RAN; vendV1 re-read Bell\'s 11 Jun 2020 release and 2 Jun 2020 Ericsson release: no core named; IT World Canada says Bell had yet to confirm a core supplier, page not readable)'),
          first_contract=V('2020-02-06', CTV_BELL, "Canadian Press / CTV (6 Feb 2020): 'Bell Canada has signed its first 5G wireless network supplier "
                                                   "agreement with Nokia of Finland' (verified, from the page description)"),
          vendor_operates=ND_OP),

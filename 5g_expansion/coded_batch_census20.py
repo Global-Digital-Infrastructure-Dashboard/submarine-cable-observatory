@@ -26,13 +26,14 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
-RETROFIT_AT = '2026-12-11'   # share-gap sweep B (MegaFon subs)
+RETROFIT_AT = '2026-12-11'   # share-gap sweep B (MegaFon subs); vendV2 (MTS 5G RAN IRTEYA)
 
-register(domains={
+register(vendors=['IRTEYA'], domains={
     'company': ['company.rt.ru', 'ar2025.mts.ru', 'ir.mts.ru', 'sec.gov', 'ericsson.com'],
     'news': ['interfax.com', 'news.am', 'b24.am', 'aysor.am', 'mobile-review.com'],
 })
 
+IRTEYA_PR = 'https://mobile-review.com/all/press_releases/mts-i-irteya-pervymi-v-rossii-podklyuchili-otechestvennuyu-bazovuyu-stancziyu-5g-k-kommercheskoj-seti/'
 IFX_LAUNCH = 'https://interfax.com/newsroom/top-stories/119085/'
 RT_AR = 'https://www.company.rt.ru/en/ir/agm/files/2025/Annual_report_2025_eng.pdf'
 IFX_RT = 'https://interfax.com/newsroom/top-stories/78251/'
@@ -68,11 +69,12 @@ OPERATORS = [
                                               "the core network and radio access network in a number of regions of Russia', '5G ready new "
                                               "equipment' (verified); 5G-ready supply of the existing network; 'a number of regions' coded some."
                                               " Coordinator 2026-12-11: RAN rule (network-wide wording, not 5G-specific, is coded to 4G only); Ericsson stopped deliveries in 2022, before the Sep 2026 5G network")],
-         ran5=[], ran5_note=RAN_RU,
+         ran5=[R('IRTEYA', 'small', IRTEYA_PR, "MTS/IRTEYA release (mobile-review.com, 14 Sep 2026): a Russian-made 5G base station at 4.9 GHz on the MTS commercial network in NSA mode, interworking with 'базовыми станциями других производителей' (unnamed); IRTEYA CEO: 'В Екатеринбурге наша станция 5G уже работает в коммерческой сети МТС ... Сегодня речь об одной станции' (verified in saved page). One station, so 'small'; the other 5G RAN vendors of the network are not named (vendV2)")],
+         ran5_note='vendV2: only IRTEYA (one station, 11 Sep 2026) is named; the rest of the 5G RAN (other manufacturers) is unnamed on any page read; '+RAN_RU,
          gov=[], gov_note=("No state holder: MTS AR 2025 shareholder table (31 Dec 2025) lists AFK Sistema PJSC 42.09%, MTS subsidiaries and "
                            "free float 52.043%; no government holder named. Holders above Sistema not read"),
          gov_dropped=[],
-         core=ND(CORE_RU + ". The 2017 Ericsson release names 'core network' equipment for 5G-ready deployment but not a 5GC or NSA EPC"),
+         core=ND(CORE_RU + "; the IRTEYA station runs NSA on MTS's existing LTE core (vendor not named, vendV2). The 2017 Ericsson release names 'core network' equipment for 5G-ready deployment but not a 5GC or NSA EPC"),
          first_contract=ND("the 23 Oct 2017 Ericsson agreement (SEC 6-K) is for '5G ready new equipment' of the existing network, not a 5G "
                            "supply contract (coordinator 2026-12-11); the Dec 2015 5G cooperation agreement is not a supply contract"),
          vendor_operates=ND_OP),

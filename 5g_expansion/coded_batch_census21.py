@@ -12,7 +12,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
-RETROFIT_AT = '2026-12-11'   # fuA: Tele2 KZ launch 2023, Silknet spectrum note
+RETROFIT_AT = '2026-12-11'   # fuA: Tele2 KZ launch 2023, Silknet spectrum note; vendV2 (MagtiCom Mavenir small cells)
 
 register(domains={
     'company': ['cellfie.ge', 'magticom.ge', 'silknet.com', 'nokia.com', 'tele2.kz', 'ucom.am'],
@@ -44,6 +44,8 @@ UC_YVN = 'https://www.ucom.am/index.php/en/news/ucom-launches-5g-network-in-yere
 UC_NOKIA = 'https://www.telecomtv.com/content/5g/nokia-to-modernise-ucoms-mobile-network-in-armenia-for-future-transition-to-5g-49614/'
 UC_FS = 'https://www.ucom.am/storage/files/ucom-2025-fs-final-pdf.pdf'
 UC_MOB = 'https://www.ucom.am/storage/files/mobile-25-4-eng.pdf'
+MAGTI_MAV = 'https://www.developingtelecoms.com/telecom-technology/wireless-networks/20238-georgian-operator-to-roll-out-small-cells-with-mavenir.html'
+
 OPERATORS = [
     dict(region='Central Asia & Eastern Europe', country='Georgia', operator_name='Cellfie',
          name_note='Cellfie Mobile LLC',
@@ -64,8 +66,10 @@ OPERATORS = [
          parent_group=('independent', "owned by International Telcell Cellular LLC and Telcell Wireless LLC (US-registered) per Magticom's site; private holders, Georgia only"),
          share=V(41, COMCOM25, GE_SHARE_NOTE, 2025), share_source='regulator',
          launch=V(2024, MAGTI_ABOUT, "Magticom company history: 'On October 23, 2024, MagtiCom implemented the 5G network' (verified); ComCom (31 May 2025): Magticom won the 2024 auction and 'Both operators are in the process of implementing 5G' (verified). 5G testing from 13 Aug 2020 not counted. The page does not say 'commercial' explicitly; ComCom Annual Report 2025 p.6: 'all three major operators in Georgia are now providing 5G internet services to their customers'"),
-         ran5=[], ran5_note='no page read names a 5G RAN vendor (Magticom 5G page lists 700/2600/3500 MHz only)',
-         ran4=[], ran4_note='no 4G RAN vendor named in a page read; the EC-listed Mavenir 4G/5G small-cell rollout (May 2026) is small cells only',
+         ran5=[R('Mavenir', 'not_disclosed', MAGTI_MAV, "Developing Telecoms (12 May 2026): MagtiCom 'has selected cloud-native software company Mavenir as its strategic small cell technology partner for a nationwide small cell deployment project. Mavenir says it will be supplying its full range of 4G and 5G small cell technology' (verified in saved page); small cells only, no share wording; macro RAN vendor not named (vendV2)")],
+         ran5_note='vendV2: macro 5G RAN vendor not named on any page read; Mavenir is the small-cell partner only',
+         ran4=[R('Mavenir', 'not_disclosed', MAGTI_MAV, "same Developing Telecoms article (12 May 2026): Mavenir supplies 'its full range of 4G and 5G small cell technology' (verified); small cells only, no share wording")],
+         ran4_note='vendV2: macro 4G RAN vendor not named on any page read',
          gov=[], gov_note=("No state holder: Magticom's site says it 'is owned by the USA companies: International Telcell Cellular LLC and Telcell Wireless LLC' (verified); owners behind them are private individuals per cached answers only, not read. Gap, not a negative finding beyond the two direct holders"),
          gov_dropped=[],
          core=ND('no page read names a 5G core or NSA EPC vendor'),

@@ -65,6 +65,20 @@ NPS/SKT checks; 4 Excel workbook (the user's message was cut off at 'a tab for':
     2024-25 (save as data/5g_direct/accc_cmr_2024-25.pdf); Légifrance CPCE L.34-11; ISED per-licensee spectrum (SMS
     licence search) for Bell/Rogers/Telus totals.
   - Result: restriction yes 83, no 74, ND 251 (rows); mid-band tier-1 values 16. Searches so far this session: ~68.
+- **Step 6 done** (two Sonnet coders, vendV1 33 searches, vendV2 23; verify_2026-12-11_vendV1/vendV2.csv). Few vendors are
+  named anywhere readable: 5 changes over ~33 targets.
+  - Added: Argentina Personal ran5 Huawei + Nokia (not_disclosed; first ten DSS sites, Feb 2021, El Litoral / DPL);
+    Russia MTS ran5 IRTEYA small (one 4.9 GHz station on the commercial network, NSA, 14 Sep 2026; new canonical vendor);
+    Georgia MagtiCom ran5 + ran4 Mavenir not_disclosed (small cells only, Developing Telecoms 12 May 2026). Vi Ericsson
+    re-sourced to Ericsson's 14 May 2025 release; Bell 2020 launch re-sourced to Bell's own release (11 Jun 2020).
+  - Still ND: cores of Smart KH, Cellcard, U Mobile (ZTE AIR Core only a pilot MoU), Bell, AT&T MX, CNT, mts RS, MKT,
+    Telkom SA, Vodafone AL, Cyta; ran5 of SLT-Mobitel, Tashicell, Unitel, Entel BO, WOM, MegaFon/Beeline/T2 (Yadro/Irteya/
+    Bulat deals not shown to be 5G), Emtel, Mauritius Telecom, MTC, Africell, Eswatini Mobile, Econet LS, TRM, DIGI BE.
+    Launches: DITO paid-5G date not found (2021 stays); Telus release 403 (stays 2020, MobileSyrup; snippets say Samsung
+    was a third RAN vendor: not coded); Cablenet only 'from the middle of 2025' (stays 2025).
+  - Questions for the user: one IRTEYA station enough for an MTS ran5 row? Mavenir small cells as a MagtiCom RAN row?
+  Check: 408 operators, 366 stakes, 673 RAN rows, 54 switches; GSA-comparable 361 in 147; spectrum 408 rows (--strict);
+  workbook rebuilt. Searches this session: about 91 of 200.
 
 ## Follow-up pass 1 (started 2026-12-11; user's order, commit after each step)
 Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator

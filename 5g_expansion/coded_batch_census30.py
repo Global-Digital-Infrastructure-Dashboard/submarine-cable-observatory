@@ -27,6 +27,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
+RETROFIT_AT = '2026-12-11'   # vendV1: Personal 5G RAN vendors (Huawei, Nokia first DSS sites); Bolivia Entel and WOM searched again, still ND
 
 LA = 'Latin America & Caribbean'
 ND_OP = ND('no source read states that an equipment vendor operates or manages the mobile network')
@@ -52,8 +53,12 @@ WOM_DT = 'https://developingtelecoms.com/telecom-technology/wireless-networks/13
 register(domains={
     'government': ['argentina.gob.ar', 'subtel.gob.cl'],
     'company': ['institucional.personal.com.ar', 'informacioncorporativa.entel.cl', 'ericsson.com'],
-    'news': ['rcrwireless.com', 'telecompaper.com', 'dplnews.com', 'developingtelecoms.com'],
+    'news': ['rcrwireless.com', 'telecompaper.com', 'dplnews.com', 'developingtelecoms.com', 'ellitoral.com', 'eleconomista.com.ar', 'telesemana.com', 'lostiempos.com'],
 })
+
+EL_LITORAL_PERS = 'https://ellitoral.com/informacion-general/telecom-habilito-primeros-sitios-5g-red-movil-personal_0_4xTeCpHD9p.amp.html'
+ECONOMISTA_PERS = 'https://eleconomista.com.ar/economia/telecom-habilito-primera-red-5g-argentina-personal-n41147/amp'
+DPL_PERS = 'https://dplnews.com/telecom-enciende-la-primera-red-5g-de-argentina/'
 
 FGS_NOTE = ("Telecom Argentina integrated report 2025, capital stock table: 'ANSES – FGS 246,018,839 [Class B shares] 39.17% [of "
             "Class B] 11.42% [of capital stock]' (verified); governance: director Diego Miguel Bianchi and alternate Alberto Viglino "
@@ -83,8 +88,15 @@ OPERATORS = [
                   "'more than one million of its customers have phones suitable to take advantage of 5G SA technology' (verified via "
                   "WebFetch). The exact day is not on the page (cached BNamericas answer, not readable, says 1 Dec 2023). Census row's "
                   "Jan 2021 (DSS) has no customer-launch source read"),
-         ran5=[], ran5_note=("no 5G RAN vendor named in any page read. Telecom's 20-F lists Huawei, ZTE and Nokia only as 'major suppliers of "
-                             "PP&E' (cached answer, sec.gov refuses our fetches), without equipment type or share"),
+         ran5=[R('Huawei', 'not_disclosed', EL_LITORAL_PERS,
+                 "El Litoral (7 Feb 2021, from Telecom's release): 'los primeros cinco sitios móviles en la ciudad de Buenos Aires con tecnología Huawei' "
+                 "(verified; DSS on the 4G network). Only the first five sites: no share wording, no later split read [vendV1]"),
+               R('Nokia', 'not_disclosed', EL_LITORAL_PERS,
+                 "El Litoral (7 Feb 2021): 'cinco sitios con tecnología Nokia en la ciudad de Rosario' (verified); same page; DPL News (8 Feb 2021): 'el operador usó "
+                 "infraestructura de Huawei y de Nokia, e implementó Dynamic Spectrum Sharing (DSS)' (verified). No share wording [vendV1]")],
+         ran5_note=("vendV1 2026-12-11: Huawei and Nokia are the vendors of the first ten 5G (DSS) sites, Feb 2021; no source read gives the vendor of the later "
+                    "240+ DSS or the SA antennas (RCR 5 Jan 2024 names none). Telecom's 20-F lists Huawei, ZTE and Nokia only as 'major suppliers of "
+                    "PP&E' (cached answer, sec.gov refuses our fetches), without equipment type or share"),
          ran4=[], ran4_note='no 4G RAN vendor named with a generation or share in any page read',
          gov=[G('Argentina', 'ANSES – Fondo de Garantía de Sustentabilidad (FGS)', 'pension_fund', 11.42, 'Telecom Argentina S.A.',
                 'direct', '2025-12-31', TECO_IAR25, FGS_NOTE, link_url=DEC_897, board_seat='yes', pension_rule='gov_appoints_board')],
@@ -113,7 +125,7 @@ OPERATORS = [
                   "5G only in those zones on band n78 for Android devices (verified via WebFetch). Paying customers could first use 5G "
                   "from this date, in limited zones; 5G Entel data packages followed in Nov 2025 (DPL News 3 Nov 2025: '101 radiobases 5G'). "
                   "Matches the census row's Jul 2025"),
-         ran5=[], ran5_note=("no 5G RAN vendor named in any page read (DPL 3 Nov 2025 names none; Huawei's Sep 2019 trial appears only in "
+         ran5=[], ran5_note=("vendV1 2026-12-11: DPL 17 Oct 2025 and Telesemana 11 Jul 2025 (read) also name no vendor; Los Tiempos 26 Sep 2019 says only first tests had 'soporte técnico de Huawei'. no 5G RAN vendor named in any page read (DPL 3 Nov 2025 names none; Huawei's Sep 2019 trial appears only in "
                              "Wikipedia-based cached answers, which are not cited)"),
          ran4=[], ran4_note='no 4G RAN vendor named in a citable source',
          gov=[G('Bolivia', 'Bolivian state (Ministerio de Obras Públicas, Servicios y Vivienda)', 'government_ministry', None, 'Empresa Nacional de Telecomunicaciones S.A. (ENTEL S.A.)',
@@ -174,7 +186,7 @@ OPERATORS = [
          launch=V(2022, WOM_DT,
                   "Developing Telecoms (25 Mar 2022): WOM launches commercial 5G, 'debuting the service across a limited area in January this "
                   "year' (verified via WebFetch). Census row's Mar 2022 is the broader launch; cached sources say Dec 2021 activation. Year 2022 either way for paying use"),
-         ran5=[], ran5_note=("no 5G RAN vendor named in a readable source (Developing Telecoms names device makers only; Mar 2021 reports of "
+         ran5=[], ran5_note=("vendV1 2026-12-11: two more searches (DPL, DF, DCD, Subtel results): WOM said no supplier decision; Huawei/Nokia/Ericsson appear only as trials or speculation. no 5G RAN vendor named in a readable source (Developing Telecoms names device makers only; Mar 2021 reports of "
                              "Huawei as likely are speculation)"),
          ran4=[], ran4_note='no 4G RAN vendor named with a share in a citable source',
          gov=[], gov_note=("WOM Chile Holdco SpA holds 99.99999976% of WOM Mobile SpA and is controlled via WOM Cayman Ltd. by an ad hoc creditor "

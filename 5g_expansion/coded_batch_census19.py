@@ -20,7 +20,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-11'
-RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA)
+RETROFIT_AT = '2026-12-11'   # parent_group resolution (parentA); vendV1: core searched again, still ND (note only)
 
 register(domains={
     'government': ['ift.org.mx'],
@@ -76,7 +76,7 @@ OPERATORS = [
          ran4=[], ran4_note="The Fast Mode says the Nokia hardware 'would also support 3G and 4G LTE'; a capability, not a statement that Nokia is the 4G supplier, so not coded",
          gov=[], gov_note="No state holder: reused from coded_batch_core9 (AT&T Inc.; Vanguard 7.5% is the only holder above 5% found there); not re-read here",
          gov_dropped=[],
-         core=ND("no 5G core or NSA EPC vendor named in any page read (Nokia's 2022 page mentions RAN only; the Nokia 5G IMS voice core in core9 concerns the US)"),
+         core=ND("vendV1 2026-12-11: two further searches found no AT&T Mexico 5G core vendor; no 5G core or NSA EPC vendor named in any page read (Nokia's 2022 page mentions RAN only; the Nokia 5G IMS voice core in core9 concerns the US)"),
          first_contract=ND("The Fast Mode (12 Jul 2022) announces the Nokia partnership but does not say it is the first 5G supply contract, and the page date is a publication timestamp"),
          vendor_operates=ND_OP),
     dict(region='North America', country='Canada', operator_name='Freedom Mobile / Vidéotron',

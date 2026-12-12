@@ -64,7 +64,7 @@ Batch notes:
 from schema import G, ND, R, S, V, register
 
 CODED_AT = '2026-12-10'
-RETROFIT_AT = '2026-12-11'   # fuA: Bitel launch-day search
+RETROFIT_AT = '2026-12-11'   # fuA: Bitel launch-day search; vendV1: Unitel notes (vendors re-searched, still ND)
 VGI_AR25 = 'https://static2.vietstock.vn/vietstock/2026/4/29/1_vgi_2026_4_29_0699106_en_bctn_vtg_2025.pdf'
 
 register(
@@ -224,7 +224,7 @@ OPERATORS = [
          share_source='regulator',
          launch=V(2024, VNPLUS_UNITEL, "VietnamPlus (20 Nov 2024): 'Within the framework of the celebration, Unitel launched its 5G services' and 'Laos is the third market where "
                   "Viettel has commercialise 5G in 2024' (verified; the cached answer dates the event 19 Nov 2024 from a vietnam.vn page not read)"),
-         ran5=[], ran5_note='no Unitel 5G RAN vendor named in any page read',
+         ran5=[], ran5_note='no Unitel 5G RAN vendor named in any page read; vendV1 2026-12-11: two further searches (VietnamPlus, Hanoi Times, VNExpress results) found none; Hanoi Times says only that Viettel had not said whether it would avoid Huawei in Laos',
          ran4=[], ran4_note='no Unitel 4G RAN vendor named in any page read',
          gov=[G('Laos', 'Lao Asia Telecom (Lao government, army-operated)', 'state_owned_company', 51.0, 'Star Telecom Co., Ltd.', 'direct', '2021', APT_LAOS,
                 "APT 2021 report p.27: 'Star Telecom rebranded as Unitel, established in 2008, is the joined venture company between GOL (51%) and a Vietnamese state owned "

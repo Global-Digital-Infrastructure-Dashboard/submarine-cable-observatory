@@ -41,6 +41,7 @@ Batch notes:
 from schema import G, ND, R, V, register
 
 CODED_AT = '2026-12-10'
+RETROFIT_AT = '2026-12-11'   # vendV1: core vendors re-searched for U Mobile, Smart, Cellcard; all still ND (notes only)
 
 register(
     domains={
@@ -133,7 +134,8 @@ OPERATORS = [
                    "fund (EPF, KWAP, PNB, Khazanah) named as a U Mobile holder in any page read"),
          gov_dropped=[],
          core=ND("no 5G core or NSA EPC vendor stated: the 15 Apr 2025 release names Huawei and ZTE as technology partners without saying who "
-                 "supplies the core"),
+                 "supplies the core. vendV1 2026-12-11: U Mobile release 3 Mar 2026 (ZTE AIR Core MoU, read) says only 'evolving our 5G core from a "
+                 "cloud-native architecture to an intelligent, AI-native network' and pilots ZTE's AIR Core: it does not say ZTE supplies the existing 5G core"),
          first_contract=ND("15 Apr 2025 'signing ceremony' naming Huawei and ZTE as technology partners; the release does not call it a supply "
                            "contract, and earlier items are trials or MoUs"),
          vendor_operates=ND_OPERATES),
@@ -170,7 +172,7 @@ OPERATORS = [
          gov_note=("Axiata's 27.52% non-controlling interest in Smart is not named in the GAFS. Permodalan Nasional Berhad (18.28% of Axiata) not "
                    "coded, as coded_batch3 (unit-trust manager). No Cambodian government holder found"),
          gov_dropped=[],
-         core=ND('no 5G core or NSA EPC vendor named in any page read (Huawei is named only as partner for the 5G network and FWA devices)'),
+         core=ND('no 5G core or NSA EPC vendor named in any page read (Huawei is named only as partner for the 5G network and FWA devices); vendV1 2026-12-11: Smart 9 Apr 2026 release (750 sites) re-read, names no vendor or core'),
          first_contract=ND("Huawei 'partnered ... to build the 5G network' was announced at a 8 Jul 2019 live trial (Cambodianess); not a stated "
                            "supply contract"),
          vendor_operates=ND_OPERATES),
@@ -200,7 +202,7 @@ OPERATORS = [
          gov=[], gov_note=("No government holder found: the Cellcard pages read name none; the Royal Millicom / Three Star / Royal Group chain "
                            "in the cached answer comes from the AR that could not be fetched, so it is not coded"),
          gov_dropped=[],
-         core=ND('no 5G core or NSA EPC vendor named in any page read (the ZTE framework agreement does not say)'),
+         core=ND('no 5G core or NSA EPC vendor named in any page read (the ZTE framework agreement does not say); vendV1 2026-12-11: Developing Telecoms 29 Sep 2026 (Huawei US$300m MoU, read) says Huawei will expand and upgrade the 5G network in key provinces with its 5G and 4G technology (MetaAAU radio): no core named'),
          first_contract=ND("11 Nov 2020 ZTE 'Framework Agreement' for introducing 5G: a framework deal, not shown to be a supply contract "
                            "(question)"),
          vendor_operates=ND_OPERATES),
