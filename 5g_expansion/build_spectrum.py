@@ -68,6 +68,20 @@ def main():
 
     countries, operators, origin = {}, {}, {}
     for mod in modules():
+        if getattr(mod, 'OVERRIDES', False):
+            # Follow-up modules (coded_spectrum_fuN.py, 2026-12-11): field-level replacements of earlier entries. A field
+            # given here replaces the earlier one; new operators/countries are not allowed (they belong in a numbered batch).
+            for c, d in mod.COUNTRIES.items():
+                if c not in countries:
+                    problems.append(f'{mod.__name__}: override for uncoded country {c}')
+                    continue
+                countries[c] = (f'{countries[c][0]}+{mod.__name__}', {**countries[c][1], **d})
+            for k, d in mod.OPERATORS.items():
+                if k not in operators:
+                    problems.append(f'{mod.__name__}: override for uncoded operator {k}')
+                    continue
+                operators[k], origin[k] = {**operators[k], **d}, f'{origin[k]}+{mod.__name__}'
+            continue
         for c, d in mod.COUNTRIES.items():
             if c in countries:
                 problems.append(f'{mod.__name__}: country {c} coded twice')
@@ -182,7 +196,7 @@ def main():
             if bad:
                 problems.append(f'{oid}: restriction is no, so {bad} must be not_applicable')
         row['notes'] = ' | '.join(notes)
-        row['coded_at'] = getattr(sys.modules[origin[oid]], 'CODED_AT', '')
+        row['coded_at'] = getattr(sys.modules[origin[oid].split('+')[-1]], 'CODED_AT', '')
         rows.append(row)
 
     unknown = sorted(set(operators) - {f"{o['country']}|{o['operator_name']}" for o in ops})

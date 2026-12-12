@@ -83,3 +83,14 @@ On a usage or rate-limit error: stop at once, make sure your file imports, repor
 `python3 5g_expansion/build_spectrum.py --check` must pass for your rows (other batches may still be missing; that's
 fine without --strict). Report (under 300 words): per country restriction value and mechanism; how many operators have
 a mid-band value / ND; verify counts; questions; follow-ups.
+
+## Follow-up override modules (2026-12-11, user's step 5)
+Follow-up batches write `coded_spectrum_fuN.py` with `OVERRIDES = True`: the same `COUNTRIES` / `OPERATORS` format, but
+each entry lists only the fields it replaces (field-level merge over the earlier batch; never a new operator or country).
+- Changing a country from `yes` to `no`: also set the four other restriction fields to the string `'not_applicable'`.
+- Changing `yes` to ND: also set the four other restriction fields to `ND(reason)`.
+- Changing ND to `yes`: give all five restriction fields (deadline may be ND).
+- **'no' only where a source says no restriction applies** (user, 2026-12-11); a page that is silent, or says the country
+  welcomes Chinese vendors, is ND.
+- Search budget: the whole session shares 200 WebSearch calls; each coder gets the cap stated in its task. Prefer WebFetch
+  of known government/operator pages over searching.

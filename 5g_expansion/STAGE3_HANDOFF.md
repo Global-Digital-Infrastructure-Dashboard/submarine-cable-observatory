@@ -42,6 +42,29 @@ NPS/SKT checks; 4 Excel workbook (the user's message was cut off at 'a tab for':
 - Steps 5-6 (user, 2026-12-11): 5 spectrum/restrictions (EU 5G Toolbox progress report for EU members; US/CA/AU from other
   government pages, 10-K/AIF/annual reports or trade press; 'no' only where a source says so; ACCC CMR file if present);
   6 vendor gaps (~25 operators, list in step 6 of the first pass below), then DITO, Telus/Bell, Cablenet launch dates.
+- **Step 5 done** (spectrum file; field-level override modules coded_spectrum_fuN.py, OVERRIDES = True, build_spectrum.py):
+  - fu0 (coordinator): audit of the 13 'no' countries (all CMS guide): Mozambique -> ND (quote doesn't say no restriction).
+  - fu1 (Sonnet, 9 searches): the Commission's Second Toolbox progress report (Jun 2023), the 15 Jun 2023 Communication
+    and the Jan 2026 CSA revision Q&A name NO country (counts only: 10 Member States restricted), so they confirm or
+    correct nothing. Belgium/Italy/Romania stay yes, Luxembourg no (CMS); Cyprus, Malta, Latvia, Slovenia, Åland ND.
+    Réunion, Guadeloupe, Martinique, French Guiana, Mayotte -> yes (Loi 2019-810 / CPCE L.34-11, statute, binding, RAN;
+    applies via Constitution art. 73 and CPCE L.141); Saint-Martin ND (art. 74). CPCE read at codes.droit.org
+    (Légifrance 403): coordinator registered it 'other' (tier 3).
+  - fu2 (Sonnet, 24 searches): partial spectrum labels and licences for Bell, Rogers, Telus, SaskTel, Eastlink,
+    Freedom/Vidéotron, Xplornet, C Spire, Cellcom (AIF/annual reports/6-K/ISED decisions/trade press; no complete holding
+    anywhere, so mhz ND); Telstra/Optus/Vodafone 26 GHz (RCR), mid ND; GCI and NBN Co unchanged. Canada: Bill C-8 (45-1)
+    assented 2026-06-15 -> instrument statute; coordinator kept bindingness 'proposed' (no Governor in Council order
+    naming Huawei/ZTE read). Australia: coder coded yes/binding from TSSR; coordinator reverted to ND (vendor-agnostic duty;
+    the minister's 23 Aug 2018 guidance not read). ACCC CMR file absent: Australian shares unchanged.
+  - Regulator/government URLs for the user to download: https://www.acma.gov.au/allocation-summary-3437-ghz-bands-2023 ;
+    https://www.acma.gov.au/26-ghz-band-auction-results ;
+    https://minister.infrastructure.gov.au/rowland/media-release/successful-mid-band-spectrum-auction-promotes-connectivity ;
+    https://www.infrastructure.gov.au/department/media/news/australias-first-millimetre-wave-auction-concludes ;
+    https://www.accc.gov.au/system/files/Mobile%20Infrastructure%20Report%202025.pdf ; the Minister for Communications'
+    Aug 2018 release 'Government provides 5G security guidance to Australian carriers'; ACCC Communications Market Report
+    2024-25 (save as data/5g_direct/accc_cmr_2024-25.pdf); Légifrance CPCE L.34-11; ISED per-licensee spectrum (SMS
+    licence search) for Bell/Rogers/Telus totals.
+  - Result: restriction yes 83, no 74, ND 251 (rows); mid-band tier-1 values 16. Searches so far this session: ~68.
 
 ## Follow-up pass 1 (started 2026-12-11; user's order, commit after each step)
 Steps: 1 census changes; 2 Shen's named items (Broadnet RAN, Swedish shares, spectrum_restrictions file, four-operator
